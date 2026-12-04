@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sesión de Aprendizaje | Grupo 9 - UTP</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fuente Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Íconos Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#f4f8f5] text-slate-800 font-sans antialiased">
+
+    <!-- ENCABEZADO INSTITUCIONAL -->
+    <header class="bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-800 text-white py-10 sm:py-14 px-4 border-b-4 border-amber-400">
+        <div class="max-w-5xl mx-auto text-center space-y-4">
+            
+            <div class="inline-block px-4 py-1 rounded-full bg-white/10 border border-white/20 text-xs font-semibold tracking-wider uppercase text-emerald-100">
+                Sesión de Aprendizaje Nº 02
+            </div>
+            <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight max-w-4xl mx-auto">
+                “Diseñamos tachos divertidos con dibujos y plastilina para cuidar nuestro patio escolar”
+            </h1>
+            <p class="text-emerald-100 text-sm sm:text-base max-w-2xl mx-auto">
+                Aplicación de la técnica <em>Lluvia de ideas gráfica y manipulativa</em> articulada al pensamiento crítico y creativo.
+            </p>
+
+            <!-- Integrantes Grupo 9 -->
+            <div class="pt-2">
+                <div class="inline-block bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl px-5 py-3">
+                    <p class="text-xs font-bold uppercase tracking-wider text-amber-300 mb-1.5">
+                        <i class="fa-solid fa-users mr-1.5"></i>Docentes en formación — Grupo 9
+                    </p>
+                    <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-sm font-medium text-white">
+                        <span>Arana Adelina</span>
+                        <span class="text-emerald-400 hidden sm:inline">•</span>
+                        <span>Callupe Aaron</span>
+                        <span class="text-emerald-400 hidden sm:inline">•</span>
+                        <span>Inga Estefany</span>
+                        <span class="text-emerald-400 hidden sm:inline">•</span>
+                        <span>Sanchez Ruth</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-8">
+
+        <!-- =====================================================
+             I. DATOS INFORMATIVOS
+             ===================================================== -->
+        <section class="bg-white rounded-2xl shadow-sm border border-emerald-200/80 overflow-hidden">
+            <div class="bg-emerald-900 text-white px-6 py-3.5 flex items-center gap-2.5">
+                <i class="fa-solid fa-file-lines text-amber-300"></i>
+                <h2 class="text-base sm:text-lg font-extrabold uppercase tracking-wide">I. Datos Informativos</h2>
+            </div>
+            <div class="p-5 sm:p-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-sm">
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                        <span class="block text-xs font-bold uppercase text-emerald-800">Nivel y Ciclo</span>
+                        <span class="font-semibold text-slate-800">Educación Primaria – III Ciclo</span>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                        <span class="block text-xs font-bold uppercase text-emerald-800">Grado y Edad</span>
+                        <span class="font-semibold text-slate-800">1.° Grado de Primaria (6 a 7 años)</span>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                        <span class="block text-xs font-bold uppercase text-emerald-800">Área Curricular</span>
+                        <span class="font-semibold text-slate-800">Ciencia y Tecnología (articulada con Arte)</span>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                        <span class="block text-xs font-bold uppercase text-emerald-800">Organización de los estudiantes</span>
+                        <span class="font-semibold text-slate-800">Trabajo individual y plenaria</span>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                        <span class="block text-xs font-bold uppercase text-emerald-800">Duración aproximada</span>
+                        <span class="font-semibold text-slate-800">45 minutos</span>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                        <span class="block text-xs font-bold uppercase text-emerald-800">Técnica principal</span>
+                        <span class="font-semibold text-slate-800">Lluvia de ideas gráfica y manipulativa</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             II. SITUACIÓN SIGNIFICATIVA (PROBLEMÁTICA DEL CONTEXTO)
+             ===================================================== -->
+        <section class="bg-white rounded-2xl shadow-sm border border-emerald-200/80 overflow-hidden">
+            <div class="bg-emerald-900 text-white px-6 py-3.5 flex items-center gap-2.5">
+                <i class="fa-solid fa-leaf text-amber-300"></i>
+                <h2 class="text-base sm:text-lg font-extrabold uppercase tracking-wide">II. Situación Significativa (Problemática del contexto)</h2>
+            </div>
+            <div class="p-5 sm:p-6 space-y-4">
+                <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+                    <strong>Problemática detectada:</strong> Los estudiantes de <strong>1.° grado de Primaria</strong> (6 a 7 años) observan que, después de la hora del recreo, quedan envolturas de galletas, cáscaras de frutas y botellas plásticas tiradas en el patio escolar. Al conversar sobre ello, manifiestan que los tachos tradicionales son aburridos y pasan desapercibidos mientras juegan, lo que afecta la limpieza y el cuidado del ambiente escolar.
+                </p>
+                <div class="rounded-xl bg-amber-50 border-l-4 border-amber-500 p-4">
+                    <p class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-1">
+                        <i class="fa-solid fa-bullseye mr-1.5"></i>Pregunta retadora de la sesión
+                    </p>
+                    <p class="text-sm sm:text-base font-bold text-slate-900">
+                        “¿Cómo podríamos diseñar de forma individual un tacho de basura tan divertido que todos los niños quieran botar sus envolturas allí?”
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             III. PROPÓSITOS Y EVIDENCIAS DE APRENDIZAJE (CNEB)
+             ===================================================== -->
+        <section class="bg-white rounded-2xl shadow-sm border border-emerald-200/80 overflow-hidden">
+            <div class="bg-emerald-900 text-white px-6 py-3.5 flex items-center gap-2.5">
+                <i class="fa-solid fa-bullseye text-amber-300"></i>
+                <h2 class="text-base sm:text-lg font-extrabold uppercase tracking-wide">III. Propósitos y Evidencias de Aprendizaje</h2>
+            </div>
+
+            <div class="p-5 sm:p-6 space-y-5">
+                <!-- Propósito de la sesión destacado -->
+                <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-4">
+                    <p class="text-xs font-bold uppercase tracking-wider text-emerald-800 mb-1">
+                        <i class="fa-solid fa-flag-checkered mr-1.5"></i>Propósito de aprendizaje de la sesión
+                    </p>
+                    <p class="text-sm sm:text-base text-slate-800 leading-relaxed">
+                        Hoy propondremos <strong>múltiples ideas originales</strong> de tachos ecológicos divertidos mediante <strong>dibujos rápidos y modelado con plastilina</strong> para mantener limpio el patio escolar, y evaluaremos críticamente cuáles son las <strong>2 propuestas más viables</strong> para construir con material reciclado.
+                    </p>
+                </div>
+
+                <!-- Tabla Curricular Oficial -->
+                <div class="overflow-x-auto rounded-xl border border-slate-300">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead>
+                            <tr class="bg-emerald-800 text-white uppercase tracking-wider text-xs">
+                                <th class="py-3 px-3.5 border-r border-emerald-700 w-1/4">Competencia y Capacidades</th>
+                                <th class="py-3 px-3.5 border-r border-emerald-700 w-1/4">Desempeño precisado (1.° Grado)</th>
+                                <th class="py-3 px-3.5 border-r border-emerald-700 w-1/4">Evidencias de aprendizaje</th>
+                                <th class="py-3 px-3.5 w-1/4">Instrumento de evaluación</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 text-slate-700">
+                            <tr class="align-top">
+                                <td class="p-3.5 border-r border-slate-200 space-y-2">
+                                    <p class="font-bold text-emerald-950">
+                                        Diseña y construye soluciones tecnológicas para resolver problemas de su entorno.
+                                    </p>
+                                    <ul class="list-disc list-inside text-xs space-y-1 text-slate-600">
+                                        <li>Determina una alternativa de solución tecnológica.</li>
+                                        <li>Diseña la alternativa de solución tecnológica.</li>
+                                        <li>Evalúa y comunica el funcionamiento de su alternativa de solución tecnológica.</li>
+                                    </ul>
+                                </td>
+                                <td class="p-3.5 border-r border-slate-200 leading-relaxed">
+                                    Propone alternativas de solución creativa (tachos divertidos) frente al problema de residuos en el patio escolar, representándolas mediante <strong>dibujos a mano alzada y modelado con plastilina</strong>, y selecciona con argumentos aquellas viables de elaborar con materiales reciclados.
+                                </td>
+                                <td class="p-3.5 border-r border-slate-200 space-y-2">
+                                    <p>
+                                        <strong class="text-emerald-900">1. Producto tangible:</strong> Bocetos dibujados y prototipos individuales moldeados en plastilina exhibidos en el <em>“Mural de los Tachos Creativos”</em>.
+                                    </p>
+                                    <p>
+                                        <strong class="text-amber-800">2. Producto oral/crítico:</strong> Sustentación y votación argumentada para elegir las 2 propuestas más viables con material reciclado.
+                                    </p>
+                                </td>
+                                <td class="p-3.5 font-semibold text-emerald-950">
+                                    Lista de cotejo (observación del desempeño individual).
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Enfoques Transversales -->
+                <div class="overflow-x-auto rounded-xl border border-slate-300">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead>
+                            <tr class="bg-amber-700 text-white uppercase tracking-wider text-xs">
+                                <th class="py-2.5 px-3.5 border-r border-amber-600 w-1/3">Enfoques Transversales</th>
+                                <th class="py-2.5 px-3.5 border-r border-amber-600 w-1/4">Valores</th>
+                                <th class="py-2.5 px-3.5">Actitudes observables</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 text-slate-700">
+                            <tr>
+                                <td class="p-3 border-r border-slate-200 font-bold text-slate-900">Enfoque Ambiental</td>
+                                <td class="p-3 border-r border-slate-200">Solidaridad planetaria y responsabilidad</td>
+                                <td class="p-3">Propone soluciones creativas para evitar la acumulación de residuos en el patio de su institución educativa.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 border-r border-slate-200 font-bold text-slate-900">Búsqueda de la Excelencia</td>
+                                <td class="p-3 border-r border-slate-200">Flexibilidad y apertura</td>
+                                <td class="p-3">Explora diversas ideas sin temor a equivocarse y escucha con respeto las propuestas de sus compañeros.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             IV. ESTRATEGIAS METODOLÓGICAS (CREATIVIDAD Y PENSAMIENTO CRÍTICO)
+             ===================================================== -->
+        <section class="bg-white rounded-2xl shadow-sm border border-emerald-200/80 overflow-hidden">
+            <div class="bg-emerald-900 text-white px-6 py-3.5 flex items-center gap-2.5">
+                <i class="fa-solid fa-brain text-amber-300"></i>
+                <h2 class="text-base sm:text-lg font-extrabold uppercase tracking-wide">IV. Estrategias Metodológicas Específicas (Pensamiento Creativo y Crítico)</h2>
+            </div>
+
+            <div class="p-5 sm:p-6 space-y-5">
+                <p class="text-sm text-slate-600">
+                    Para atender el pensamiento intuitivo y concreto de los estudiantes de III Ciclo (6 a 7 años), la sesión integra explícitamente una estrategia de <strong>pensamiento divergente (creatividad)</strong> y una estrategia de <strong>pensamiento convergente (pensamiento crítico)</strong>:
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <!-- Estrategia Creatividad -->
+                    <div class="rounded-xl bg-emerald-50/70 border border-emerald-200 p-5 space-y-3">
+                        <span class="inline-block px-3 py-1 rounded-full bg-emerald-800 text-white text-xs font-bold uppercase">
+                            <i class="fa-solid fa-palette mr-1.5 text-amber-300"></i>1. Estrategia de Creatividad
+                        </span>
+                        <h3 class="text-base sm:text-lg font-extrabold text-emerald-950">
+                            Lluvia de ideas gráfica y manipulativa (Dibujos rápidos y plastilina)
+                        </h3>
+                        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                            Reemplaza las listas escritas por trazos libres y modelado tridimensional, estimulando la <strong>fluidez</strong> (cantidad de ideas) y la <strong>originalidad</strong> sin juicios estéticos (<strong>Guilera, 2011; Sanz de Acedo, 2008</strong>).
+                        </p>
+                        <div class="space-y-2 pt-2 border-t border-emerald-200 text-xs sm:text-sm">
+                            <p><strong class="text-emerald-900">Acciones del docente:</strong> Garantiza un clima seguro mediante las <em>3 Reglas de Oro</em>, orienta el trabajo individual con plastilina y colores, y formula preguntas expansivas (<em>“¿Qué pasaría si el tacho tuviera boca, ruedas o sonido?”</em>) para generar múltiples ideas.</p>
+                            <p><strong class="text-amber-800">Acciones de los niños:</strong> Dibujan bocetos rápidos y moldean prototipos en plastilina de forma individual, explorando formas fantásticas sin borrar ni autocensurarse.</p>
+                        </div>
+                    </div>
+
+                    <!-- Estrategia Pensamiento Crítico -->
+                    <div class="rounded-xl bg-amber-50/70 border border-amber-200 p-5 space-y-3">
+                        <span class="inline-block px-3 py-1 rounded-full bg-amber-600 text-white text-xs font-bold uppercase">
+                            <i class="fa-solid fa-magnifying-glass-chart mr-1.5"></i>2. Estrategia de Pensamiento Crítico
+                        </span>
+                        <h3 class="text-base sm:text-lg font-extrabold text-emerald-950">
+                            Filtro de viabilidad: “Elección argumentada de 2 propuestas”
+                        </h3>
+                        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                            Permite evaluar las ideas creadas bajo <strong>criterios objetivos de utilidad y factibilidad</strong> (materiales disponibles y resistencia al uso escolar), superando elecciones impulsivas (<strong>Coon, 2016</strong>).
+                        </p>
+                        <div class="space-y-2 pt-2 border-t border-amber-200 text-xs sm:text-sm">
+                            <p><strong class="text-emerald-900">Acciones del docente:</strong> Modera el análisis comparativo de las creaciones preguntando: <em>“¿Con qué materiales reciclados podríamos armarlo?”, “¿Será fácil botar las envolturas allí?”</em> y solicita justificar cada elección.</p>
+                            <p><strong class="text-amber-800">Acciones de los niños:</strong> Comparan los diseños exhibidos, detectan dificultades prácticas de construcción, argumentan oralmente por qué un diseño es divertido y factible, y eligen las 2 mejores propuestas.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             V. SECUENCIA DIDÁCTICA DE LA EXPERIENCIA DE APRENDIZAJE
+             ===================================================== -->
+        <section class="bg-white rounded-2xl shadow-sm border border-emerald-200/80 overflow-hidden">
+            <div class="bg-emerald-900 text-white px-6 py-3.5 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-timeline text-amber-300"></i>
+                    <h2 class="text-base sm:text-lg font-extrabold uppercase tracking-wide">V. Secuencia Didáctica de la Experiencia de Aprendizaje</h2>
+                </div>
+                <span class="text-xs font-bold bg-white/15 px-3 py-1 rounded-full text-amber-300">
+                    Duración total: 45 minutos
+                </span>
+            </div>
+
+            <div class="p-5 sm:p-6 space-y-6">
+
+                <!-- MOMENTO 1: INICIO -->
+                <article class="rounded-xl border-2 border-emerald-300/80 overflow-hidden">
+                    <div class="bg-emerald-100/80 px-5 py-3 flex flex-wrap items-center justify-between gap-2 border-b border-emerald-300/80">
+                        <div>
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">Momento 1 • Procesos pedagógicos: Motivación, Saberes previos, Problematización y Propósito</span>
+                            <h3 class="text-base sm:text-lg font-extrabold text-emerald-950">INICIO: Activación creativa, reto ambiental y reglas de juego</h3>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-emerald-800 text-white text-xs font-bold">
+                            <i class="fa-regular fa-clock mr-1"></i>10 min
+                        </span>
+                    </div>
+
+                    <div class="p-5 grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                        <div class="space-y-1.5">
+                            <p class="text-xs font-bold uppercase text-emerald-800"><i class="fa-solid fa-chalkboard-user mr-1.5"></i>Acciones del docente</p>
+                            <ul class="list-disc list-inside space-y-1 text-slate-700 leading-relaxed">
+                                <li><strong>Motivación (rompehielos):</strong> Dirige la dinámica <em>“Caminata fantástica”</em> proponiendo consignas divertidas (<em>“¿Cómo caminaría un robot hecho de gelatina?”</em> o <em>“¿Cómo saltaría un gato con botas gigantes?”</em>) (<strong>Pérez Arteaga, 2020</strong>).</li>
+                                <li><strong>Saberes previos y problematización:</strong> Muestra fotografías del patio escolar con envolturas tras el recreo, recoge opiniones sobre por qué ocurre esto y presenta el reto de diseño.</li>
+                                <li><strong>Propósito y organización:</strong> Comunica el propósito de la sesión y acuerda las <strong>3 Reglas de Oro</strong>: (1) prohibido decir “no se puede” o reírse del trabajo de otro, (2) no importa dibujar perfecto sino crear muchas ideas, y (3) todas las ideas fantásticas valen.</li>
+                            </ul>
+                        </div>
+                        <div class="space-y-1.5">
+                            <p class="text-xs font-bold uppercase text-amber-800"><i class="fa-solid fa-children mr-1.5"></i>Acciones de los niños</p>
+                            <ul class="list-disc list-inside space-y-1 text-slate-700 leading-relaxed">
+                                <li>Representan libremente con gestos y movimientos corporales cada situación lúdica propuesta, desinhibiendo su imaginación.</li>
+                                <li>Observan las imágenes del patio sucio, identifican los tipos de residuos y explican con sus propias palabras por qué los tachos actuales no llaman su atención.</li>
+                                <li>Comprenden el propósito del día y asumen el compromiso de respetar las creaciones individuales de sus compañeros.</li>
+                            </ul>
+                        </div>
+                        <div class="rounded-lg bg-slate-50 border border-slate-200 p-3">
+                            <p class="text-xs font-bold uppercase text-slate-600 mb-1"><i class="fa-solid fa-box-open mr-1.5 text-emerald-700"></i>Recursos a utilizar</p>
+                            <p class="text-slate-700">Fotografías del patio escolar después del recreo y lámina visual con las 3 Reglas de Oro.</p>
+                        </div>
+                        <div class="rounded-lg bg-emerald-50 border border-emerald-200 p-3">
+                            <p class="text-xs font-bold uppercase text-emerald-800 mb-1"><i class="fa-solid fa-bullseye mr-1.5"></i>Finalidad de la actividad</p>
+                            <p class="text-slate-800">Activar el pensamiento divergente mediante el juego corporal, sensibilizar frente al problema ambiental y asegurar un clima emocional libre de críticas.</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- MOMENTO 2: DESARROLLO -->
+                <article class="rounded-xl border-2 border-amber-300/90 overflow-hidden">
+                    <div class="bg-amber-100/80 px-5 py-3 flex flex-wrap items-center justify-between gap-2 border-b border-amber-300/90">
+                        <div>
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-amber-900">Momento 2 • Proceso pedagógico: Gestión y acompañamiento del desarrollo de la competencia</span>
+                            <h3 class="text-base sm:text-lg font-extrabold text-emerald-950">DESARROLLO: Lluvia de ideas individual (dibujos/plastilina) y filtro crítico</h3>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-amber-700 text-white text-xs font-bold">
+                            <i class="fa-regular fa-clock mr-1"></i>25 min
+                        </span>
+                    </div>
+
+                    <div class="p-5 grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                        <div class="space-y-1.5">
+                            <p class="text-xs font-bold uppercase text-emerald-800"><i class="fa-solid fa-chalkboard-user mr-1.5"></i>Acciones del docente</p>
+                            <ul class="list-disc list-inside space-y-1 text-slate-700 leading-relaxed">
+                                <li><strong>Creación individual (15 min):</strong> Indica el uso libre de hojas bond, colores y plastilina para que cada niño invente todos los <em>“tachos divertidos”</em> que imagine.</li>
+                                <li><strong>Mediación y preguntas detonadoras:</strong> Acompaña el proceso individual preguntando: <em>“¿Qué pasaría si el tacho tuviera boca de animal?”, “¿Qué sonido haría al tragar una envoltura?”, “¿Cómo podrías encestar la basura?”</em> para estimular la fluidez sin imponer modelos.</li>
+                                <li><strong>Socialización y pensamiento crítico (10 min):</strong> Reúne las producciones en el <em>“Mural de los Tachos Creativos”</em> y guía el análisis de viabilidad (<em>“¿Cuáles podemos construir realmente con cajas de cartón y botellas recicladas?”</em>), pidiendo a cada niño elegir y sustentar sus 2 propuestas favoritas.</li>
+                            </ul>
+                        </div>
+                        <div class="space-y-1.5">
+                            <p class="text-xs font-bold uppercase text-amber-800"><i class="fa-solid fa-children mr-1.5"></i>Acciones de los niños</p>
+                            <ul class="list-disc list-inside space-y-1 text-slate-700 leading-relaxed">
+                                <li>Trabajan de forma individual dibujando bocetos rápidos y moldeando prototipos en plastilina (ej. tacho dinosaurio tragabasura, tacho aro de básquet o tacho robot con ruedas).</li>
+                                <li>Muestran sus dibujos y esculturas de plastilina para conformar el mural colectivo, explicando brevemente cómo funciona cada invento.</li>
+                                <li>Evalúan críticamente los prototipos expuestos según los materiales reciclados necesarios, argumentan por qué son atractivos y factibles, y votan por las <strong>2 ideas más viables</strong>.</li>
+                            </ul>
+                        </div>
+                        <div class="rounded-lg bg-slate-50 border border-slate-200 p-3">
+                            <p class="text-xs font-bold uppercase text-slate-600 mb-1"><i class="fa-solid fa-box-open mr-1.5 text-amber-700"></i>Recursos a utilizar</p>
+                            <p class="text-slate-700">Hojas bond A4, lápices de colores, crayolas, plumones gruesos, plastilina de colores variados y espacio de exhibición para el Mural de los Tachos Creativos.</p>
+                        </div>
+                        <div class="rounded-lg bg-amber-50 border border-amber-200 p-3">
+                            <p class="text-xs font-bold uppercase text-amber-900 mb-1"><i class="fa-solid fa-bullseye mr-1.5"></i>Finalidad de la actividad</p>
+                            <p class="text-slate-800">Promover la participación activa y el pensamiento divergente individual (fluidez y originalidad), articulándolo con el juicio crítico para seleccionar las 2 soluciones tecnológicas viables.</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- MOMENTO 3: CIERRE -->
+                <article class="rounded-xl border-2 border-teal-300/80 overflow-hidden">
+                    <div class="bg-teal-100/80 px-5 py-3 flex flex-wrap items-center justify-between gap-2 border-b border-teal-300/80">
+                        <div>
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-teal-900">Momento 3 • Procesos pedagógicos: Evaluación, Metacognición y Transferencia</span>
+                            <h3 class="text-base sm:text-lg font-extrabold text-emerald-950">CIERRE: Comunicación de diseños elegidos, metacognición y compromiso</h3>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-teal-800 text-white text-xs font-bold">
+                            <i class="fa-regular fa-clock mr-1"></i>10 min
+                        </span>
+                    </div>
+
+                    <div class="p-5 grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                        <div class="space-y-1.5">
+                            <p class="text-xs font-bold uppercase text-emerald-800"><i class="fa-solid fa-chalkboard-user mr-1.5"></i>Acciones del docente</p>
+                            <ul class="list-disc list-inside space-y-1 text-slate-700 leading-relaxed">
+                                <li><strong>Síntesis de resultados:</strong> Proclama junto con los niños los <strong>2 diseños ganadores</strong> que serán construidos en la siguiente sesión con material reciclado.</li>
+                                <li><strong>Metacognición:</strong> Formula preguntas reflexivas: <em>“¿Qué aprendimos hoy?”, “¿Qué fue más divertido: dibujar o moldear plastilina?”, “¿Por qué elegimos estos dos tachos y no otros?”</em>.</li>
+                                <li><strong>Transferencia:</strong> Anota el compromiso individual de cada estudiante respecto a los materiales reciclados que recolectará (cajas, botellas, tapas).</li>
+                            </ul>
+                        </div>
+                        <div class="space-y-1.5">
+                            <p class="text-xs font-bold uppercase text-amber-800"><i class="fa-solid fa-children mr-1.5"></i>Acciones de los niños</p>
+                            <ul class="list-disc list-inside space-y-1 text-slate-700 leading-relaxed">
+                                <li>Comunican oralmente cómo funcionarán los 2 tachos seleccionados cuando se instalen en el patio escolar.</li>
+                                <li>Reflexionan sobre su propio proceso creativo (cómo imaginaron varias soluciones) y expresan cómo se sintieron al compartir sus ideas sin temor.</li>
+                                <li>Asumen el compromiso de traer material reciclado para elaborar los tachos reales.</li>
+                            </ul>
+                        </div>
+                        <div class="rounded-lg bg-slate-50 border border-slate-200 p-3">
+                            <p class="text-xs font-bold uppercase text-slate-600 mb-1"><i class="fa-solid fa-box-open mr-1.5 text-teal-700"></i>Recursos a utilizar</p>
+                            <p class="text-slate-700">Mural de los Tachos Creativos con los 2 diseños seleccionados y cuadro de compromiso de materiales reciclados.</p>
+                        </div>
+                        <div class="rounded-lg bg-teal-50 border border-teal-200 p-3">
+                            <p class="text-xs font-bold uppercase text-teal-900 mb-1"><i class="fa-solid fa-bullseye mr-1.5"></i>Finalidad de la actividad</p>
+                            <p class="text-slate-800">Recoger y comunicar los aprendizajes logrados, promover la metacognición y proyectar las ideas creativas hacia una acción ambiental concreta.</p>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- =====================================================
+             VI. EVALUACIÓN DEL APRENDIZAJE (LISTA DE COTEJO)
+             ===================================================== -->
+        <section class="bg-white rounded-2xl shadow-sm border border-emerald-200/80 overflow-hidden">
+            <div class="bg-emerald-900 text-white px-6 py-3.5 flex items-center gap-2.5">
+                <i class="fa-solid fa-clipboard-check text-amber-300"></i>
+                <h2 class="text-base sm:text-lg font-extrabold uppercase tracking-wide">VI. Evaluación del Aprendizaje — Lista de Cotejo</h2>
+            </div>
+
+            <div class="p-5 sm:p-6 space-y-4">
+                <p class="text-xs sm:text-sm text-slate-600">
+                    <strong>Instrumento de evaluación formativa:</strong> Lista de cotejo para valorar el desempeño individual de cada estudiante en relación con el propósito, las actividades y las evidencias de aprendizaje.
+                </p>
+
+                <div class="overflow-x-auto rounded-xl border border-slate-300">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead>
+                            <tr class="bg-emerald-800 text-white uppercase tracking-wider text-xs">
+                                <th class="py-3 px-3.5 text-center w-12 border-r border-emerald-700">N.°</th>
+                                <th class="py-3 px-3.5 border-r border-emerald-700">Criterios / Indicadores de evaluación</th>
+                                <th class="py-3 px-3.5 border-r border-emerald-700">Evidencia vinculada</th>
+                                <th class="py-3 px-3.5 text-center w-16 border-r border-emerald-700">Logrado</th>
+                                <th class="py-3 px-3.5 text-center w-20">En proceso</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 text-slate-700">
+                            <tr class="hover:bg-emerald-50/40">
+                                <td class="py-3 px-3.5 font-bold text-center text-emerald-950 border-r border-slate-200">1</td>
+                                <td class="py-3 px-3.5 border-r border-slate-200">
+                                    <strong>Fluidez y originalidad creativa:</strong> Propone dos o más ideas distintas y originales de tachos divertidos mediante dibujos rápidos y/o modelado en plastilina.
+                                </td>
+                                <td class="py-3 px-3.5 text-xs text-slate-600 border-r border-slate-200">Bocetos y prototipos individuales en plastilina.</td>
+                                <td class="py-3 px-3.5 text-center text-slate-400 border-r border-slate-200">[ &nbsp; ]</td>
+                                <td class="py-3 px-3.5 text-center text-slate-400">[ &nbsp; ]</td>
+                            </tr>
+                            <tr class="hover:bg-emerald-50/40">
+                                <td class="py-3 px-3.5 font-bold text-center text-emerald-950 border-r border-slate-200">2</td>
+                                <td class="py-3 px-3.5 border-r border-slate-200">
+                                    <strong>Pertinencia con el problema ambiental:</strong> Explica cómo su diseño motiva a depositar las envolturas dentro del tacho para mantener limpio el patio escolar.
+                                </td>
+                                <td class="py-3 px-3.5 text-xs text-slate-600 border-r border-slate-200">Presentación oral del prototipo en el mural.</td>
+                                <td class="py-3 px-3.5 text-center text-slate-400 border-r border-slate-200">[ &nbsp; ]</td>
+                                <td class="py-3 px-3.5 text-center text-slate-400">[ &nbsp; ]</td>
+                            </tr>
+                            <tr class="hover:bg-emerald-50/40">
+                                <td class="py-3 px-3.5 font-bold text-center text-emerald-950 border-r border-slate-200">3</td>
+                                <td class="py-3 px-3.5 border-r border-slate-200">
+                                    <strong>Pensamiento crítico y viabilidad:</strong> Argumenta con criterios prácticos qué propuestas son posibles de construir con material reciclado al elegir las 2 ideas finales.
+                                </td>
+                                <td class="py-3 px-3.5 text-xs text-slate-600 border-r border-slate-200">Sustentación oral durante la votación crítica.</td>
+                                <td class="py-3 px-3.5 text-center text-slate-400 border-r border-slate-200">[ &nbsp; ]</td>
+                                <td class="py-3 px-3.5 text-center text-slate-400">[ &nbsp; ]</td>
+                            </tr>
+                            <tr class="hover:bg-emerald-50/40">
+                                <td class="py-3 px-3.5 font-bold text-center text-emerald-950 border-r border-slate-200">4</td>
+                                <td class="py-3 px-3.5 border-r border-slate-200">
+                                    <strong>Clima de respeto y metacognición:</strong> Respeta las creaciones de sus compañeros sin juzgar y comunica qué aprendió durante la experiencia.
+                                </td>
+                                <td class="py-3 px-3.5 text-xs text-slate-600 border-r border-slate-200">Cumplimiento de reglas y respuestas de cierre.</td>
+                                <td class="py-3 px-3.5 text-center text-slate-400 border-r border-slate-200">[ &nbsp; ]</td>
+                                <td class="py-3 px-3.5 text-center text-slate-400">[ &nbsp; ]</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             VII. REFERENCIAS BIBLIOGRÁFICAS
+             ===================================================== -->
+        <section class="bg-white rounded-2xl shadow-sm border border-emerald-200/80 overflow-hidden">
+            <div class="bg-emerald-900 text-white px-6 py-3.5 flex items-center gap-2.5">
+                <i class="fa-solid fa-book-bookmark text-amber-300"></i>
+                <h2 class="text-base sm:text-lg font-extrabold uppercase tracking-wide">VII. Referencias Bibliográficas</h2>
+            </div>
+
+            <div class="p-5 sm:p-6">
+                <ul class="space-y-2 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                    <li class="pl-5 -indent-5">
+                        Coon, D. (2016). <em>Introducción a la psicología: el acceso a la mente y la conducta. Mapas conceptuales y comentarios</em>. Cengage Learning.
+                    </li>
+                    <li class="pl-5 -indent-5">
+                        Guilera, L. (2011). <em>Anatomía de la creatividad</em>. Marge Books.
+                    </li>
+                    <li class="pl-5 -indent-5">
+                        Ministerio de Educación del Perú. (2016). <em>Currículo Nacional de la Educación Básica</em>. MINEDU.
+                    </li>
+                    <li class="pl-5 -indent-5">
+                        Pérez Arteaga, M. Á. (2020). <em>Creatividad: curiosidad, motivación y juego</em>. Prensas de la Universidad de Zaragoza.
+                    </li>
+                    <li class="pl-5 -indent-5">
+                        Sanz de Acedo Lizarraga, M. L. (2008). <em>Creatividad individual y grupal en la educación</em>. EIUNSA.
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA SIMPLE -->
+    <footer class="py-8 px-4 text-center text-xs sm:text-sm text-slate-500">
+        <p class="font-semibold text-emerald-900">&copy Callupe Llallico Aaron Sixto</p>
+    </footer>
+
+</body>
+</html>

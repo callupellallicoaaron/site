@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio Digital - Pensamiento Crítico y Creatividad (6 - 11 Años)</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+        :root {
+            /* Paleta de colores: Pensamiento Crítico (Índigo/Violeta) y Creatividad (Ámbar/Coral) */
+            --primary: #6d28d9;
+            --primary-hover: #5b21b6;
+            --primary-light: #f3e8ff;
+            --accent: #8b5cf6;
+            --accent-light: #f59e0b; /* Destello creativo dorado/ámbar */
+            --bg: #faf8ff;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --text: #3b0764;
+            --text-dark: #0f172a;
+            --text-muted: #64748b;
+            --border: rgba(139, 92, 246, 0.22);
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            --shadow-md: 0 10px 25px -5px rgba(109, 40, 217, 0.12), 0 8px 10px -6px rgba(109, 40, 217, 0.06);
+            --shadow-lg: 0 20px 25px -5px rgba(109, 40, 217, 0.18), 0 10px 10px -5px rgba(245, 158, 11, 0.08);
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg);
+            
+            /* Textura sutil + Resplandores creativos + Cuadrícula tipo cuaderno de ideas */
+            background-image: 
+                url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.04'/%3E%3C/svg%3E"),
+                radial-gradient(circle at 12% 12%, rgba(139, 92, 246, 0.14) 0%, transparent 45%),
+                radial-gradient(circle at 88% 88%, rgba(245, 158, 11, 0.10) 0%, transparent 50%),
+                linear-gradient(rgba(139, 92, 246, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(139, 92, 246, 0.04) 1px, transparent 1px);
+            
+            background-size: 150px 150px, 100% 100%, 100% 100%, 24px 24px, 24px 24px;
+            background-position: 0 0, 0 0, 0 0, -1px -1px, -1px -1px;
+            background-attachment: fixed;
+            
+            color: var(--text-dark);
+            margin: 0;
+            padding: 2rem 1rem;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* Encabezado / Portada Compacta */
+        header {
+            position: relative;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.80) 100%);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            border-top: 6px solid var(--primary);
+            border-bottom: 6px solid var(--accent-light);
+            border-radius: 16px;
+            padding: 1.25rem 1.75rem;
+            margin-bottom: 2.25rem;
+            box-shadow: 0 15px 35px -5px rgba(109, 40, 217, 0.14), 0 5px 15px rgba(0, 0, 0, 0.04);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5rem;
+            flex-wrap: wrap; 
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            overflow: hidden;
+        }
+
+        /* Ornamento de fondo sutil (destello creativo) */
+        header::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, rgba(245, 158, 11, 0.10) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        header:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 40px -5px rgba(109, 40, 217, 0.18), 0 10px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .header-brand {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo-utp {
+            height: 48px;
+            width: auto;
+            object-fit: contain;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.08));
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        header:hover .logo-utp {
+            transform: scale(1.05) rotate(-2deg);
+        }
+
+        .header-title-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+
+        h1 {
+            font-size: 1.38rem;
+            background: linear-gradient(120deg, #3b0764 0%, #6d28d9 55%, #d97706 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 0;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.25;
+        }
+
+        .course-badge {
+            background: linear-gradient(135deg, var(--primary), var(--accent-light));
+            color: white;
+            font-size: 0.75rem;
+            padding: 0.22rem 0.85rem;
+            border-radius: 20px;
+            font-weight: 700;
+            border: none;
+            display: inline-block;
+            width: fit-content;
+            box-shadow: 0 4px 10px rgba(109, 40, 217, 0.25);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .header-left-col {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+            flex: 1;
+        }
+
+        .header-sub-info {
+            display: flex; 
+            flex-direction: row;
+            flex-wrap: wrap;
+            gap: 1rem 1.25rem; 
+            border-top: 1px dashed rgba(139, 92, 246, 0.3);
+            padding-top: 1.15rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header-right-col {
+            border-left: 2px dashed rgba(139, 92, 246, 0.3);
+            padding-left: 1.5rem;
+            min-width: 260px;
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+
+        .info-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+            background: rgba(255, 255, 255, 0.55);
+            padding: 0.65rem 1rem;
+            border-radius: 10px;
+            border: 1px solid rgba(243, 232, 255, 0.9);
+            transition: background 0.3s ease, border-color 0.3s ease, transform 0.2s ease;
+        }
+        
+        .info-item:hover {
+            background: rgba(243, 232, 255, 0.65);
+            border-color: rgba(139, 92, 246, 0.35);
+            transform: translateY(-2px);
+        }
+
+        .info-label {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.74rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--primary);
+            font-weight: 800;
+        }
+
+        /* Iconos temáticos de Pensamiento Crítico y Creatividad */
+        .estudiantes-item .info-label::before { content: '👥'; font-size: 1rem; }
+        .docente-item .info-label::before { content: '👩‍🏫'; font-size: 1rem; }
+        .seccion-item .info-label::before { content: '📌'; font-size: 1rem; }
+        .grupo-item .info-label::before { content: '💡'; font-size: 1rem; }
+
+        .info-value {
+            font-weight: 600;
+            color: var(--text-dark);
+            line-height: 1.45;
+            font-size: 0.9rem;
+        }
+
+        /* Grid centrado para los 3 botones / sesiones */
+        .sessions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.75rem;
+            margin-top: 0.5rem;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .session-card {
+            background-color: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.75);
+            border-radius: 18px;
+            padding: 1.75rem;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.6s ease-out backwards;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 1.25rem;
+        }
+
+        .session-card:nth-child(1) { animation-delay: 0.08s; }
+        .session-card:nth-child(2) { animation-delay: 0.16s; }
+        .session-card:nth-child(3) { animation-delay: 0.24s; }
+
+        .session-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--accent-light));
+            opacity: 0.9;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .session-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+            border-color: rgba(139, 92, 246, 0.45);
+        }
+
+        .session-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .session-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px dashed rgba(139, 92, 246, 0.2);
+            padding-bottom: 0.85rem;
+        }
+
+        .session-tag {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--primary);
+            background: var(--primary-light);
+            padding: 0.3rem 0.75rem;
+            border-radius: 20px;
+        }
+
+        .session-icon {
+            font-size: 1.35rem;
+            background: #fef3c7;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            box-shadow: 0 2px 6px rgba(245, 158, 11, 0.18);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            border: none;
+            padding: 0.9rem 1.2rem;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(109, 40, 217, 0.25);
+        }
+
+        .btn-left {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .btn-arrow {
+            font-size: 1.1rem;
+            transition: transform 0.25s ease;
+        }
+
+        .btn:hover .btn-arrow {
+            transform: translateX(4px);
+        }
+
+        /* Efecto hover luminoso en el botón */
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn:hover {
+            background: linear-gradient(135deg, var(--primary-hover), var(--primary));
+            box-shadow: 0 6px 16px rgba(109, 40, 217, 0.35);
+            transform: translateY(-2px);
+        }
+
+        .btn:hover::after {
+            left: 100%;
+        }
+
+        .btn:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        @media (max-width: 900px) {
+            header {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 1.5rem;
+                padding: 1.5rem;
+                border-top: 5px solid var(--primary);
+                border-bottom: 5px solid var(--accent-light);
+            }
+
+            .header-right-col {
+                border-left: none;
+                border-top: 2px dashed rgba(139, 92, 246, 0.3);
+                padding-left: 0;
+                padding-top: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 1rem 0.5rem;
+            }
+            .sessions-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Portada Compacta con Logo, Datos Académicos y Estilo Creativo -->
+        <header>
+            <div class="header-left-col">
+                <div class="header-brand">
+                    <img src="https://visualizate.utpxpedition.com/sites/default/files/2020-02/logo-visualizate.png" alt="Logo UTP" class="logo-utp">
+                    <div class="header-title-group">
+                        <h1>
+                            Pensamiento Crítico y Creatividad (6 - 11 Años)
+                        </h1>
+                        <span class="course-badge">Portafolio Digital</span>
+                    </div>
+                </div>
+
+                <div class="header-sub-info">
+                    <div class="info-item docente-item">
+                        <span class="info-label">Docente</span>
+                        <span class="info-value">Eloisa Monica Sanchez Santillan</span>
+                    </div>
+                    <div class="info-item seccion-item">
+                        <span class="info-label">Sección</span>
+                        <span class="info-value">43621</span>
+                    </div>
+                    <div class="info-item grupo-item">
+                        <span class="info-label">Grupo</span>
+                        <span class="info-value">1</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="header-right-col">
+                <div class="info-item estudiantes-item">
+                    <span class="info-label">Estudiantes</span>
+                    <span class="info-value">Aaron Sixto Callupe Llallico</span>
+                    <span class="info-value">Arana Areche Adelina</span>
+                    <span class="info-value">Estefany Inga Moreno</span>
+                    <span class="info-value">Ruth Sanchez Verastegui</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="sessions-grid" id="sessionsContainer">
+        </main>
+    </div>
+
+    <script>
+        const container = document.getElementById('sessionsContainer');
+
+        // Configuración editable de los 3 botones.
+        // Puedes cambiar libremente "nombreBoton", "etiqueta", "icono" o "archivo" según necesites.
+        const sesionesData = [
+            {
+                etiqueta: "Sesion 01",
+                icono: "🧠",
+                nombreBoton: "¡Un recreo para todos en San Hilarión!",
+                archivo: "Sesion-1.html"
+            },
+            {
+                etiqueta: "Sesion 02",
+                icono: "💡",
+                nombreBoton: "Diseñamos tachos divertidos con dibujos y plastilina para cuidar nuestro patio escolar",
+                archivo: "Sesion-2.html"
+            },
+            {
+                etiqueta: "Sesion 03",
+                icono: "🎨",
+                nombreBoton: "Aprendemos y validamos el vocabulario de los vegetales en inglés con el prototipo interactivo Vegetables",
+                archivo: "Sesion-3.html"
+            }
+        ];
+
+        sesionesData.forEach(data => {
+            const card = document.createElement('div');
+            card.className = 'session-card';
+
+            card.innerHTML = `
+                <div class="session-header">
+                    <span class="session-tag">${data.etiqueta}</span>
+                    <span class="session-icon">${data.icono}</span>
+                </div>
+                <button class="btn" onclick="abrirSesion('${data.archivo}')">
+                    <span class="btn-left">
+                        <span>📄</span>
+                        <span>${data.nombreBoton}</span>
+                    </span>
+                    <span class="btn-arrow"></span>
+                </button>
+            `;
+
+            container.appendChild(card);
+        });
+
+        // Función que redirige al archivo .html correspondiente
+        function abrirSesion(archivo) {
+            window.location.href = archivo;
+        }
+    </script>
+
+</body>
+</html>

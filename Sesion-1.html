@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sesión de Aprendizaje - Estructura MINEDU</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons para iconografía limpia -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        minedu: {
+                            50: '#f0f4f8',
+                            100: '#d9e2ec',
+                            500: '#334e68',
+                            700: '#243b53',
+                            900: '#102a43',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Transiciones suaves para los acordeones */
+        .accordion-content {
+            transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out, padding 0.3s ease-in-out;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            padding-top: 0;
+            padding-bottom: 0;
+        }
+        .accordion-content.open {
+            max-height: 15000px; /* AUMENTADO PARA EVITAR QUE SE CORTE EL CONTENIDO DE LAS IMÁGENES */
+            opacity: 1;
+            padding-top: 1.5rem;
+            padding-bottom: 1.5rem;
+        }
+        .chevron {
+            transition: transform 0.3s ease;
+        }
+        .open-chevron {
+            transform: rotate(180deg);
+        }
+
+        /* Estilos base de inputs para que se vean limpios */
+        input[type="text"], input[type="date"], input[type="time"], textarea {
+            width: 100%;
+            border: 1px solid #d1d5db;
+            border-radius: 0.375rem;
+            padding: 0.5rem 0.75rem;
+            font-size: 0.875rem;
+            line-height: 1.25rem;
+            color: #1f2937;
+            background-color: #ffffff;
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+        }
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.5);
+        }
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        /* ====== Estilos de Impresión ====== */
+        @media print {
+            body {
+                background-color: white;
+                font-size: 11pt;
+            }
+            .no-print {
+                display: none !important;
+            }
+            /* Expandir todos los acordeones para imprimir */
+            .accordion-content {
+                max-height: none !important;
+                opacity: 1 !important;
+                overflow: visible !important;
+                padding-top: 1rem !important;
+                padding-bottom: 1rem !important;
+                display: block !important;
+            }
+            .accordion-header {
+                pointer-events: none;
+                border-bottom: 2px solid #243b53;
+                background: transparent !important;
+                color: #102a43 !important;
+                padding-left: 0;
+                padding-right: 0;
+            }
+            .accordion-header i {
+                display: none;
+            }
+            .shadow-lg, .shadow-sm {
+                box-shadow: none !important;
+            }
+            .container {
+                max-width: 100% !important;
+                padding: 0 !important;
+            }
+            main {
+                background: transparent !important;
+                border: none !important;
+            }
+            /* Simplificar inputs para impresión (que parezcan texto normal si están llenos, o líneas si están vacíos) */
+            input, textarea {
+                border: 1px solid #e5e7eb !important;
+                box-shadow: none !important;
+                background-color: transparent !important;
+            }
+            .print-break-inside-avoid {
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body class="bg-minedu-50 text-gray-800 font-sans antialiased pb-20">
+
+    <div class="container mx-auto px-4 max-w-5xl pt-8">
+        
+        <!-- Header / Controles -->
+        <div class="flex flex-col md:flex-row justify-between items-center mb-6 gap-4">
+            <div>
+                <h1 class="text-3xl font-bold text-minedu-900 tracking-tight">Diseño de Sesión de Aprendizaje</h1>
+                <p class="text-sm text-minedu-500 mt-1 font-medium text-lg">¡Un recreo para todos en San Hilarión!</p>
+            </div>
+            
+        </div>
+
+        <!-- Contenedor Principal del Formulario -->
+        <main class="bg-white rounded-xl shadow-lg border border-gray-100 overflow-hidden text-gray-800">
+            
+            <!-- I. Datos Informativos -->
+            <div class="border-b border-gray-200 print-break-inside-avoid">
+                <button class="accordion-header w-full flex justify-between items-center p-5 bg-gray-50 hover:bg-gray-100 transition-colors text-left focus:outline-none" onclick="toggleAccordion('datos-informativos')">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-minedu-700 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold text-sm">I</span>
+                        <h2 class="text-lg font-bold text-minedu-900 uppercase tracking-wide">Datos Informativos</h2>
+                    </div>
+                    <i class="ph ph-caret-down text-xl text-gray-500 chevron" id="icon-datos-informativos"></i>
+                </button>
+                <div class="accordion-content px-6 open" id="content-datos-informativos">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-y-6 gap-x-8">
+                        <div>
+                            <span class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Institución Educativa</span>
+                            <p class="font-medium text-gray-900">San Hilarión</p>
+                        </div>
+                        <div>
+                            <span class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Docente</span>
+                            <p class="font-medium text-gray-900">Aaron Sixto Callupe Llallico</p>
+                        </div>
+                        <div>
+                            <span class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Área Curricular</span>
+                            <p class="font-medium text-gray-900">Personal Social</p>
+                        </div>
+                        <div class="md:col-span-2">
+                            <span class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Grado y Sección</span>
+                            <p class="font-medium text-gray-900">4to de Primaria <span class="text-gray-500 font-normal">(9 años - etapa de operaciones concretas)</span></p>
+                        </div>
+                        <div>
+                            <span class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Duración</span>
+                            <p class="font-medium text-gray-900">30 minutos</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- II. Propósitos de Aprendizaje -->
+            <div class="border-b border-gray-200 print-break-inside-avoid">
+                <button class="accordion-header w-full flex justify-between items-center p-5 bg-gray-50 hover:bg-gray-100 transition-colors text-left focus:outline-none" onclick="toggleAccordion('propositos')">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-minedu-700 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold text-sm">II</span>
+                        <h2 class="text-lg font-bold text-minedu-900 uppercase tracking-wide">Propósitos de Aprendizaje</h2>
+                    </div>
+                    <i class="ph ph-caret-down text-xl text-gray-500 chevron" id="icon-propositos"></i>
+                </button>
+                <div class="accordion-content px-6 open" id="content-propositos">
+                    <div class="space-y-5">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="bg-blue-50/50 p-4 rounded-lg border border-blue-100">
+                                <span class="block text-sm font-bold text-blue-900 mb-2">Competencia (CNEB)</span>
+                                <p class="text-sm text-gray-800 leading-relaxed">Convive y participa democráticamente en la búsqueda del bien común.</p>
+                            </div>
+                            <div class="bg-blue-50/50 p-4 rounded-lg border border-blue-100">
+                                <span class="block text-sm font-bold text-blue-900 mb-2">Capacidades</span>
+                                <ul class="list-disc list-inside text-sm text-gray-800 space-y-1">
+                                    <li>Interactúa con todas las personas.</li>
+                                    <li>Construye normas y asume acuerdos y leyes.</li>
+                                    <li>Maneja conflictos de manera constructiva.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <span class="block text-sm font-bold text-gray-700 mb-1">Desempeño</span>
+                            <p class="text-sm text-gray-800 bg-gray-50 p-3 rounded border border-gray-200">Participa en la elaboración de acuerdos de convivencia en el patio, escucha las propuestas de sus compañeros y explica la importancia de la participación de todos.</p>
+                        </div>
+                        
+                        <div>
+                            <span class="block text-sm font-bold text-gray-700 mb-1">Enfoques Transversales</span>
+                            <p class="text-sm text-gray-800 flex items-center gap-2">
+                                <span class="px-2 py-1 bg-indigo-100 text-indigo-800 rounded-md text-xs font-semibold">Enfoque de Derechos</span>
+                                <span class="px-2 py-1 bg-purple-100 text-purple-800 rounded-md text-xs font-semibold">Enfoque de Igualdad de Género</span>
+                            </p>
+                        </div>
+
+                        <div class="mt-4 border-l-4 border-orange-500 pl-4 py-1">
+                            <span class="block text-sm font-bold text-orange-700 mb-1">Problema Real (Conflicto Cognitivo)</span>
+                            <p class="text-sm text-gray-800 italic">Los estudiantes discuten constantemente por el uso de las canchas de fútbol durante el recreo, excluyendo a las niñas y a los niños más pequeños.</p>
+                        </div>
+                        <div class="mt-4 border-l-4 border-purple-500 pl-4 py-3 bg-purple-50 rounded-r-lg shadow-sm">
+                            <span class="block text-sm font-bold text-purple-800 mb-1">Vinculación Pedagógica Integrada</span>
+                            <p class="text-sm text-purple-900 leading-relaxed">Se establece una coherencia directa: el <strong>propósito de aprendizaje</strong> (convivencia democrática) se logra a través de la <strong>estrategia pedagógica</strong> (aprendizaje experiencial y juego de roles), ejecutada sistemáticamente en la <strong>secuencia de la actividad</strong> (mapeo, juego, debate), lo cual garantiza la generación de la <strong>evidencia esperada</strong> (Acuerdo de Convivencia).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- III. Secuencia Didáctica -->
+            <div class="border-b border-gray-200">
+                <button class="accordion-header w-full flex justify-between items-center p-5 bg-gray-50 hover:bg-gray-100 transition-colors text-left focus:outline-none" onclick="toggleAccordion('secuencia')">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-minedu-700 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold text-sm">III</span>
+                        <h2 class="text-lg font-bold text-minedu-900 uppercase tracking-wide">Secuencia Didáctica</h2>
+                    </div>
+                    <i class="ph ph-caret-down text-xl text-gray-500 chevron" id="icon-secuencia"></i>
+                </button>
+                <div class="accordion-content px-6 open" id="content-secuencia">
+                    
+                    <div class="space-y-6">
+                        <!-- INICIO -->
+                        <div class="border border-green-200 rounded-lg overflow-hidden print-break-inside-avoid">
+                            <div class="bg-green-50 px-5 py-3 border-b border-green-200 flex flex-col md:flex-row md:justify-between md:items-center gap-2">
+                                <div>
+                                    <h3 class="font-bold text-green-900 text-lg">INICIO <span class="text-sm font-normal text-green-700 ml-2">- Fase de Exploración</span></h3>
+                                </div>
+                                <div class="inline-block bg-green-200 text-green-900 px-3 py-1 rounded-full text-xs font-bold shadow-sm">
+                                    10 minutos
+                                </div>
+                            </div>
+                            <div class="p-5 bg-white space-y-4">
+                                <div class="mb-2 flex flex-wrap gap-2">
+                                    <span class="px-2 py-1 bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-semibold rounded-md shadow-sm">💡 Teoría: Exploración</span>
+                                    <span class="px-2 py-1 bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold rounded-md shadow-sm">🧠 Dimensión: Cognitiva y Física (Análisis espacial)</span>
+                                    <span class="px-2 py-1 bg-amber-50 text-amber-700 border border-amber-200 text-xs font-semibold rounded-md shadow-sm">🔎 P. Crítico: Cuestionar equidad</span>
+                                    <span class="px-2 py-1 bg-rose-50 text-rose-700 border border-rose-200 text-xs font-semibold rounded-md shadow-sm">🎨 Creatividad: Codificar croquis</span>
+                                </div>
+                                <div class="text-sm">
+                                    <span class="font-bold text-gray-800">Anclaje en la realidad:</span> Salida al patio real para evitar respuestas teóricas automáticas.
+                                </div>
+                                <ul class="space-y-3 text-sm text-gray-700">
+                                    <li class="flex gap-3"><i class="ph-fill ph-check-circle text-green-500 text-lg mt-0.5"></i> <div class="w-full"><strong>Paso 1 (Mapeo Físico):</strong> Los estudiantes salen con hojas y colores. Dibujan un croquis rápido del patio escolar.
+                                        <div class="mt-3 flex flex-wrap gap-3">
+                                            <img src="2.jpeg" class="h-48 w-auto rounded-lg shadow-sm border border-gray-200" alt="Fase 1">
+                                        </div>
+                                    </div></li>
+                                    <li class="flex gap-3"><i class="ph-fill ph-check-circle text-green-500 text-lg mt-0.5"></i> <div class="w-full"><strong>Paso 2 (Identificación):</strong> Pintan de rojo las zonas que ocupan los que juegan fútbol, y de azul los espacios sobrantes para los demás.
+                                        <div class="mt-3 flex flex-wrap gap-3">
+                                            <img src="12.jpeg" class="h-48 w-auto rounded-lg shadow-sm border border-gray-200" alt="Fase 2">
+                                            <img src="13.jpeg" class="h-48 w-auto rounded-lg shadow-sm border border-gray-200" alt="Fase 2">
+                                        </div>
+                                    </div></li>
+                                    <li class="flex gap-3"><i class="ph-fill ph-check-circle text-green-500 text-lg mt-0.5"></i> <div class="w-full"><strong>Paso 3 (Andamiaje Docente):</strong> Aplicación de cuestionamiento socrático profundo: <span class="italic text-gray-900">"¿Cómo sabes que esa distribución es justa?"</span> y <span class="italic text-gray-900">"¿Qué pasaría si todos quisiéramos usar el centro del patio al mismo tiempo?"</span>.
+                                        <div class="mt-3 flex flex-wrap gap-3">
+                                            <img src="1.jpeg" class="h-48 w-auto rounded-lg shadow-sm border border-gray-200" alt="Fase 3">
+                                        </div>
+                                    </div></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- DESARROLLO -->
+                        <div class="border border-yellow-300 rounded-lg overflow-hidden print-break-inside-avoid shadow-sm">
+                            <div class="bg-yellow-50 px-5 py-3 border-b border-yellow-200 flex flex-col md:flex-row md:justify-between md:items-center gap-2">
+                                <div>
+                                    <h3 class="font-bold text-yellow-900 text-lg">DESARROLLO <span class="text-sm font-normal text-yellow-700 ml-2">- Fase de Empatía</span></h3>
+                                </div>
+                                <div class="inline-block bg-yellow-200 text-yellow-900 px-3 py-1 rounded-full text-xs font-bold shadow-sm">
+                                    10 minutos
+                                </div>
+                            </div>
+                            <div class="p-5 bg-white space-y-4">
+                                <div class="mb-2 flex flex-wrap gap-2">
+                                    <span class="px-2 py-1 bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-semibold rounded-md shadow-sm">💡 Teoría: Juego</span>
+                                    <span class="px-2 py-1 bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold rounded-md shadow-sm">🧠 Dimensión: Socioemocional (Empatía)</span>
+                                    <span class="px-2 py-1 bg-amber-50 text-amber-700 border border-amber-200 text-xs font-semibold rounded-md shadow-sm">🔎 P. Crítico: Analizar exclusión</span>
+                                    <span class="px-2 py-1 bg-rose-50 text-rose-700 border border-rose-200 text-xs font-semibold rounded-md shadow-sm">🎨 Creatividad: Adaptar juego a espacio</span>
+                                </div>
+                                <div class="text-sm bg-yellow-50/50 p-3 rounded border-l-2 border-yellow-400">
+                                    <span class="font-bold text-gray-800">Motor Lúdico:</span> Uso del juego para superar el egocentrismo y fomentar la empatía cognitiva y el análisis multiperspectiva (Pérez Arteaga, 2020).
+                                </div>
+                                <ul class="space-y-3 text-sm text-gray-700">
+                                    <li class="flex gap-3"><i class="ph-fill ph-play-circle text-yellow-500 text-lg mt-0.5"></i> <div class="w-full"><strong>Paso 1 (Preparación):</strong> El docente delimita un espacio muy pequeño en el patio usando tizas o aros.
+                                        <div class="mt-3 flex flex-wrap gap-3">
+                                            <img src="8.jpeg" class="h-48 w-auto rounded-lg shadow-sm border border-gray-200" alt="Fase 1">
+                                        </div>
+                                    </div></li>
+                                    <li class="flex gap-3"><i class="ph-fill ph-users-three text-yellow-500 text-lg mt-0.5"></i> <div class="w-full"><strong>Paso 2 (Roles Cruzados):</strong> Los niños que usualmente juegan fútbol asumen el rol de <span class="italic">"los más pequeños que quieren correr"</span>, mientras que las niñas o niños pequeños toman el rol de <span class="italic">"los futbolistas"</span>.
+                                        <div class="mt-3 flex flex-wrap gap-3">
+                                            <img src="9.jpeg" class="h-48 w-auto rounded-lg shadow-sm border border-gray-200" alt="Fase 2">
+                                        </div>
+                                    </div></li>
+                                    <li class="flex gap-3"><i class="ph-fill ph-person-simple-run text-yellow-500 text-lg mt-0.5"></i> <div class="w-full"><strong>Paso 3 (Experimentación):</strong> Intentan realizar sus actividades lúdicas simultáneamente dentro del espacio reducido.
+                                        <div class="mt-3 flex flex-wrap gap-3">
+                                            <img src="10.jpeg" class="h-48 w-auto rounded-lg shadow-sm border border-gray-200" alt="Fase 3">
+                                        </div>
+                                    </div></li>
+                                    <li class="flex gap-3"><i class="ph-fill ph-brain text-yellow-500 text-lg mt-0.5"></i> <div class="w-full"><strong>Paso 4 (Metacognición):</strong> Tras chocar o frustrarse, se detiene el juego. Los estudiantes verbalizan cómo se sintieron en ese rol, asimilando la experiencia de exclusión.
+                                        <div class="mt-3 flex flex-wrap gap-3">
+                                            <img src="11.jpeg" class="h-48 w-auto rounded-lg shadow-sm border border-gray-200" alt="Fase 4">
+                                        </div>
+                                    </div></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- CIERRE -->
+                        <div class="border border-red-200 rounded-lg overflow-hidden print-break-inside-avoid">
+                            <div class="bg-red-50 px-5 py-3 border-b border-red-200 flex flex-col md:flex-row md:justify-between md:items-center gap-2">
+                                <div>
+                                    <h3 class="font-bold text-red-900 text-lg">CIERRE <span class="text-sm font-normal text-red-700 ml-2">- Fase de Resolución</span></h3>
+                                </div>
+                                <div class="inline-block bg-red-200 text-red-900 px-3 py-1 rounded-full text-xs font-bold shadow-sm">
+                                    10 minutos
+                                </div>
+                            </div>
+                            <div class="p-5 bg-white space-y-4">
+                                <div class="mb-2 flex flex-wrap gap-2">
+                                    <span class="px-2 py-1 bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-semibold rounded-md shadow-sm">💡 Teoría: Colaboración y Resolución de Problemas</span>
+                                    <span class="px-2 py-1 bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold rounded-md shadow-sm">🧠 Dimensión: Social y Moral (Normas)</span>
+                                    <span class="px-2 py-1 bg-amber-50 text-amber-700 border border-amber-200 text-xs font-semibold rounded-md shadow-sm">🔎 P. Crítico: Debatir soluciones</span>
+                                    <span class="px-2 py-1 bg-rose-50 text-rose-700 border border-rose-200 text-xs font-semibold rounded-md shadow-sm">🎨 Creatividad: Diseñar Acuerdo</span>
+                                </div>
+                                <div class="text-sm">
+                                    <span class="font-bold text-gray-800">Co-creación y Agencia Social:</span> Uso de la creatividad grupal para lograr consenso y acción transformadora (Sanz de Acedo, 2008).
+                                </div>
+                                <ul class="space-y-3 text-sm text-gray-700">
+                                    <li class="flex gap-3"><i class="ph-fill ph-arrow-fat-lines-right text-red-400 text-lg mt-0.5"></i> <div class="w-full"><strong>Paso 1 (Organización):</strong> Retorno al aula y formación de grupos cooperativos.
+                                        <div class="mt-3 flex flex-wrap gap-3">
+                                            <img src="7.jpeg" class="h-48 w-auto rounded-lg shadow-sm border border-gray-200" alt="Fase 1">
+                                        </div>
+                                    </div></li>
+                                    <li class="flex gap-3"><i class="ph-fill ph-identification-card text-red-400 text-lg mt-0.5"></i> <div><strong>Paso 2 (Roles de Grupo):</strong> Se asignan roles: un <strong>'diseñador'</strong> (propone la idea), un <strong>'crítico'</strong> (evalúa si es justa para todos) y un <strong>'comunicador'</strong> (expone al aula).</div></li>
+                                    <li class="flex gap-3"><i class="ph-fill ph-chats text-red-400 text-lg mt-0.5"></i> <div class="w-full"><strong>Paso 3 (Debate):</strong> Los estudiantes debaten y estructuran soluciones reales (ej. turnos por días, división equitativa, juegos integrados).
+                                        <div class="mt-3 flex flex-wrap gap-3">
+                                            <img src="6.jpeg" class="h-48 w-auto rounded-lg shadow-sm border border-gray-200" alt="Fase 3">
+                                        </div>
+                                    </div></li>
+                                    <li class="flex gap-3"><i class="ph-fill ph-file-text text-red-400 text-lg mt-0.5"></i> <div class="w-full"><strong>Paso 4 (Producto Final):</strong> Redacción colectiva y fundamentada del <strong>'Acuerdo de Convivencia del Patio'</strong>.
+                                        <div class="mt-3 flex flex-wrap gap-3">
+                                            <img src="5.jpeg" class="h-48 w-auto rounded-lg shadow-sm border border-gray-200" alt="Fase 4">
+                                            <img src="3.jpeg" class="h-48 w-auto rounded-lg shadow-sm border border-gray-200" alt="Fase 4">
+                                            <img src="4.jpeg" class="h-48 w-auto rounded-lg shadow-sm border border-gray-200" alt="Fase 4">
+                                        </div>
+                                    </div></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- IV. Evaluación y Recursos -->
+            <div class="print-break-inside-avoid">
+                <button class="accordion-header w-full flex justify-between items-center p-5 bg-gray-50 hover:bg-gray-100 transition-colors text-left focus:outline-none" onclick="toggleAccordion('evaluacion')">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-minedu-700 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold text-sm">IV</span>
+                        <h2 class="text-lg font-bold text-minedu-900 uppercase tracking-wide">Evaluación, Recursos y Bibliografía</h2>
+                    </div>
+                    <i class="ph ph-caret-down text-xl text-gray-500 chevron" id="icon-evaluacion"></i>
+                </button>
+                <div class="accordion-content px-6 open" id="content-evaluacion">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-2">
+                        <div class="bg-gray-50 rounded-lg p-4 border border-gray-200">
+                            <div class="flex items-center gap-2 mb-2">
+                                <i class="ph ph-medal text-xl text-minedu-700"></i>
+                                <span class="block text-sm font-bold text-gray-700 uppercase">Evidencia de Aprendizaje</span>
+                            </div>
+                            <p class="text-sm text-gray-800">'Acuerdo de Convivencia del Patio' validado socialmente.</p>
+                        </div>
+                        <div class="bg-gray-50 rounded-lg p-4 border border-gray-200">
+                            <div class="flex items-center gap-2 mb-2">
+                                <i class="ph ph-clipboard-text text-xl text-minedu-700"></i>
+                                <span class="block text-sm font-bold text-gray-700 uppercase">Instrumento de Evaluación</span>
+                            </div>
+                            <p class="text-sm text-gray-800">Lista de Cotejo.</p>
+                        </div>
+                        <div class="bg-gray-50 rounded-lg p-4 border border-gray-200">
+                            <div class="flex items-center gap-2 mb-2">
+                                <i class="ph ph-toolbox text-xl text-minedu-700"></i>
+                                <span class="block text-sm font-bold text-gray-700 uppercase">Recursos y Materiales</span>
+                            </div>
+                            <p class="text-sm text-gray-800">Hojas bond, colores (rojo/azul), tizas/aros, papelotes, plumones.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg p-5 border border-gray-200 mt-6 shadow-sm print-break-inside-avoid">
+                        <div class="flex items-center gap-2 mb-3">
+                            <i class="ph ph-books text-xl text-minedu-700"></i>
+                            <span class="block text-sm font-bold text-gray-700 uppercase">Bibliografía (Sustento Teórico)</span>
+                        </div>
+                        <ul class="list-disc list-inside text-sm text-gray-800 space-y-2">
+                            <li><strong>MINEDU (2016).</strong> Currículo Nacional de la Educación Básica.</li>
+                            <li><strong>Piaget, J. (1999).</strong> De la pedagogía. Buenos Aires: Paidós. <em class="text-gray-500">(Sustento para etapa de operaciones concretas y pensamiento reversible a los 9 años).</em></li>
+                            <li><strong>Vygotsky, L. (1978).</strong> El desarrollo de los procesos psicológicos superiores. <em class="text-gray-500">(Sustento sobre la colaboración, interacción social y el juego como motores del desarrollo).</em></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+        </main>
+        
+        
+
+    </div>
+
+    <!-- Script para lógica de los acordeones -->
+    <script>
+        function toggleAccordion(id) {
+            const content = document.getElementById(`content-${id}`);
+            const icon = document.getElementById(`icon-${id}`);
+            
+            if (content.classList.contains('open')) {
+                content.classList.remove('open');
+                icon.classList.remove('open-chevron');
+            } else {
+                content.classList.add('open');
+                icon.classList.add('open-chevron');
+            }
+        }
+
+        // Inicializar íconos en estado abierto ya que inician con clase 'open'
+        document.addEventListener('DOMContentLoaded', () => {
+            const accordions = ['datos-informativos', 'propositos', 'secuencia', 'evaluacion'];
+            accordions.forEach(id => {
+                const icon = document.getElementById(`icon-${id}`);
+                if(icon) {
+                    icon.classList.add('open-chevron');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

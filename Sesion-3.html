@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sesión de Aprendizaje 3.° Primaria: Vegetables | Grupo 9 - UTP</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fuente Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Íconos Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @media print {
+            .no-print { display: none !important; }
+            body { background-color: white !important; }
+            .shadow-sm, .shadow-md, .shadow-lg { box-shadow: none !important; }
+        }
+        .proto-wrapper {
+            width: 100%;
+            height: 75vh;
+            min-height: 520px;
+            max-height: 740px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+        .proto-iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 1rem;
+            display: block;
+        }
+    </style>
+</head>
+<body class="bg-[#f4f8f5] text-slate-800 font-sans antialiased">
+
+    <!-- ENCABEZADO INSTITUCIONAL -->
+    <header class="bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-800 text-white py-10 sm:py-14 px-4 border-b-4 border-amber-400">
+        <div class="max-w-5xl mx-auto text-center space-y-4">
+            
+            <div class="inline-block px-4 py-1 rounded-full bg-white/10 border border-white/20 text-xs font-semibold tracking-wider uppercase text-emerald-100">
+                Sesión de Aprendizaje Nº 03
+            </div>
+            <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight max-w-4xl mx-auto">
+                “Aprendemos, escribimos y describimos vegetales en inglés con el prototipo interactivo Vegetables 🥦”
+            </h1>
+            <p class="text-emerald-100 text-sm sm:text-base max-w-2xl mx-auto">
+                Aplicación pedagógica de prototipado interactivo gamificado (7 estaciones) articulado al pensamiento crítico y creativo para IV Ciclo.
+            </p>
+
+            <!-- Botones rápidos -->
+            <div class="no-print flex flex-wrap justify-center gap-3 pt-1">
+                <a href="#prototipo-vegetables" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-amber-400 text-emerald-950 hover:bg-amber-300 transition-colors shadow-sm">
+                    <i class="fa-solid fa-play"></i> Probar Prototipo "Vegetables" en Vivo
+                </a>
+                
+            </div>
+
+            <!-- Integrantes Grupo 9 -->
+            <div class="pt-2">
+                <div class="inline-block bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl px-5 py-3">
+                    <p class="text-xs font-bold uppercase tracking-wider text-amber-300 mb-1.5">
+                        <i class="fa-solid fa-users mr-1.5"></i>Docentes en formación — Grupo 9
+                    </p>
+                    <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-sm font-medium text-white">
+                        <span>Arana Adelina</span>
+                        <span class="text-emerald-400 hidden sm:inline">•</span>
+                        <span>Callupe Aaron</span>
+                        <span class="text-emerald-400 hidden sm:inline">•</span>
+                        <span>Inga Estefany</span>
+                        <span class="text-emerald-400 hidden sm:inline">•</span>
+                        <span>Sanchez Ruth</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-8">
+
+        <!-- =====================================================
+             I. DATOS INFORMATIVOS
+             ===================================================== -->
+        <section class="bg-white rounded-2xl shadow-sm border border-emerald-200/80 overflow-hidden">
+            <div class="bg-emerald-900 text-white px-6 py-3.5 flex items-center gap-2.5">
+                <i class="fa-solid fa-file-lines text-amber-300"></i>
+                <h2 class="text-base sm:text-lg font-extrabold uppercase tracking-wide">I. Datos Informativos</h2>
+            </div>
+            <div class="p-5 sm:p-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-sm">
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                        <span class="block text-xs font-bold uppercase text-emerald-800">Nivel y Ciclo</span>
+                        <span class="font-semibold text-slate-800">Educación Primaria – IV Ciclo</span>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                        <span class="block text-xs font-bold uppercase text-emerald-800">Grado y Edad</span>
+                        <span class="font-semibold text-slate-800">3.° Grado de Primaria (8 a 9 años)</span>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                        <span class="block text-xs font-bold uppercase text-emerald-800">Área Curricular</span>
+                        <span class="font-semibold text-slate-800">Inglés como Lengua Extranjera</span>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                        <span class="block text-xs font-bold uppercase text-emerald-800">Organización de los estudiantes</span>
+                        <span class="font-semibold text-slate-800">Trabajo individual y plenaria</span>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                        <span class="block text-xs font-bold uppercase text-emerald-800">Duración aproximada</span>
+                        <span class="font-semibold text-slate-800">45 minutos</span>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                        <span class="block text-xs font-bold uppercase text-emerald-800">Prototipo pedagógico</span>
+                        <span class="font-semibold text-slate-800">Secuencia Digital Interactiva (7 vistas)</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             II. SITUACIÓN SIGNIFICATIVA (PROBLEMÁTICA DEL CONTEXTO)
+             ===================================================== -->
+        <section class="bg-white rounded-2xl shadow-sm border border-emerald-200/80 overflow-hidden">
+            <div class="bg-emerald-900 text-white px-6 py-3.5 flex items-center gap-2.5">
+                <i class="fa-solid fa-carrot text-amber-300"></i>
+                <h2 class="text-base sm:text-lg font-extrabold uppercase tracking-wide">II. Situación Significativa (Problemática del contexto)</h2>
+            </div>
+            <div class="p-5 sm:p-6 space-y-4">
+                <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+                    <strong>Problemática detectada:</strong> Los estudiantes de <strong>3.° grado de Primaria</strong> (8 a 9 años) presentan dificultades para consolidar la ortografía correcta, la pronunciación precisa y el uso comunicativo en oraciones cortas del vocabulario en inglés sobre los vegetales (<em>Carrot, Lettuce, Pea, Garlic, Onion, Tomato, Celery, Broccoli, Potato y Corn</em>) cuando se emplean listas de palabras descontextualizadas, lo que limita su seguridad para expresarse en una segunda lengua.
+                </p>
+                <div class="rounded-xl bg-amber-50 border-l-4 border-amber-500 p-4">
+                    <p class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-1">
+                        <i class="fa-solid fa-bullseye mr-1.5"></i>Reto de diseño de la sesión
+                    </p>
+                    <p class="text-sm sm:text-base font-bold text-slate-900">
+                        “¿Cómo podríamos lograr que los estudiantes de 3.° grado reconozcan, pronuncien, escriban correctamente y utilicen en frases breves el vocabulario en inglés sobre los vegetales (‘Vegetables’) de manera lúdica y multisensorial sin depender de la memorización mecánica?”
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             III. PROPÓSITOS Y EVIDENCIAS DE APRENDIZAJE (CNEB)
+             ===================================================== -->
+        <section class="bg-white rounded-2xl shadow-sm border border-emerald-200/80 overflow-hidden">
+            <div class="bg-emerald-900 text-white px-6 py-3.5 flex items-center gap-2.5">
+                <i class="fa-solid fa-bullseye text-amber-300"></i>
+                <h2 class="text-base sm:text-lg font-extrabold uppercase tracking-wide">III. Propósitos y Evidencias de Aprendizaje</h2>
+            </div>
+
+            <div class="p-5 sm:p-6 space-y-5">
+                <!-- Propósito de la sesión destacado -->
+                <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-4">
+                    <p class="text-xs font-bold uppercase tracking-wider text-emerald-800 mb-1">
+                        <i class="fa-solid fa-flag-checkered mr-1.5"></i>Propósito de aprendizaje de la sesión
+                    </p>
+                    <p class="text-sm sm:text-base text-slate-800 leading-relaxed">
+                        Hoy identificaremos, pronunciaremos y escribiremos correctamente en inglés <strong>10 vegetales cotidianos</strong> explorando de manera individual el prototipo gamificado <strong>“Aventura Interactiva: Vegetables 🥦”</strong>, empleando este vocabulario en oraciones cortas de preferencia o descripción (<em>“I like…”, “It is green”</em>) y evaluando críticamente mejoras creativas para el recurso.
+                    </p>
+                </div>
+
+                <!-- Tabla Curricular Oficial -->
+                <div class="overflow-x-auto rounded-xl border border-slate-300">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead>
+                            <tr class="bg-emerald-800 text-white uppercase tracking-wider text-xs">
+                                <th class="py-3 px-3.5 border-r border-emerald-700 w-1/4">Competencia y Capacidades</th>
+                                <th class="py-3 px-3.5 border-r border-emerald-700 w-1/4">Desempeño precisado (3.° Grado)</th>
+                                <th class="py-3 px-3.5 border-r border-emerald-700 w-1/4">Evidencias de aprendizaje</th>
+                                <th class="py-3 px-3.5 w-1/4">Instrumento de evaluación</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 text-slate-700">
+                            <tr class="align-top">
+                                <td class="p-3.5 border-r border-slate-200 space-y-2">
+                                    <p class="font-bold text-emerald-950">
+                                        Se comunica oralmente en inglés como lengua extranjera.
+                                    </p>
+                                    <ul class="list-disc list-inside text-xs space-y-1 text-slate-600">
+                                        <li>Obtiene información de textos orales.</li>
+                                        <li>Infiere e interpreta información de textos orales.</li>
+                                        <li>Adecúa, organiza y desarrolla las ideas de forma coherente.</li>
+                                    </ul>
+                                </td>
+                                <td class="p-3.5 border-r border-slate-200 leading-relaxed">
+                                    Recupera información explícita (nombres y escritura de 10 vegetales en inglés) apoyándose en ilustraciones y síntesis de voz del prototipo interactivo; resuelve retos de discriminación visual, auditiva y ortográfica, y expresa oraciones simples sobre sus preferencias.
+                                </td>
+                                <td class="p-3.5 border-r border-slate-200 space-y-2">
+                                    <p>
+                                        <strong class="text-emerald-900">1. Desempeño interactivo:</strong> Resolución individual de las estaciones (<em>Flashcards, Memorice 4x4, Unir con líneas, Globos, Arma la palabra y Cazador de objetos</em>) y pronunciación de oraciones cortas.
+                                    </p>
+                                    <p>
+                                        <strong class="text-amber-800">2. Producto creativo/crítico:</strong> Mini-ficha ilustrada y escrita en inglés de un vegetal nuevo para ampliar el juego, más propuesta de mejora al prototipo.
+                                    </p>
+                                </td>
+                                <td class="p-3.5 font-semibold text-emerald-950">
+                                    Lista de cotejo (observación del desempeño individual).
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Enfoques Transversales -->
+                <div class="overflow-x-auto rounded-xl border border-slate-300">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead>
+                            <tr class="bg-amber-700 text-white uppercase tracking-wider text-xs">
+                                <th class="py-2.5 px-3.5 border-r border-amber-600 w-1/3">Enfoques Transversales</th>
+                                <th class="py-2.5 px-3.5 border-r border-amber-600 w-1/4">Valores</th>
+                                <th class="py-2.5 px-3.5">Actitudes observables</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 text-slate-700">
+                            <tr>
+                                <td class="p-3 border-r border-slate-200 font-bold text-slate-900">Búsqueda de la Excelencia</td>
+                                <td class="p-3 border-r border-slate-200">Flexibilidad y apertura</td>
+                                <td class="p-3">Asume la retroalimentación lúdica (“Try again!”) como una oportunidad de análisis y mejora continua sin frustración durante los retos interactivos.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 border-r border-slate-200 font-bold text-slate-900">Enfoque Ambiental</td>
+                                <td class="p-3 border-r border-slate-200">Respeto a toda forma de vida</td>
+                                <td class="p-3">Reconoce el valor nutricional de los vegetales de su comunidad y promueve hábitos de alimentación saludable.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             IV. ESTRATEGIAS METODOLÓGICAS (CREATIVIDAD Y PENSAMIENTO CRÍTICO)
+             ===================================================== -->
+        <section class="bg-white rounded-2xl shadow-sm border border-emerald-200/80 overflow-hidden">
+            <div class="bg-emerald-900 text-white px-6 py-3.5 flex items-center gap-2.5">
+                <i class="fa-solid fa-brain text-amber-300"></i>
+                <h2 class="text-base sm:text-lg font-extrabold uppercase tracking-wide">IV. Estrategias Metodológicas Específicas (Pensamiento Creativo y Crítico)</h2>
+            </div>
+
+            <div class="p-5 sm:p-6 space-y-5">
+                <p class="text-sm text-slate-600">
+                    Para estudiantes de IV Ciclo (3.° grado, 8 a 9 años), quienes transitan hacia un pensamiento operacional concreto más analítico, la sesión articula explícitamente una estrategia de <strong>pensamiento creativo</strong> y una de <strong>pensamiento crítico</strong>:
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <!-- Estrategia Creatividad -->
+                    <div class="rounded-xl bg-emerald-50/70 border border-emerald-200 p-5 space-y-3">
+                        <span class="inline-block px-3 py-1 rounded-full bg-emerald-800 text-white text-xs font-bold uppercase">
+                            <i class="fa-solid fa-lightbulb mr-1.5 text-amber-300"></i>1. Estrategia de Creatividad
+                        </span>
+                        <h3 class="text-base sm:text-lg font-extrabold text-emerald-950">
+                            Exploración multisensorial gamificada y creación de nueva Flashcard
+                        </h3>
+                        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                            Integra estímulos visuales, auditivos y lúdicos para eliminar la ansiedad frente al inglés y potenciar la <strong>originalidad y elaboración</strong> al diseñar nuevo contenido curricular (<strong>Guilera, 2011; Pérez, 2020; Suberviola, 2015</strong>).
+                        </p>
+                        <div class="space-y-2 pt-2 border-t border-emerald-200 text-xs sm:text-sm">
+                            <p><strong class="text-emerald-900">Acciones del docente:</strong> Fomenta un clima seguro frente al error, motiva la producción de frases creativas con los vegetales y reta a cada estudiante a diseñar individualmente una nueva Flashcard (ej. <em>Pumpkin, Cucumber, Pepper o Spinach</em>) con ilustración, nombre en inglés y una oración descriptiva.</p>
+                            <p><strong class="text-amber-800">Acciones de los niños:</strong> Exploran libremente los 5 retos interactivos, crean oraciones cortas combinando colores y sabores, y diseñan su propia Flashcard ilustrada y escrita para enriquecer el prototipo.</p>
+                        </div>
+                    </div>
+
+                    <!-- Estrategia Pensamiento Crítico -->
+                    <div class="rounded-xl bg-amber-50/70 border border-amber-200 p-5 space-y-3">
+                        <span class="inline-block px-3 py-1 rounded-full bg-amber-600 text-white text-xs font-bold uppercase">
+                            <i class="fa-solid fa-magnifying-glass-chart mr-1.5"></i>2. Estrategia de Pensamiento Crítico
+                        </span>
+                        <h3 class="text-base sm:text-lg font-extrabold text-emerald-950">
+                            Auditoría ortográfica-perceptiva y evaluación crítica del prototipo
+                        </h3>
+                        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                            Exige contrastar correspondencias grafema-fonema, verificar hipótesis en tiempo real y emitir <strong>juicios argumentados</strong> sobre la funcionalidad pedagógica de la herramienta (<strong>Paul, 2012; Arriaga, 2018; Zúñiga &amp; Mora, 2017</strong>).
+                        </p>
+                        <div class="space-y-2 pt-2 border-t border-amber-200 text-xs sm:text-sm">
+                            <p><strong class="text-emerald-900">Acciones del docente:</strong> Antes de revelar cada Flashcard o completar letras en el Juego 4, pregunta: <em>“¿Qué vocales crees que lleva ‘Broccoli’ o ‘Lettuce’?”, “¿Por qué ocurrió el error y cómo lo corregimos?”</em>, y al cierre solicita evaluar críticamente qué estación del juego es más efectiva para aprender.</p>
+                            <p><strong class="text-amber-800">Acciones de los niños:</strong> Analizan pistas fonéticas y ortográficas antes de seleccionar letras, revisan sus errores cuando escuchan <em>“Try again!”</em>, reajustan su estrategia y fundamentan oralmente qué reto les ayudó más y qué mejora proponen.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             V. SECUENCIA DIDÁCTICA DE LA EXPERIENCIA DE APRENDIZAJE
+             ===================================================== -->
+        <section class="bg-white rounded-2xl shadow-sm border border-emerald-200/80 overflow-hidden">
+            <div class="bg-emerald-900 text-white px-6 py-3.5 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-timeline text-amber-300"></i>
+                    <h2 class="text-base sm:text-lg font-extrabold uppercase tracking-wide">V. Secuencia Didáctica de la Experiencia de Aprendizaje</h2>
+                </div>
+                <span class="text-xs font-bold bg-white/15 px-3 py-1 rounded-full text-amber-300">
+                    Duración total: 45 minutos
+                </span>
+            </div>
+
+            <div class="p-5 sm:p-6 space-y-6">
+
+                <!-- MOMENTO 1: INICIO -->
+                <article class="rounded-xl border-2 border-emerald-300/80 overflow-hidden">
+                    <div class="bg-emerald-100/80 px-5 py-3 flex flex-wrap items-center justify-between gap-2 border-b border-emerald-300/80">
+                        <div>
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">Momento 1 • Procesos pedagógicos: Motivación, Saberes previos, Problematización y Propósito</span>
+                            <h3 class="text-base sm:text-lg font-extrabold text-emerald-950">INICIO: Activación lúdica, reto comunicativo y exploración de Flashcards</h3>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-emerald-800 text-white text-xs font-bold">
+                            <i class="fa-regular fa-clock mr-1"></i>12 min
+                        </span>
+                    </div>
+
+                    <div class="p-5 grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                        <div class="space-y-1.5">
+                            <p class="text-xs font-bold uppercase text-emerald-800"><i class="fa-solid fa-chalkboard-user mr-1.5"></i>Acciones del docente</p>
+                            <ul class="list-disc list-inside space-y-1 text-slate-700 leading-relaxed">
+                                <li><strong>Motivación y saberes previos:</strong> Presenta la portada del prototipo <em>“VEGETABLES 🥦”</em> (Vista 1), pregunta qué vegetales consumen en su dieta diaria y qué nombres recuerdan en inglés.</li>
+                                <li><strong>Propósito y acuerdos:</strong> Comunica el propósito de la sesión y enfatiza que cada intento y error lúdico sirve para afinar la pronunciación y escritura.</li>
+                                <li><strong>Modelado con Flashcards (Vista 2):</strong> Presenta las 10 tarjetas ilustradas; pide a cada estudiante predecir el nombre y deletreo mental antes de pulsar <em>“¿Qué es? 🤔”</em> y escuchar el audio (🔊), modelando frases cortas (<em>“I like carrot”</em>).</li>
+                            </ul>
+                        </div>
+                        <div class="space-y-1.5">
+                            <p class="text-xs font-bold uppercase text-amber-800"><i class="fa-solid fa-children mr-1.5"></i>Acciones de los niños</p>
+                            <ul class="list-disc list-inside space-y-1 text-slate-700 leading-relaxed">
+                                <li>Comparten los vegetales que conocen y mencionan palabras previas en inglés.</li>
+                                <li>Observan cada ilustración en las Flashcards, anticipan su nombre en inglés, escuchan la pronunciación nativa, la repiten en voz alta y formulan oraciones breves de preferencia.</li>
+                                <li>Comparan la escritura en español e inglés identificando letras clave de cada vegetal.</li>
+                            </ul>
+                        </div>
+                        <div class="rounded-lg bg-slate-50 border border-slate-200 p-3">
+                            <p class="text-xs font-bold uppercase text-slate-600 mb-1"><i class="fa-solid fa-box-open mr-1.5 text-emerald-700"></i>Recursos a utilizar</p>
+                            <p class="text-slate-700">Prototipo digital interactivo “Vegetables” (Vista 1: Portada 3.° Primaria y Vista 2: 10 Flashcards con síntesis de voz en inglés) y dispositivo con audio.</p>
+                        </div>
+                        <div class="rounded-lg bg-emerald-50 border border-emerald-200 p-3">
+                            <p class="text-xs font-bold uppercase text-emerald-800 mb-1"><i class="fa-solid fa-bullseye mr-1.5"></i>Finalidad de la actividad</p>
+                            <p class="text-slate-800">Activar saberes previos, despertar la motivación intrínseca y establecer la correspondencia visual-auditiva-ortográfica del vocabulario antes de los retos prácticos.</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- MOMENTO 2: DESARROLLO -->
+                <article class="rounded-xl border-2 border-amber-300/90 overflow-hidden">
+                    <div class="bg-amber-100/80 px-5 py-3 flex flex-wrap items-center justify-between gap-2 border-b border-amber-300/90">
+                        <div>
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-amber-900">Momento 2 • Proceso pedagógico: Gestión y acompañamiento del desarrollo de la competencia</span>
+                            <h3 class="text-base sm:text-lg font-extrabold text-emerald-950">DESARROLLO: Resolución individual de los 5 retos y creación de nueva Flashcard</h3>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-amber-700 text-white text-xs font-bold">
+                            <i class="fa-regular fa-clock mr-1"></i>23 min
+                        </span>
+                    </div>
+
+                    <div class="p-5 grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                        <div class="space-y-1.5">
+                            <p class="text-xs font-bold uppercase text-emerald-800"><i class="fa-solid fa-chalkboard-user mr-1.5"></i>Acciones del docente</p>
+                            <ul class="list-disc list-inside space-y-1 text-slate-700 leading-relaxed">
+                                <li><strong>Acompañamiento en los 5 retos (Vistas 3 a 7):</strong> Orienta la resolución individual secuencial: <em>Juego 1 (Memorice 4x4)</em>, <em>Juego 2 (Unir con líneas)</em>, <em>Juego 3 (Explota el globo correcto)</em>, <em>Juego 4 (Arma la palabra con teclado)</em> y <em>Juego 5 (El cazador de objetos)</em>.</li>
+                                <li><strong>Mediación crítica y ortográfica:</strong> Ante un error (<em>“Try again!”</em>) o duda en el armado de palabras, formula preguntas analíticas (<em>“¿Qué letra va después de la ‘B’ en Broccoli?”, “¿En qué se diferencia ‘Garlic’ de ‘Celery’?”</em>) para promover la autocorrección.</li>
+                                <li><strong>Creación de nueva Flashcard (6 min):</strong> Reta a cada niño a diseñar en una ficha individual un vegetal nuevo en inglés (ilustración + nombre escrito + 1 oración corta).</li>
+                            </ul>
+                        </div>
+                        <div class="space-y-1.5">
+                            <p class="text-xs font-bold uppercase text-amber-800"><i class="fa-solid fa-children mr-1.5"></i>Acciones de los niños</p>
+                            <ul class="list-disc list-inside space-y-1 text-slate-700 leading-relaxed">
+                                <li>Participan activamente de forma individual resolviendo cada estación: emparejan cartas en la matriz 4x4, trazan líneas de correspondencia, discriminan palabras por audio en los globos, construyen la ortografía exacta letra por letra y localizan vegetales ocultos.</li>
+                                <li>Pronuncian en inglés cada palabra completada y construyen oraciones breves (ej. <em>“The tomato is red”</em>).</li>
+                                <li>Elaboran individualmente su tarjeta creativa con un vegetal adicional en inglés y su oración descriptiva.</li>
+                            </ul>
+                        </div>
+                        <div class="rounded-lg bg-slate-50 border border-slate-200 p-3">
+                            <p class="text-xs font-bold uppercase text-slate-600 mb-1"><i class="fa-solid fa-box-open mr-1.5 text-amber-700"></i>Recursos a utilizar</p>
+                            <p class="text-slate-700">Prototipo digital “Vegetables” (Vistas 3, 4, 5, 6 y 7), fichas de cartulina u hojas bond A4, lápiz, colores y plumones.</p>
+                        </div>
+                        <div class="rounded-lg bg-amber-50 border border-amber-200 p-3">
+                            <p class="text-xs font-bold uppercase text-amber-900 mb-1"><i class="fa-solid fa-bullseye mr-1.5"></i>Finalidad de la actividad</p>
+                            <p class="text-slate-800">Consolidar la comprensión oral, ortografía y producción escrita básica en inglés mediante participación activa, auditoría crítica del error y creación original.</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- MOMENTO 3: CIERRE -->
+                <article class="rounded-xl border-2 border-teal-300/80 overflow-hidden">
+                    <div class="bg-teal-100/80 px-5 py-3 flex flex-wrap items-center justify-between gap-2 border-b border-teal-300/80">
+                        <div>
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-teal-900">Momento 3 • Procesos pedagógicos: Evaluación, Metacognición y Transferencia</span>
+                            <h3 class="text-base sm:text-lg font-extrabold text-emerald-950">CIERRE: Exposición de la nueva Flashcard, auditoría del prototipo y metacognición</h3>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-teal-800 text-white text-xs font-bold">
+                            <i class="fa-regular fa-clock mr-1"></i>10 min
+                        </span>
+                    </div>
+
+                    <div class="p-5 grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                        <div class="space-y-1.5">
+                            <p class="text-xs font-bold uppercase text-emerald-800"><i class="fa-solid fa-chalkboard-user mr-1.5"></i>Acciones del docente</p>
+                            <ul class="list-disc list-inside space-y-1 text-slate-700 leading-relaxed">
+                                <li><strong>Socialización:</strong> Invita a cada estudiante a presentar su Flashcard creada, leyendo en voz alta el nombre del vegetal y su oración en inglés.</li>
+                                <li><strong>Evaluación crítica del prototipo:</strong> Promueve el juicio crítico preguntando: <em>“¿Cuál de los 5 juegos te exigió pensar más para escribir sin errores y por qué?”, “¿Qué función nueva le agregarías al prototipo?”</em>.</li>
+                                <li><strong>Metacognición y transferencia:</strong> Cierra con preguntas reflexivas: <em>“¿Qué estrategias te ayudaron a recordar cómo se escriben los vegetales en inglés?”</em>.</li>
+                            </ul>
+                        </div>
+                        <div class="space-y-1.5">
+                            <p class="text-xs font-bold uppercase text-amber-800"><i class="fa-solid fa-children mr-1.5"></i>Acciones de los niños</p>
+                            <ul class="list-disc list-inside space-y-1 text-slate-700 leading-relaxed">
+                                <li>Muestran su tarjeta individual y leen en inglés el nuevo vegetal junto con su oración corta.</li>
+                                <li>Argumentan qué estación les resultó más desafiante (ej. <em>Arma la palabra</em>) y proponen mejoras concretas para futuros usuarios de 3.° grado.</li>
+                                <li>Asumen el compromiso de etiquetar o nombrar en inglés los vegetales que encuentren en casa.</li>
+                            </ul>
+                        </div>
+                        <div class="rounded-lg bg-slate-50 border border-slate-200 p-3">
+                            <p class="text-xs font-bold uppercase text-slate-600 mb-1"><i class="fa-solid fa-box-open mr-1.5 text-teal-700"></i>Recursos a utilizar</p>
+                            <p class="text-slate-700">Nuevas Flashcards elaboradas por los estudiantes y registro de observación docente (Lista de cotejo).</p>
+                        </div>
+                        <div class="rounded-lg bg-teal-50 border border-teal-200 p-3">
+                            <p class="text-xs font-bold uppercase text-teal-900 mb-1"><i class="fa-solid fa-bullseye mr-1.5"></i>Finalidad de la actividad</p>
+                            <p class="text-slate-800">Comunicar los aprendizajes logrados en inglés, ejercitar el pensamiento crítico evaluando el prototipo y transferir el vocabulario a situaciones reales.</p>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- =====================================================
+             SECCIÓN INTERACTIVA: PROTOTIPO FUNCIONAL EN VIVO
+             ===================================================== -->
+        <section id="prototipo-vegetables" class="no-print bg-gradient-to-br from-emerald-950 via-slate-900 to-emerald-950 text-white rounded-2xl shadow-lg border border-emerald-800/70 p-4 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4 px-2">
+                <div class="flex items-center gap-3">
+                    <span class="flex items-center justify-center w-11 h-11 rounded-xl bg-amber-400 text-emerald-950 font-extrabold text-2xl shrink-0 shadow-md">
+                        🥦
+                    </span>
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Prototipo Funcional en Vivo • 3.° Grado de Primaria</span>
+                        <h2 class="text-lg sm:text-2xl font-extrabold text-white">
+                            Aplicación Interactiva: "VEGETABLES" (7 Estaciones)
+                        </h2>
+                    </div>
+                </div>
+                <span class="text-xs bg-emerald-900/90 border border-emerald-700 px-3 py-1.5 rounded-xl text-emerald-200 font-semibold">
+                    🔊 Activa el audio de tu dispositivo para escuchar la pronunciación en inglés
+                </span>
+            </div>
+
+            <div class="proto-wrapper rounded-2xl bg-sky-100 p-1.5 border border-emerald-700/50">
+                <iframe
+                    id="vegetables-iframe"
+                    class="proto-iframe"
+                    title="I.E.P. CRISTO TE AMA - VEGETABLES (3° Primaria)"
+                    allow="autoplay; speech-synthesis">
+                </iframe>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             VI. EVALUACIÓN DEL APRENDIZAJE (LISTA DE COTEJO)
+             ===================================================== -->
+        <section class="bg-white rounded-2xl shadow-sm border border-emerald-200/80 overflow-hidden">
+            <div class="bg-emerald-900 text-white px-6 py-3.5 flex items-center gap-2.5">
+                <i class="fa-solid fa-clipboard-check text-amber-300"></i>
+                <h2 class="text-base sm:text-lg font-extrabold uppercase tracking-wide">VI. Evaluación del Aprendizaje — Lista de Cotejo</h2>
+            </div>
+
+            <div class="p-5 sm:p-6 space-y-4">
+                <p class="text-xs sm:text-sm text-slate-600">
+                    <strong>Instrumento de evaluación formativa:</strong> Lista de cotejo para valorar el desempeño individual de cada estudiante de 3.° grado en relación con el propósito, las actividades y las evidencias de aprendizaje.
+                </p>
+
+                <div class="overflow-x-auto rounded-xl border border-slate-300">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead>
+                            <tr class="bg-emerald-800 text-white uppercase tracking-wider text-xs">
+                                <th class="py-3 px-3.5 text-center w-12 border-r border-emerald-700">N.°</th>
+                                <th class="py-3 px-3.5 border-r border-emerald-700">Criterios / Indicadores de evaluación</th>
+                                <th class="py-3 px-3.5 border-r border-emerald-700">Evidencia vinculada</th>
+                                <th class="py-3 px-3.5 text-center w-16 border-r border-emerald-700">Logrado</th>
+                                <th class="py-3 px-3.5 text-center w-20">En proceso</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 text-slate-700">
+                            <tr class="hover:bg-emerald-50/40">
+                                <td class="py-3 px-3.5 font-bold text-center text-emerald-950 border-r border-slate-200">1</td>
+                                <td class="py-3 px-3.5 border-r border-slate-200">
+                                    <strong>Comprensión y expresión oral en inglés:</strong> Identifica, pronuncia correctamente al menos 8 de los 10 vegetales y los integra en oraciones cortas (ej. <em>“I like…”</em>).
+                                </td>
+                                <td class="py-3 px-3.5 text-xs text-slate-600 border-r border-slate-200">Intervenciones orales en Flashcards (Vista 2) y Globos (Vista 5).</td>
+                                <td class="py-3 px-3.5 text-center text-slate-400 border-r border-slate-200">[ &nbsp; ]</td>
+                                <td class="py-3 px-3.5 text-center text-slate-400">[ &nbsp; ]</td>
+                            </tr>
+                            <tr class="hover:bg-emerald-50/40">
+                                <td class="py-3 px-3.5 font-bold text-center text-emerald-950 border-r border-slate-200">2</td>
+                                <td class="py-3 px-3.5 border-r border-slate-200">
+                                    <strong>Precisión ortográfica y asociación visual:</strong> Relaciona imagen-palabra y construye sin errores la escritura en inglés de los vegetales en los retos interactivos.
+                                </td>
+                                <td class="py-3 px-3.5 text-xs text-slate-600 border-r border-slate-200">Resolución de Memorice 4x4, Unir con líneas y Arma la palabra.</td>
+                                <td class="py-3 px-3.5 text-center text-slate-400 border-r border-slate-200">[ &nbsp; ]</td>
+                                <td class="py-3 px-3.5 text-center text-slate-400">[ &nbsp; ]</td>
+                            </tr>
+                            <tr class="hover:bg-emerald-50/40">
+                                <td class="py-3 px-3.5 font-bold text-center text-emerald-950 border-r border-slate-200">3</td>
+                                <td class="py-3 px-3.5 border-r border-slate-200">
+                                    <strong>Pensamiento crítico y autorregulación:</strong> Analiza pistas fonéticas para corregir sus errores ante la retroalimentación y fundamenta mejoras para el prototipo.
+                                </td>
+                                <td class="py-3 px-3.5 text-xs text-slate-600 border-r border-slate-200">Autocorrección en los juegos y argumentación oral en el cierre.</td>
+                                <td class="py-3 px-3.5 text-center text-slate-400 border-r border-slate-200">[ &nbsp; ]</td>
+                                <td class="py-3 px-3.5 text-center text-slate-400">[ &nbsp; ]</td>
+                            </tr>
+                            <tr class="hover:bg-emerald-50/40">
+                                <td class="py-3 px-3.5 font-bold text-center text-emerald-950 border-r border-slate-200">4</td>
+                                <td class="py-3 px-3.5 border-r border-slate-200">
+                                    <strong>Creatividad y producción escrita:</strong> Diseña e ilustra de manera original una nueva Flashcard con un vegetal adicional en inglés y una oración descriptiva coherente.
+                                </td>
+                                <td class="py-3 px-3.5 text-xs text-slate-600 border-r border-slate-200">Nueva Flashcard elaborada individualmente y exposición breve.</td>
+                                <td class="py-3 px-3.5 text-center text-slate-400 border-r border-slate-200">[ &nbsp; ]</td>
+                                <td class="py-3 px-3.5 text-center text-slate-400">[ &nbsp; ]</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             VII. REFERENCIAS BIBLIOGRÁFICAS
+             ===================================================== -->
+        <section class="bg-white rounded-2xl shadow-sm border border-emerald-200/80 overflow-hidden">
+            <div class="bg-emerald-900 text-white px-6 py-3.5 flex items-center gap-2.5">
+                <i class="fa-solid fa-book-bookmark text-amber-300"></i>
+                <h2 class="text-base sm:text-lg font-extrabold uppercase tracking-wide">VII. Referencias Bibliográficas</h2>
+            </div>
+
+            <div class="p-5 sm:p-6">
+                <ul class="space-y-2 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                    <li class="pl-5 -indent-5">
+                        Agüera, I. (2016). <em>Curso de creatividad y lenguaje</em>. Narcea Ediciones.
+                    </li>
+                    <li class="pl-5 -indent-5">
+                        Arriaga Álvarez, E. G. (2018). <em>Pensamiento crítico: un acercamiento conceptual</em>. Editorial Miguel Ángel Porrúa.
+                    </li>
+                    <li class="pl-5 -indent-5">
+                        Coon, D. (2016). <em>Introducción a la psicología: el acceso a la mente y la conducta. Mapas conceptuales y comentarios</em>. Cengage Learning.
+                    </li>
+                    <li class="pl-5 -indent-5">
+                        Guilera, L. (2011). <em>Anatomía de la creatividad</em>. Marge Books.
+                    </li>
+                    <li class="pl-5 -indent-5">
+                        Ministerio de Educación del Perú. (2016). <em>Currículo Nacional de la Educación Básica</em>. MINEDU.
+                    </li>
+                    <li class="pl-5 -indent-5">
+                        Paul, R. (2012). <em>La mini-guía para el pensamiento crítico, conceptos y herramientas</em>. Fundación para el Pensamiento Crítico.
+                    </li>
+                    <li class="pl-5 -indent-5">
+                        Pérez, M. (2020). <em>Didáctica lúdica y desarrollo cognitivo en primaria</em>. Editorial Pedagógica.
+                    </li>
+                    <li class="pl-5 -indent-5">
+                        Suberviola Ovejas, I. (2015). <em>Cómo fomentar la creatividad</em> (1.ª ed.). Editorial ICB.
+                    </li>
+                    <li class="pl-5 -indent-5">
+                        Zúñiga Martínez, S., &amp; Mora, C. (2017). El Aprendizaje Basado en Proyectos y la construcción de prototipos experimentales, un estudio de caso: el modelo de un reductor de velocidad. <em>Latin-American Journal of Physics Education</em>, 11(2), 2306-1–2306-7.
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA SIMPLE -->
+    <footer class="py-8 px-4 text-center text-xs sm:text-sm text-slate-500">
+        <p class="font-semibold text-emerald-900">&copy Callupe Llallico Aaron Sixto</p>
+    </footer>
+
+    <!-- INYECCIÓN EXACTA DEL PROTOTIPO INTERACTIVO "VEGETABLES" (ACTUALIZADO A 3º PRIMARIA) -->
+    <script>
+        const vegetablesRawHTML = `<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I.E.P. CRISTO TE AMA - VEGETABLES (3º Primaria)<\/title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+        html, body { width: 100%; height: 100%; overflow: hidden; }
+        body {
+            background: #e0f2fe;
+            background-image: radial-gradient(#bae6fd 20%, transparent 20%), radial-gradient(#fef08a 20%, transparent 20%);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Comic Sans MS', 'Arial Rounded MT Bold', sans-serif;
+            padding: 0;
+            margin: 0;
+        }
+        .slide-canvas {
+            width: 1280px;
+            height: 720px;
+            background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);
+            border: 12px solid #22c55e;
+            border-radius: 50px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 30px 0 #15803d, 0 40px 50px rgba(0,0,0,0.3);
+            transform-origin: center center;
+            flex-shrink: 0;
+        }
+        .nav-bar {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 95px;
+            padding: 0 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.95);
+            border-top: 5px dashed #22c55e;
+            z-index: 100;
+        }
+        .btn-nav {
+            padding: 14px 35px;
+            font-size: 26px;
+            font-weight: bold;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.1s ease;
+            font-family: 'Comic Sans MS', sans-serif;
+        }
+        .btn-prev { background: #ff477e; box-shadow: 0 6px 0 #be185d; }
+        .btn-next { background: #00bacf; box-shadow: 0 6px 0 #0369a1; }
+        .btn-home { background: #a855f7; box-shadow: 0 6px 0 #6b21a8; font-size: 32px; padding: 6px 25px; }
+        .btn-nav:active { transform: translateY(4px); box-shadow: 0 2px 0 rgba(0,0,0,0.2); }
+        .slide {
+            width: 100%;
+            height: 610px;
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+        .active { display: flex; }
+        .insignia { width: 150px; margin-bottom: 5px; filter: drop-shadow(0 8px 0 rgba(0,0,0,0.1)); }
+        .title-main {
+            font-size: 80px;
+            color: #16a34a;
+            text-shadow: 5px 5px 0 #bbf7d0, 8px 8px 0 #15803d;
+            margin-top: -15px;
+            letter-spacing: 2px;
+            text-align: center;
+        }
+        .data-box {
+            background: #fff;
+            border: 5px solid #facc15;
+            border-radius: 30px;
+            padding: 25px 50px;
+            margin-top: 10px;
+            text-align: left;
+            font-size: 26px;
+            line-height: 1.6;
+            color: #1e293b;
+            box-shadow: 0 10px 0 #ca8a04;
+        }
+        .data-box strong { color: #16a34a; }
+        .fc-header { color: #00bacf; font-size: 36px; margin-bottom: 15px; text-shadow: 2px 2px 0 #e0f2fe; }
+        .flashcard-card {
+            width: 680px;
+            height: 420px;
+            background: white;
+            border: 6px solid #facc15;
+            border-radius: 45px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            box-shadow: 0 15px 0 #ca8a04, 0 20px 30px rgba(0,0,0,0.1);
+        }
+        .fc-counter-badge {
+            position: absolute;
+            top: -20px;
+            right: 40px;
+            background: #16a34a;
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            padding: 8px 22px;
+            border-radius: 30px;
+            box-shadow: 0 6px 0 #15803d;
+            border: 3px solid white;
+            z-index: 10;
+        }
+        .fc-image-container {
+            width: 520px;
+            height: 240px;
+            border: 5px dashed #00bacf;
+            border-radius: 25px;
+            overflow: hidden;
+            background: #f8fafc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 10px;
+        }
+        .fc-image-container img { max-height: 85%; max-width: 85%; object-fit: contain; }
+        .result-display {
+            margin-top: 15px;
+            font-size: 42px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            min-height: 65px;
+        }
+        .reveal-btn {
+            background: #4ade80;
+            color: white;
+            border: none;
+            padding: 15px 45px;
+            font-size: 28px;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 15px;
+            font-family: inherit;
+            box-shadow: 0 6px 0 #16a34a;
+        }
+        .reveal-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #16a34a; }
+        .fc-nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: #38bdf8;
+            color: white;
+            border: 4px solid white;
+            font-size: 32px;
+            cursor: pointer;
+            box-shadow: 0 6px 0 #0284c7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .fc-prev { left: -95px; }
+        .fc-next { right: -95px; background: #16a34a; box-shadow: 0 6px 0 #15803d; }
+        .fc-nav-btn:active { transform: translateY(-40%); box-shadow: none; }
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 180px);
+            grid-template-rows: repeat(4, 105px);
+            gap: 12px;
+            justify-content: center;
+            margin-top: 10px;
+        }
+        .m-card {
+            background: #00bacf;
+            border-radius: 18px;
+            cursor: pointer;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.4s;
+            border: 4px solid white;
+            box-shadow: 0 5px 0 #0369a1;
+        }
+        .m-card.flipped { transform: rotateY(180deg); background: white; box-shadow: 0 5px 0 #cbd5e1; }
+        .m-front, .m-back {
+            position: absolute; width: 100%; height: 100%;
+            backface-visibility: hidden; display: flex; align-items: center; justify-content: center;
+        }
+        .m-front { transform: rotateY(180deg); padding: 6px; }
+        .m-front img { max-width: 90%; max-height: 90%; object-fit: contain; }
+        .m-front span { font-size: 20px; text-align: center; color: #0369a1; font-weight: bold; word-break: break-word; }
+        .m-back::after { content: "🥦"; font-size: 38px; filter: drop-shadow(0 2px 0 rgba(0,0,0,0.2)); }
+        .matching-area {
+            display: flex;
+            justify-content: space-between;
+            width: 1000px;
+            height: 440px;
+            margin-top: 10px;
+            position: relative;
+        }
+        canvas#matchCanvas {
+            position: absolute; top: 0; left: 0; pointer-events: none;
+            z-index: 5;
+        }
+        .match-col { display: flex; flex-direction: column; justify-content: space-between; width: 240px; z-index: 10; }
+        .match-item {
+            background: white; border: 4px solid #ffb7b2; border-radius: 25px;
+            height: 75px; display: flex; align-items: center; justify-content: center;
+            cursor: pointer; position: relative; padding: 10px; box-shadow: 0 5px 0 #f87171;
+            transition: all 0.1s;
+        }
+        .match-item img { max-height: 90%; object-fit: contain; }
+        .match-item span { font-size: 22px; font-weight: bold; color: #334155; }
+        .match-dot { width: 22px; height: 22px; background: #16a34a; border-radius: 50%; position: absolute; top: 50%; transform: translateY(-50%); border: 3px solid white; }
+        .left-col .match-dot { right: -11px; }
+        .right-col .match-dot { left: -11px; background: #00bacf; }
+        .match-item.selected { border-color: #4ade80; background: #f0fdf4; transform: scale(1.05); box-shadow: 0 5px 0 #22c55e; }
+        .audio-icon { cursor: pointer; display: inline-block; transition: transform 0.1s; font-size: 34px; }
+        .audio-icon:active { transform: scale(1.3); }
+        h1.game-title { font-size: 40px; text-shadow: 2px 2px 0 #f3e8ff; text-align: center; }
+        .game-stats-bar {
+            display: flex;
+            gap: 25px;
+            font-size: 22px;
+            font-weight: bold;
+            color: #1e293b;
+            background: #ffffff;
+            padding: 6px 25px;
+            border-radius: 30px;
+            border: 3px solid #38bdf8;
+            margin-top: 5px;
+            box-shadow: 0 4px 0 #0284c7;
+        }
+        .balloon-container {
+            width: 1000px;
+            height: 420px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(to bottom, #bae6fd 0%, #e0f2fe 100%);
+            border: 6px dashed #00bacf;
+            border-radius: 30px;
+            margin-top: 10px;
+        }
+        .balloon {
+            position: absolute;
+            bottom: -130px;
+            width: 100px;
+            height: 120px;
+            border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            animation: floatUp 6s linear infinite;
+            box-shadow: inset -10px -10px 0 rgba(0,0,0,0.15);
+        }
+        .balloon::after {
+            content: "";
+            position: absolute;
+            bottom: -12px;
+            width: 2px;
+            height: 15px;
+            background: #64748b;
+        }
+        .balloon img { max-width: 65px; max-height: 65px; object-fit: contain; pointer-events: none; }
+        @keyframes floatUp {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-600px); }
+        }
+        .hangman-area {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            width: 900px;
+            height: 430px;
+            margin-top: 5px;
+        }
+        .hangman-top { display: flex; gap: 40px; align-items: center; }
+        .hangman-img-card {
+            width: 180px; height: 160px; background: white; border: 5px solid #facc15;
+            border-radius: 25px; display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 8px 0 #ca8a04;
+        }
+        .hangman-img-card img { max-width: 80%; max-height: 80%; object-fit: contain; }
+        .puzzle-box {
+            width: 200px; height: 160px; background: #fff; border: 5px dashed #a855f7;
+            border-radius: 25px; display: grid; grid-template-columns: repeat(2, 1fr);
+            gap: 5px; padding: 10px; align-items: center; justify-items: center;
+        }
+        .puzzle-piece {
+            width: 100%; height: 100%; background: #e9d5ff; border-radius: 10px;
+            display: flex; align-items: center; justify-content: center; font-size: 24px; opacity: 0.3;
+        }
+        .puzzle-piece.active { opacity: 1; background: #c084fc; color: white; }
+        .word-slots { display: flex; gap: 12px; margin: 10px 0; }
+        .letter-slot {
+            width: 55px; height: 65px; border-bottom: 6px solid #16a34a;
+            font-size: 40px; font-weight: bold; color: #16a34a; text-align: center;
+            line-height: 65px; text-transform: uppercase;
+        }
+        .keyboard { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; max-width: 800px; }
+        .key-btn {
+            width: 50px; height: 50px; background: #00bacf; color: white;
+            font-size: 24px; font-weight: bold; border: none; border-radius: 12px;
+            cursor: pointer; box-shadow: 0 4px 0 #0369a1; text-transform: uppercase;
+        }
+        .key-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #0369a1; }
+        .key-btn.disabled { background: #cbd5e1; box-shadow: 0 4px 0 #94a3b8; cursor: not-allowed; }
+        .ispy-scene {
+            width: 1000px; height: 430px; background: #fef08a; border: 8px solid #4ade80;
+            border-radius: 35px; position: relative; overflow: hidden; margin-top: 10px;
+            box-shadow: inset 0 0 50px rgba(0,0,0,0.05);
+        }
+        .ispy-item {
+            position: absolute; cursor: pointer; transition: transform 0.2s, filter 0.2s;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2));
+            object-fit: contain;
+        }
+        .ispy-item:hover { transform: scale(1.15); }
+        .ispy-item.found {
+            animation: pulse 1s infinite alternate;
+            filter: drop-shadow(0 0 15px #22c55e);
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.25); }
+        }
+    <\/style>
+<\/head>
+<body>
+    <div class="slide-canvas" id="canvas-container">
+        <div class="slide active" id="slide-1">
+            <img src="https://blogger.googleusercontent.com/img/a/AVvXsEifDVF3DU-8nvXdC38G6tn95FsTDgf2Pt7p5Gb57HTWlZ3F9C-WNt-A_buN7b7Q2kOeOoUgDiG3tYY7sIdW21JedffciB2WgftvJyr6mMgnxlWwj_C2JSX-IKaGs96VYEOm-wS0dj3TUGliSIC5YfExHjMe4AEVm3xk7GtzPplyhQuMATreCvKyIdCbvNQ" class="insignia" alt="Colegio">
+            <h1 class="title-main">VEGETABLES 🥦<\/h1>
+            <div class="data-box">
+                <p><strong>COLEGIO:<\/strong> I.E.P. CRISTO TE AMA<\/p>
+                <p><strong>GRADO:<\/strong> 3º PRIMARIA 🎈<\/p>
+                <p><strong>PROFESOR:<\/strong> ADELINA - AARON - ESTEFANY - RUTH<\/p>
+            <\/div>
+        <\/div>
+        <div class="slide" id="slide-2">
+            <h2 class="fc-header">¡Mira los vegetales y aprende su nombre! ✨<\/h2>
+            <div class="flashcard-card">
+                <div class="fc-counter-badge" id="fc-counter">1 / 10<\/div>
+                <div class="fc-image-container">
+                    <img id="fc-img" src="" alt="Vegetable">
+                <\/div>
+                <div class="result-display" id="fc-result" style="display: none;">
+                    <span id="txt-es" style="color: #22c55e;">Zanahoria<\/span>
+                    <span style="color: #facc15;">➔<\/span>
+                    <span id="txt-en" style="color: #00bacf;">Carrot<\/span>
+                    <span class="audio-icon" onclick="speakCurrent()">🔊<\/span>
+                <\/div>
+                <button class="reveal-btn" id="fc-reveal-btn">¿Qué es? 🤔<\/button>
+                <button class="fc-nav-btn fc-prev" onclick="changeFC(-1)">◀<\/button>
+                <button class="fc-nav-btn fc-next" onclick="changeFC(1)">▶<\/button>
+            <\/div>
+        <\/div>
+        <div class="slide" id="slide-3">
+            <h1 class="game-title" style="color: #a855f7;">¡Encuentra las Parejas! 🧠⭐<\/h1>
+            <div class="game-stats-bar">
+                <span>Movimientos: <span id="mem-moves" style="color: #a855f7;">0<\/span><\/span>
+                <span>Parejas: <span id="mem-pairs" style="color: #22c55e;">0<\/span> / 8<\/span>
+            <\/div>
+            <div class="memory-grid" id="mem-grid"><\/div>
+        <\/div>
+        <div class="slide" id="slide-4">
+            <h1 class="game-title" style="color: #00bacf;">¡Une con una línea! 🎨✏️<\/h1>
+            <div class="game-stats-bar">
+                <span>Errores: <span id="match-errors" style="color: #ef4444;">0<\/span><\/span>
+            <\/div>
+            <div class="matching-area" id="match-area">
+                <canvas id="matchCanvas"><\/canvas>
+                <div class="match-col left-col" id="m-left"><\/div>
+                <div class="match-col right-col" id="m-right"><\/div>
+            <\/div>
+        <\/div>
+        <div class="slide" id="slide-5">
+            <h1 class="game-title" style="color: #ff477e;">¡Explota el Globo Correcto! 🎈🔊<\/h1>
+            <div class="game-stats-bar">
+                <span>Encontrados: <span id="balloon-count" style="color: #22c55e;">0<\/span> / 10<\/span>
+                <span>Errores: <span id="balloon-errors" style="color: #ef4444;">0<\/span><\/span>
+            <\/div>
+            <p id="balloon-target" style="font-size: 26px; color: #0369a1; margin: 4px 0; font-weight: bold;">
+                Busca: <span id="balloon-target-word" style="color: #ff477e;">???<\/span> 
+                <span class="audio-icon" onclick="speakBalloonTarget()">🔊<\/span>
+            <\/p>
+            <div class="balloon-container" id="balloon-area"><\/div>
+        <\/div>
+        <div class="slide" id="slide-6">
+            <h1 class="game-title" style="color: #a855f7;">¡Arma la Palabra! 🧩🔤<\/h1>
+            <div class="game-stats-bar">
+                <span>Completados: <span id="hang-count" style="color: #22c55e;">0<\/span> / 10<\/span>
+                <span>Errores: <span id="hang-errors" style="color: #ef4444;">0<\/span><\/span>
+            <\/div>
+            <div class="hangman-area">
+                <div class="hangman-top">
+                    <div class="hangman-img-card">
+                        <img id="hang-img" src="" alt="Target">
+                    <\/div>
+                    <div class="puzzle-box" id="puzzle-box">
+                        <div class="puzzle-piece" id="p-0">⭐<\/div>
+                        <div class="puzzle-piece" id="p-1">⭐<\/div>
+                        <div class="puzzle-piece" id="p-2">⭐<\/div>
+                        <div class="puzzle-piece" id="p-3">⭐<\/div>
+                    <\/div>
+                <\/div>
+                <div class="word-slots" id="word-slots"><\/div>
+                <div class="keyboard" id="keyboard"><\/div>
+            <\/div>
+        <\/div>
+        <div class="slide" id="slide-7">
+            <h1 class="game-title" style="color: #22c55e;">¡El Cazador de Objetos! 🔍🌾<\/h1>
+            <div class="game-stats-bar">
+                <span>Ronda: <span id="ispy-count" style="color: #a855f7;">0<\/span> / 5<\/span>
+                <span>Errores: <span id="ispy-errors" style="color: #ef4444;">0<\/span><\/span>
+            <\/div>
+            <p id="ispy-instruction" style="font-size: 26px; color: #1e293b; margin: 4px 0; font-weight: bold;">
+                Find the <span id="ispy-target-name" style="color: #00bacf;">...<\/span>! 
+                <span class="audio-icon" onclick="speakIspyTarget()">🔊<\/span>
+            <\/p>
+            <div class="ispy-scene" id="ispy-scene"><\/div>
+        <\/div>
+        <div class="nav-bar">
+            <button class="btn-nav btn-prev" onclick="nav(-1)">⬅ Atrás<\/button>
+            <button class="btn-nav btn-home" onclick="navTo(1)">🏠<\/button>
+            <button class="btn-nav btn-next" id="main-next-btn" onclick="nav(1)">¡Juego 1! ➡<\/button>
+        <\/div>
+    <\/div>
+    <script>
+        const mainSportsDatabase = [
+            { id: 1, es: "Zanahoria", en: "Carrot", img: "https://cdn-icons-png.flaticon.com/128/8323/8323889.png" },
+            { id: 2, es: "Lechuga", en: "Lettuce", img: "https://cdn-icons-png.flaticon.com/128/3823/3823393.png" },
+            { id: 3, es: "Arveja", en: "Pea", img: "https://cdn-icons-png.flaticon.com/128/7315/7315743.png" },
+            { id: 4, es: "Ajo", en: "Garlic", img: "https://cdn-icons-png.flaticon.com/128/4139/4139325.png" },
+            { id: 5, es: "Cebolla", en: "Onion", img: "https://cdn-icons-png.flaticon.com/128/2923/2923183.png" },
+            { id: 6, es: "Tomate", en: "Tomato", img: "https://cdn-icons-png.flaticon.com/128/1202/1202125.png" },
+            { id: 7, es: "Apio", en: "Celery", img: "https://cdn-icons-png.flaticon.com/128/6108/6108992.png" },
+            { id: 8, es: "Brócoli", en: "Broccoli", img: "https://cdn-icons-png.flaticon.com/128/4056/4056975.png" },
+            { id: 9, es: "Papa", en: "Potato", img: "https://cdn-icons-png.flaticon.com/128/1652/1652127.png" },
+            { id: 10, es: "Choclo", en: "Corn", img: "https://cdn-icons-png.flaticon.com/128/2619/2619499.png" }
+        ];
+        let currentSlide = 1;
+        let scale = 1;
+        function handleResponsiveScale() {
+            const container = document.getElementById('canvas-container');
+            const scaleX = window.innerWidth / 1280;
+            const scaleY = window.innerHeight / 720;
+            scale = Math.min(scaleX, scaleY);
+            container.style.transform = \`scale(\${scale})\`;
+        }
+        window.addEventListener('resize', () => { handleResponsiveScale(); if(currentSlide === 4) draw(); });
+        window.addEventListener('load', handleResponsiveScale);
+        function nav(dir) {
+            let next = currentSlide + dir;
+            if(next >= 1 && next <= 7) navTo(next);
+        }
+        function navTo(num) {
+            document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+            document.getElementById(\`slide-\${num}\`).classList.add('active');
+            currentSlide = num;
+            const nextBtn = document.getElementById('main-next-btn');
+            if(num === 1) nextBtn.innerText = "¡A Aprender! ➡";
+            if(num === 2) nextBtn.innerText = "¡Juego 1! ➡";
+            if(num === 3) nextBtn.innerText = "¡Juego 2! ➡";
+            if(num === 4) nextBtn.innerText = "¡Juego 3! ➡";
+            if(num === 5) nextBtn.innerText = "¡Juego 4! ➡";
+            if(num === 6) nextBtn.innerText = "¡Juego 5! ➡";
+            if(num === 7) nextBtn.innerText = "¡Terminar! 🎉";
+            if(num === 2) initFC();
+            if(num === 3) initMemorice();
+            if(num === 4) initMatching();
+            if(num === 5) initBalloonGame();
+            if(num === 6) initHangmanGame();
+            if(num === 7) initISpyGame();
+            if(num !== 5 && balloonInterval) clearInterval(balloonInterval);
+            window.scrollTo(0,0);
+        }
+        function speak(text) {
+            window.speechSynthesis.cancel();
+            let msg = new SpeechSynthesisUtterance(text);
+            msg.lang = 'en-US';
+            msg.rate = 0.7;
+            window.speechSynthesis.speak(msg);
+        }
+        let fcIndex = 0;
+        function initFC() { fcIndex = 0; showFC(); }
+        function showFC() {
+            const item = mainSportsDatabase[fcIndex];
+            document.getElementById('fc-img').src = item.img;
+            document.getElementById('txt-es').innerText = item.es;
+            document.getElementById('txt-en').innerText = item.en;
+            document.getElementById('fc-counter').innerText = \`\${fcIndex + 1} / \${mainSportsDatabase.length}\`;
+            document.getElementById('fc-result').style.display = 'none';
+            document.getElementById('fc-reveal-btn').style.display = 'block';
+        }
+        document.getElementById('fc-reveal-btn').onclick = function() {
+            this.style.display = 'none';
+            document.getElementById('fc-result').style.display = 'flex';
+            speak(mainSportsDatabase[fcIndex].en);
+        };
+        function speakCurrent() { speak(mainSportsDatabase[fcIndex].en); }
+        function changeFC(dir) {
+            fcIndex += dir;
+            if(fcIndex < 0) fcIndex = mainSportsDatabase.length - 1;
+            if(fcIndex >= mainSportsDatabase.length) fcIndex = 0;
+            showFC();
+        }
+        let memMoves = 0, memMatchedPairs = 0;
+        function initMemorice() {
+            const grid = document.getElementById('mem-grid');
+            grid.innerHTML = "";
+            memMoves = 0; memMatchedPairs = 0;
+            document.getElementById('mem-moves').innerText = memMoves;
+            document.getElementById('mem-pairs').innerText = memMatchedPairs;
+            let items = [...mainSportsDatabase].sort(() => Math.random() - 0.5).slice(0, 8);
+            let cards = [];
+            items.forEach(i => {
+                cards.push({ id: i.id, type: 'img', content: i.img, en: i.en });
+                cards.push({ id: i.id, type: 'txt', content: i.en, en: i.en });
+            });
+            cards.sort(() => Math.random() - 0.5);
+            cards.forEach(c => {
+                const div = document.createElement('div');
+                div.className = 'm-card';
+                div.innerHTML = \`<div class="m-front">\${c.type==='img'?\`<img src="\${c.content}">\`:\`<span>\${c.content}<\/span>\`}<\/div><div class="m-back"><\/div>\`;
+                div.onclick = function() { flipCard(this, c); };
+                grid.appendChild(div);
+            });
+        }
+        let first = null, second = null, lock = false;
+        function flipCard(el, data) {
+            if(lock || el.classList.contains('flipped')) return;
+            el.classList.add('flipped');
+            speak(data.en);
+            if(!first) { first = {el, data}; return; }
+            second = {el, data};
+            lock = true;
+            memMoves++;
+            document.getElementById('mem-moves').innerText = memMoves;
+            if(first.data.id === second.data.id) {
+                memMatchedPairs++;
+                document.getElementById('mem-pairs').innerText = memMatchedPairs;
+                first = null; second = null; lock = false;
+            } else {
+                setTimeout(() => {
+                    first.el.classList.remove('flipped');
+                    second.el.classList.remove('flipped');
+                    first = null; second = null; lock = false;
+                }, 1000);
+            }
+        }
+        let selectedNode = null, connections = [], matchErrors = 0;
+        function initMatching() {
+            const left = document.getElementById('m-left');
+            const right = document.getElementById('m-right');
+            left.innerHTML = ""; right.innerHTML = "";
+            connections = []; matchErrors = 0;
+            document.getElementById('match-errors').innerText = matchErrors;
+            let pool = [...mainSportsDatabase].sort(() => Math.random() - 0.5).slice(0, 5);
+            let L = [...pool].sort(() => Math.random() - 0.5);
+            let R = [...pool].sort(() => Math.random() - 0.5);
+            L.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'match-item';
+                div.innerHTML = \`<img src="\${item.img}"><div class="match-dot"><\/div>\`;
+                div.onclick = () => selectNode(div, item, 'L');
+                left.appendChild(div);
+            });
+            R.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'match-item';
+                div.innerHTML = \`<span>\${item.en}<\/span><div class="match-dot"><\/div>\`;
+                div.onclick = () => selectNode(div, item, 'R');
+                right.appendChild(div);
+            });
+            draw();
+        }
+        function selectNode(el, item, side) {
+            if(selectedNode && selectedNode.side !== side) {
+                if(selectedNode.item.id === item.id) {
+                    connections.push({from: selectedNode.el, to: el});
+                    speak(item.en);
+                } else {
+                    matchErrors++;
+                    document.getElementById('match-errors').innerText = matchErrors;
+                    speak("Try again!");
+                }
+                selectedNode.el.classList.remove('selected');
+                selectedNode = null;
+            } else {
+                if(selectedNode) selectedNode.el.classList.remove('selected');
+                selectedNode = {el, item, side};
+                el.classList.add('selected');
+                if(side === 'L') speak(item.en);
+            }
+            draw();
+        }
+        function draw() {
+            const canvas = document.getElementById('matchCanvas');
+            const area = document.getElementById('match-area');
+            canvas.width = area.offsetWidth;
+            canvas.height = area.offsetHeight;
+            const ctx = canvas.getContext('2d');
+            ctx.strokeStyle = "#4ade80"; ctx.lineWidth = 8; ctx.lineCap = "round";
+            connections.forEach(c => {
+                const dotA = c.from.querySelector('.match-dot').getBoundingClientRect();
+                const dotB = c.to.querySelector('.match-dot').getBoundingClientRect();
+                const container = area.getBoundingClientRect();
+                const xStart = (dotA.left + dotA.width / 2 - container.left) / scale;
+                const yStart = (dotA.top + dotA.height / 2 - container.top) / scale;
+                const xEnd = (dotB.left + dotB.width / 2 - container.left) / scale;
+                const yEnd = (dotB.top + dotB.height / 2 - container.top) / scale;
+                ctx.beginPath(); ctx.moveTo(xStart, yStart); ctx.lineTo(xEnd, yEnd); ctx.stroke();
+            });
+        }
+        let balloonTarget = null, balloonInterval = null, balloonFoundCount = 0, balloonErrors = 0, balloonSpawnCount = 0, balloonQueue = [];
+        const balloonColors = ['#ff477e', '#00bacf', '#4ade80', '#facc15', '#a855f7', '#fb923c'];
+        function initBalloonGame() {
+            const area = document.getElementById('balloon-area');
+            area.innerHTML = "";
+            if(balloonInterval) clearInterval(balloonInterval);
+            balloonFoundCount = 0; balloonErrors = 0;
+            document.getElementById('balloon-count').innerText = balloonFoundCount;
+            document.getElementById('balloon-errors').innerText = balloonErrors;
+            balloonQueue = [...mainSportsDatabase].sort(() => Math.random() - 0.5);
+            nextBalloonRound();
+            balloonInterval = setInterval(() => { spawnBalloon(); }, 1200);
+        }
+        function nextBalloonRound() {
+            if(balloonFoundCount >= 10) {
+                if(balloonInterval) clearInterval(balloonInterval);
+                const area = document.getElementById('balloon-area');
+                if(area) area.innerHTML = "";
+                document.getElementById('balloon-target-word').innerText = "¡Completado! 🎉";
+                speak("Game Complete!");
+                return;
+            }
+            balloonTarget = balloonQueue[balloonFoundCount];
+            balloonSpawnCount = 0;
+            document.getElementById('balloon-target-word').innerText = balloonTarget.en;
+            speakBalloonTarget();
+        }
+        function speakBalloonTarget() { if(balloonTarget && balloonFoundCount < 10) speak(balloonTarget.en); }
+        function spawnBalloon() {
+            const area = document.getElementById('balloon-area');
+            if(!area || currentSlide !== 5 || balloonFoundCount >= 10) return;
+            balloonSpawnCount++;
+            let isCorrect = Math.random() < 0.4;
+            if(balloonSpawnCount === 1) isCorrect = false;
+            let item = isCorrect ? balloonTarget : mainSportsDatabase.filter(i => i.id !== balloonTarget.id)[Math.floor(Math.random() * 9)];
+            const balloon = document.createElement('div');
+            balloon.className = 'balloon';
+            balloon.style.left = Math.floor(Math.random() * 880) + 'px';
+            balloon.style.backgroundColor = balloonColors[Math.floor(Math.random() * balloonColors.length)];
+            balloon.style.animationDuration = (Math.random() * 2 + 4) + 's';
+            const img = document.createElement('img');
+            img.src = item.img;
+            balloon.appendChild(img);
+            balloon.onclick = function() {
+                if(balloonFoundCount >= 10) return;
+                if(item.id === balloonTarget.id) {
+                    speak("Great! " + item.en);
+                    balloon.style.transform = 'scale(1.5)';
+                    balloon.style.opacity = '0';
+                    setTimeout(() => balloon.remove(), 200);
+                    balloonFoundCount++;
+                    document.getElementById('balloon-count').innerText = balloonFoundCount;
+                    setTimeout(() => nextBalloonRound(), 800);
+                } else {
+                    balloonErrors++;
+                    document.getElementById('balloon-errors').innerText = balloonErrors;
+                    speak("Try again!");
+                    balloon.remove();
+                }
+            };
+            balloon.addEventListener('animationend', () => balloon.remove());
+            area.appendChild(balloon);
+        }
+        let hangmanItem = null, currentWord = "", guessedLetters = [], puzzleHits = 0, hangCount = 0, hangErrors = 0, hangQueue = [], hangGameOver = false;
+        function initHangmanGame() {
+            hangCount = 0; hangErrors = 0; hangGameOver = false;
+            document.getElementById('hang-count').innerText = hangCount;
+            document.getElementById('hang-errors').innerText = hangErrors;
+            hangQueue = [...mainSportsDatabase].sort(() => Math.random() - 0.5);
+            nextHangmanRound();
+        }
+        function nextHangmanRound() {
+            if(hangCount >= 10) {
+                hangGameOver = true;
+                disableAllKeyboard();
+                speak("Game finished!");
+                return;
+            }
+            hangmanItem = hangQueue[hangCount];
+            currentWord = hangmanItem.en.toUpperCase().replace(/\\s+/g, '');
+            guessedLetters = []; puzzleHits = 0;
+            document.getElementById('hang-img').src = hangmanItem.img;
+            for(let i=0; i<4; i++) document.getElementById(\`p-\${i}\`).classList.remove('active');
+            renderWordSlots();
+            renderKeyboard();
+            speak(hangmanItem.en);
+        }
+        function disableAllKeyboard() { document.querySelectorAll('.key-btn').forEach(btn => btn.classList.add('disabled')); }
+        function renderWordSlots() {
+            const container = document.getElementById('word-slots');
+            container.innerHTML = "";
+            for(let char of currentWord) {
+                const slot = document.createElement('div');
+                slot.className = 'letter-slot';
+                slot.innerText = guessedLetters.includes(char) ? char : "";
+                container.appendChild(slot);
+            }
+        }
+        function renderKeyboard() {
+            const kb = document.getElementById('keyboard');
+            kb.innerHTML = "";
+            "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").forEach(l => {
+                const btn = document.createElement('button');
+                btn.className = 'key-btn';
+                btn.innerText = l;
+                if(guessedLetters.includes(l) || hangGameOver) btn.classList.add('disabled');
+                btn.onclick = () => handleGuess(l, btn);
+                kb.appendChild(btn);
+            });
+        }
+        function handleGuess(letter, btn) {
+            if(hangGameOver || guessedLetters.includes(letter)) return;
+            guessedLetters.push(letter);
+            btn.classList.add('disabled');
+            if(currentWord.includes(letter)) {
+                speak(letter);
+                if(puzzleHits < 4) {
+                    document.getElementById(\`p-\${puzzleHits}\`).classList.add('active');
+                    puzzleHits++;
+                }
+                renderWordSlots();
+                if(currentWord.split('').every(l => guessedLetters.includes(l))) {
+                    hangCount++;
+                    document.getElementById('hang-count').innerText = hangCount;
+                    setTimeout(() => {
+                        speak("Excellent! " + hangmanItem.en);
+                        setTimeout(() => nextHangmanRound(), 2500);
+                    }, 600);
+                }
+            } else {
+                hangErrors++;
+                document.getElementById('hang-errors').innerText = hangErrors;
+                speak("No");
+            }
+        }
+        let ispyTarget = null, ispyCount = 0, ispyErrors = 0, ispyGameOver = false;
+        const ispyPositions = [
+            { top: '20px', left: '40px' }, { top: '30px', left: '420px' }, { top: '20px', left: '800px' },
+            { top: '160px', left: '180px' }, { top: '150px', left: '520px' }, { top: '160px', left: '800px' },
+            { top: '290px', left: '300px' }, { top: '290px', left: '650px' }
+        ];
+        function initISpyGame() {
+            ispyCount = 0; ispyErrors = 0; ispyGameOver = false;
+            document.getElementById('ispy-count').innerText = ispyCount;
+            document.getElementById('ispy-errors').innerText = ispyErrors;
+            nextISpyRound();
+        }
+        function nextISpyRound() {
+            if(ispyCount >= 5) {
+                ispyGameOver = true;
+                document.getElementById('ispy-target-name').innerText = "¡Juego Completado! 🎉";
+                speak("Game completed!");
+                return;
+            }
+            const scene = document.getElementById('ispy-scene');
+            scene.innerHTML = "";
+            let pool = [...mainSportsDatabase].sort(() => Math.random() - 0.5).slice(0, 8);
+            ispyTarget = pool[Math.floor(Math.random() * pool.length)];
+            document.getElementById('ispy-target-name').innerText = ispyTarget.en;
+            let shuffledPositions = [...ispyPositions].sort(() => Math.random() - 0.5);
+            pool.forEach((item, index) => {
+                const img = document.createElement('img');
+                img.src = item.img;
+                img.className = 'ispy-item';
+                img.style.width = '100px'; img.style.height = '100px';
+                img.style.top = shuffledPositions[index].top;
+                img.style.left = shuffledPositions[index].left;
+                img.onclick = () => {
+                    if(ispyGameOver) return;
+                    if(item.id === ispyTarget.id) {
+                        speak("You found the " + item.en + "!");
+                        img.classList.add('found');
+                        ispyCount++;
+                        document.getElementById('ispy-count').innerText = ispyCount;
+                        setTimeout(() => nextISpyRound(), 2000);
+                    } else {
+                        ispyErrors++;
+                        document.getElementById('ispy-errors').innerText = ispyErrors;
+                        speak("Try again!");
+                    }
+                };
+                scene.appendChild(img);
+            });
+            speakIspyTarget();
+        }
+        function speakIspyTarget() { if(ispyTarget && !ispyGameOver) speak("Find the " + ispyTarget.en); }
+    <\/script>
+<\/body>
+<\/html>`;
+
+        document.getElementById('vegetables-iframe').srcdoc = vegetablesRawHTML;
+    </script>
+
+</body>
+</html>
