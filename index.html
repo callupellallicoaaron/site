@@ -539,7 +539,7 @@
             &copy; 2026 Generador Anexo N° 3 &middot; Todos los derechos reservados.
         </p>
         <p class="text-xs text-slate-400 mt-1">
-            Diseñado y desarrollado por <span class="font-medium text-slate-600">AARON SIXTO CALLUPE LLALLICO</span>
+            Diseñado y desarrollado por <span class="font-medium text-slate-600">[Tu Nombre / Institución]</span>
         </p>
     </footer>
 
@@ -1745,8 +1745,11 @@
         function generateAnexoHtmlBody(d) {
             const officialHeader = buildOfficialHeaderHtml();
             const td = 'style="border:0.5pt solid #000000; padding:3.5pt 5pt; font-size:9pt; vertical-align:top; font-family:Calibri,Arial,sans-serif;"';
-            const th = 'style="border:0.5pt solid #000000; padding:3.5pt 5pt; font-size:9pt; font-weight:bold; background:#d9e1f2; font-family:Calibri,Arial,sans-serif;"';
+            const tdShade = 'style="border:0.5pt solid #000000; padding:3.5pt 5pt; font-size:9pt; vertical-align:middle; background:#f2f2f2; background-color:#f2f2f2; font-family:Calibri,Arial,sans-serif;"';
+            const thStyle = (w) => `style="width:${w}; border:0.5pt solid #000000; padding:3.5pt 5pt; font-size:9pt; font-weight:bold; background:#d9d9d9; background-color:#d9d9d9; text-align:center; vertical-align:middle; font-family:Calibri,Arial,sans-serif;"`;
             const center = 'style="border:0.5pt solid #000000; padding:3.5pt 4pt; font-size:8.5pt; text-align:center; vertical-align:middle; font-family:Calibri,Arial,sans-serif;"';
+            const secTitle = 'style="font-family:Calibri,Arial,sans-serif; font-size:9.5pt; font-weight:bold; margin:8pt 0 3pt 0; background:#e7e6e6; background-color:#e7e6e6; padding:2.5pt 5pt; border:0.5pt solid #000000;"';
+            const subLabel = 'style="border:0.5pt solid #000000; padding:3pt 5pt; font-size:8.5pt; font-weight:bold; background:#d9d9d9; background-color:#d9d9d9; font-family:Calibri,Arial,sans-serif;"';
 
             const areasRows = getCurriculumAreas().map(areaObj => {
                 const rowspan = areaObj.comps.length;
@@ -1757,16 +1760,16 @@
                         : escapeHtml(entry.desc);
                     return `
                         <tr>
-                            ${idx === 0 ? `<td rowspan="${rowspan}" ${td}><b>${escapeHtml(areaObj.area)}</b></td>` : ''}
-                            <td ${td}>${escapeHtml(c.label)}</td>
-                            <td ${td}>${texto}</td>
+                            ${idx === 0 ? `<td rowspan="${rowspan}" style="border:0.5pt solid #000000; padding:3.5pt 5pt; font-size:9pt; vertical-align:middle; background:#f2f2f2; background-color:#f2f2f2; font-family:Calibri,Arial,sans-serif;"><b>${escapeHtml(areaObj.area)}</b></td>` : ''}
+                            <td ${td}>${escapeHtml(c.label) || '&nbsp;'}</td>
+                            <td ${td}>${texto || '&nbsp;'}</td>
                         </tr>
                     `;
                 }).join('');
             }).join('');
 
             const condRow = (d.tieneCondicion && d.condicion)
-                ? `<tr><td ${td}><b>• CONDICIÓN:</b></td><td ${td}>${escapeHtml(d.condicion)}</td></tr>`
+                ? `<tr><td ${tdShade}><b>• &nbsp;CONDICIÓN:</b></td><td ${td}>${escapeHtml(d.condicion)}</td></tr>`
                 : '';
 
             return `
@@ -1775,139 +1778,143 @@
                     <div style="font-size:11pt; font-weight:bold;">ANEXO N° 3</div>
                     <div style="font-size:11pt; font-weight:bold;">FICHA DE TRAYECTORIA EDUCATIVA DEL ESTUDIANTE</div>
                     <div style="font-size:10.5pt; font-weight:bold;">AÑO ${escapeHtml(state.year || '2026')}</div>
-                    <div style="font-size:8.5pt; margin-top:3pt; font-style:italic;">
+                    <div style="font-size:8.5pt; margin-top:4pt; text-align:left;">
                         La presente ficha consigna información sobre tu estudiante respecto de su trayectoria en el año anterior.
                     </div>
                 </div>
 
-                <table style="width:100%; border-collapse:collapse; margin-bottom:7pt;">
-                    <tr><td colspan="2" ${th}>I. DATOS GENERALES</td></tr>
-                    <tr><td style="width:42%; border:0.5pt solid #000000; padding:3.5pt 5pt; font-size:9pt;"><b>• NOMBRES Y APELLIDOS:</b></td><td ${td}>${escapeHtml(d.nombre)}</td></tr>
-                    <tr><td ${td}><b>• EDAD:</b></td><td ${td}>${escapeHtml(d.edad)}</td></tr>
-                    <tr><td ${td}><b>• GRADO CURSADO:</b></td><td ${td}>${escapeHtml(state.globalGrade || d.grado)}</td></tr>
-                    <tr><td ${td}><b>• NÚMERO DE HERMANOS Y LUGAR QUE OCUPA:</b></td><td ${td}>${escapeHtml(d.hermanos)}</td></tr>
+                <div ${secTitle}>I. &nbsp;&nbsp;DATOS GENERALES</div>
+                <table style="width:100%; border-collapse:collapse; margin-bottom:6pt;">
+                    <tr><td style="width:42%; border:0.5pt solid #000000; padding:3.5pt 5pt; font-size:9pt; background:#f2f2f2; background-color:#f2f2f2; font-family:Calibri,Arial,sans-serif;"><b>• &nbsp;NOMBRES Y APELLIDOS:</b></td><td ${td}>${escapeHtml(d.nombre) || '&nbsp;'}</td></tr>
+                    <tr><td ${tdShade}><b>• &nbsp;EDAD:</b></td><td ${td}>${escapeHtml(d.edad) || '&nbsp;'}</td></tr>
+                    <tr><td ${tdShade}><b>• &nbsp;GRADO CURSADO:</b></td><td ${td}>${escapeHtml(state.globalGrade || d.grado) || '&nbsp;'}</td></tr>
+                    <tr><td ${tdShade}><b>• &nbsp;NÚMERO DE HERMANOS Y LUGAR QUE OCUPA:</b></td><td ${td}>${escapeHtml(d.hermanos) || '&nbsp;'}</td></tr>
                     ${condRow}
                 </table>
 
-                <table style="width:100%; border-collapse:collapse; margin-bottom:7pt;">
-                    <tr><td colspan="5" ${th}>II. ESTUDIANTE Y FAMILIA</td></tr>
+                <div ${secTitle}>II. &nbsp;&nbsp;ESTUDIANTE Y FAMILIA</div>
+                <table style="width:100%; border-collapse:collapse; margin-bottom:6pt;">
                     <tr>
-                        <td style="width:34%; border:0.5pt solid #000000; padding:3pt; font-size:8.5pt; font-weight:bold; text-align:center;">ÍTEMS</td>
-                        <td colspan="3" style="width:44%; border:0.5pt solid #000000; padding:3pt; font-size:8.5pt; font-weight:bold; text-align:center;">Alternativas</td>
-                        <td style="width:22%; border:0.5pt solid #000000; padding:3pt; font-size:8.5pt; font-weight:bold; text-align:center;">Observaciones</td>
+                        <td ${thStyle('34%')}><b>ÍTEMS</b></td>
+                        <td colspan="3" ${thStyle('44%')}><b>Alternativas</b></td>
+                        <td ${thStyle('22%')}><b>Observaciones</b></td>
                     </tr>
                     <tr>
-                        <td ${td}>El estudiante vive con (marque una o más alternativas)</td>
+                        <td ${td}>El estudiante vive con<br>(marque una o más alternativas)</td>
                         <td ${center}>${markX((d.famVive || []).includes('Madre'))}Madre</td>
                         <td ${center}>${markX((d.famVive || []).includes('Padre'))}Padre</td>
                         <td ${center}>${markX((d.famVive || []).includes('Otro familiar o cuidador'))}Otro familiar o cuidador</td>
-                        <td ${td}>${escapeHtml(d.famObs1)}</td>
+                        <td ${td}>${escapeHtml(d.famObs1) || '&nbsp;'}</td>
                     </tr>
                     <tr>
-                        <td ${td}>La familia participa de las actividades del aula / la escuela (marque sólo una)</td>
+                        <td ${td}>La familia participa de las actividades del aula/ la escuela<br>(marque sólo una)</td>
                         <td ${center}>${markX(d.famPart === 'Siempre')}Siempre</td>
                         <td ${center}>${markX(d.famPart === 'Ocasionalmente')}Ocasionalmente</td>
                         <td ${center}>${markX(d.famPart === 'Casi Nunca')}Casi Nunca</td>
-                        <td ${td}>${escapeHtml(d.famObs2)}</td>
+                        <td ${td}>${escapeHtml(d.famObs2) || '&nbsp;'}</td>
                     </tr>
                     <tr>
-                        <td ${td}>Existe una comunicación fluida entre el docente y la familia (marque sólo una)</td>
+                        <td ${td}>Existe una comunicación fluida entre el docente y la familia<br>(marque sólo una)</td>
                         <td ${center}>${markX(d.famCom === 'Siempre')}Siempre</td>
                         <td ${center}>${markX(d.famCom === 'Ocasionalmente')}Ocasionalmente</td>
                         <td ${center}>${markX(d.famCom === 'Casi Nunca')}Casi Nunca</td>
-                        <td ${td}>${escapeHtml(d.famObs3)}</td>
+                        <td ${td}>${escapeHtml(d.famObs3) || '&nbsp;'}</td>
                     </tr>
                     <tr>
-                        <td ${td}>La situación familiar ha afectado el desenvolvimiento del estudiante en la escuela (marque sólo una)</td>
+                        <td ${td}>La situación familiar ha afectado el desenvolvimiento del estudiante en la escuela<br>(marque sólo una)</td>
                         <td ${center}>${markX(d.famAfect === 'Sí, en relación con sus aprendizajes y comportamiento')}Sí, en relación con sus aprendizajes y comportamiento</td>
                         <td ${center}>${markX(d.famAfect === 'Sí, en relación con su comportamiento')}Sí, en relación con su comportamiento</td>
                         <td ${center}>${markX(d.famAfect === 'No ha sido afectado')}No ha sido afectado</td>
-                        <td ${td}>${escapeHtml(d.famObs4)}</td>
+                        <td ${td}>${escapeHtml(d.famObs4) || '&nbsp;'}</td>
                     </tr>
                     <tr>
-                        <td ${td}>La familia brinda apoyo específico al estudiante en relación a su aprendizaje y su comportamiento (marque sólo una)</td>
+                        <td ${td}>La familia brinda apoyo específico al estudiante en relación a su aprendizaje y su comportamiento<br>(marque sólo una)</td>
                         <td ${center}>${markX(d.famApoyo === 'Siempre')}Siempre</td>
                         <td ${center}>${markX(d.famApoyo === 'Ocasionalmente')}Ocasionalmente</td>
                         <td ${center}>${markX(d.famApoyo === 'Casi Nunca')}Casi Nunca</td>
-                        <td ${td}>${escapeHtml(d.famObs5)}</td>
+                        <td ${td}>${escapeHtml(d.famObs5) || '&nbsp;'}</td>
                     </tr>
                 </table>
 
-                <table style="width:100%; border-collapse:collapse; margin-bottom:7pt;">
-                    <tr><td ${th}>III. ESTUDIANTE</td></tr>
-                    <tr><td style="border:0.5pt solid #000000; padding:3pt 5pt; font-size:8.5pt; font-weight:bold; background:#f2f2f2;">Fortalezas, cualidades o intereses destacados durante el año escolar</td></tr>
-                    <tr><td ${td}>${escapeHtml(d.fortalezas) || '&nbsp;'}</td></tr>
-                    <tr><td style="border:0.5pt solid #000000; padding:3pt 5pt; font-size:8.5pt; font-weight:bold; background:#f2f2f2;">Debilidades, limitaciones, o necesidades (emocionales, físicas u otras) identificadas en el estudiante</td></tr>
-                    <tr><td ${td}>${escapeHtml(d.debilidades) || '&nbsp;'}</td></tr>
-                    <tr><td style="border:0.5pt solid #000000; padding:3pt 5pt; font-size:8.5pt; font-weight:bold; background:#f2f2f2;">Descripción de la relación del estudiante con sus compañeros en el aula, los recreos, y otras actividades.</td></tr>
-                    <tr><td ${td}>${escapeHtml(d.relacion) || '&nbsp;'}</td></tr>
+                <div ${secTitle}>III. &nbsp;&nbsp;ESTUDIANTE</div>
+                <table style="width:100%; border-collapse:collapse; margin-bottom:6pt;">
+                    <tr><td ${subLabel}>Fortalezas, cualidades o intereses destacados durante el año escolar</td></tr>
+                    <tr><td style="border:0.5pt solid #000000; padding:5pt; font-size:9pt; vertical-align:top; font-family:Calibri,Arial,sans-serif;">${escapeHtml(d.fortalezas) || '&nbsp;'}</td></tr>
+                    <tr><td ${subLabel}>Debilidades, limitaciones, o necesidades (emocionales, físicas u otras) identificadas en el estudiante</td></tr>
+                    <tr><td style="border:0.5pt solid #000000; padding:5pt; font-size:9pt; vertical-align:top; font-family:Calibri,Arial,sans-serif;">${escapeHtml(d.debilidades) || '&nbsp;'}</td></tr>
+                    <tr><td ${subLabel}>Descripción de la relación del estudiante con sus compañeros en el aula, los recreos, y otras actividades.</td></tr>
+                    <tr><td style="border:0.5pt solid #000000; padding:5pt; font-size:9pt; vertical-align:top; font-family:Calibri,Arial,sans-serif;">${escapeHtml(d.relacion) || '&nbsp;'}</td></tr>
                 </table>
 
-                <table style="width:100%; border-collapse:collapse; margin-bottom:7pt;">
-                    <tr><td colspan="3" ${th}>IV. ESTUDIANTE Y APRENDIZAJE — Avance del estudiante en sus aprendizajes</td></tr>
+                <div ${secTitle}>IV. &nbsp;&nbsp;ESTUDIANTE Y APRENDIZAJE</div>
+                <div style="font-family:Calibri,Arial,sans-serif; font-size:9pt; margin:0 0 3pt 0;">Avance del estudiante en sus aprendizajes</div>
+                <table style="width:100%; border-collapse:collapse; margin-bottom:6pt;">
                     <tr>
-                        <td style="width:20%; border:0.5pt solid #000000; padding:3pt; font-size:8.5pt; font-weight:bold; text-align:center;">Áreas</td>
-                        <td style="width:35%; border:0.5pt solid #000000; padding:3pt; font-size:8.5pt; font-weight:bold; text-align:center;">Competencias</td>
-                        <td style="width:45%; border:0.5pt solid #000000; padding:3pt; font-size:8.5pt; font-weight:bold; text-align:center;">Calificación y descripción de los logros obtenidos</td>
+                        <td ${thStyle('20%')}><b>Áreas</b></td>
+                        <td ${thStyle('35%')}><b>Competencias</b></td>
+                        <td ${thStyle('45%')}><b>Calificación y descripción de los logros obtenidos</b></td>
                     </tr>
                     ${areasRows}
                 </table>
 
-                <table style="width:100%; border-collapse:collapse; margin-bottom:7pt;">
-                    <tr><td colspan="5" ${th}>V. REPORTE DE ASISTENCIA Y PUNTUALIDAD</td></tr>
+                <div ${secTitle}>V. &nbsp;&nbsp;REPORTE DE ASISTENCIA Y PUNTUALIDAD</div>
+                <table style="width:100%; border-collapse:collapse; margin-bottom:6pt;">
                     <tr>
-                        <td style="width:36%; border:0.5pt solid #000000; padding:3pt; font-size:8.5pt; font-weight:bold; text-align:center;">ÍTEMS</td>
-                        <td style="width:13%; border:0.5pt solid #000000; padding:3pt; font-size:8.5pt; font-weight:bold; text-align:center;">Siempre</td>
-                        <td style="width:15%; border:0.5pt solid #000000; padding:3pt; font-size:8.5pt; font-weight:bold; text-align:center;">Ocasionalmente</td>
-                        <td style="width:13%; border:0.5pt solid #000000; padding:3pt; font-size:8.5pt; font-weight:bold; text-align:center;">Casi Nunca</td>
-                        <td style="width:23%; border:0.5pt solid #000000; padding:3pt; font-size:8.5pt; font-weight:bold; text-align:center;">Describa brevemente</td>
+                        <td rowspan="2" ${thStyle('36%')}><b>ÍTEMS</b></td>
+                        <td colspan="3" ${thStyle('41%')}><b>Alternativas</b></td>
+                        <td rowspan="2" ${thStyle('23%')}><b>Describa brevemente</b></td>
+                    </tr>
+                    <tr>
+                        <td ${thStyle('13%')}><b>Siempre</b></td>
+                        <td ${thStyle('15%')}><b>Ocasionalmente</b></td>
+                        <td ${thStyle('13%')}><b>Casi Nunca</b></td>
                     </tr>
                     <tr>
                         <td ${td}>El estudiante asiste a la escuela regularmente.</td>
-                        <td ${center}>${d.asisReg === 'Siempre' ? '<b>X</b>' : ''}</td>
-                        <td ${center}>${d.asisReg === 'Ocasionalmente' ? '<b>X</b>' : ''}</td>
-                        <td ${center}>${d.asisReg === 'Casi Nunca' ? '<b>X</b>' : ''}</td>
-                        <td ${td}>${escapeHtml(d.asisObs1)}</td>
+                        <td ${center}>${d.asisReg === 'Siempre' ? '<b>X</b>' : '&nbsp;'}</td>
+                        <td ${center}>${d.asisReg === 'Ocasionalmente' ? '<b>X</b>' : '&nbsp;'}</td>
+                        <td ${center}>${d.asisReg === 'Casi Nunca' ? '<b>X</b>' : '&nbsp;'}</td>
+                        <td ${td}>${escapeHtml(d.asisObs1) || '&nbsp;'}</td>
                     </tr>
                     <tr>
                         <td ${td}>El estudiante llega a la escuela puntualmente.</td>
-                        <td ${center}>${d.asisPunt === 'Siempre' ? '<b>X</b>' : ''}</td>
-                        <td ${center}>${d.asisPunt === 'Ocasionalmente' ? '<b>X</b>' : ''}</td>
-                        <td ${center}>${d.asisPunt === 'Casi Nunca' ? '<b>X</b>' : ''}</td>
-                        <td ${td}>${escapeHtml(d.asisObs2)}</td>
+                        <td ${center}>${d.asisPunt === 'Siempre' ? '<b>X</b>' : '&nbsp;'}</td>
+                        <td ${center}>${d.asisPunt === 'Ocasionalmente' ? '<b>X</b>' : '&nbsp;'}</td>
+                        <td ${center}>${d.asisPunt === 'Casi Nunca' ? '<b>X</b>' : '&nbsp;'}</td>
+                        <td ${td}>${escapeHtml(d.asisObs2) || '&nbsp;'}</td>
                     </tr>
                     <tr>
                         <td ${td}>Cuando el estudiante falta o llega tarde justifica su tardanza o inasistencias.</td>
-                        <td ${center}>${d.asisJust === 'Siempre' ? '<b>X</b>' : ''}</td>
-                        <td ${center}>${d.asisJust === 'Ocasionalmente' ? '<b>X</b>' : ''}</td>
-                        <td ${center}>${d.asisJust === 'Casi Nunca' ? '<b>X</b>' : ''}</td>
-                        <td ${td}>${escapeHtml(d.asisObs3)}</td>
+                        <td ${center}>${d.asisJust === 'Siempre' ? '<b>X</b>' : '&nbsp;'}</td>
+                        <td ${center}>${d.asisJust === 'Ocasionalmente' ? '<b>X</b>' : '&nbsp;'}</td>
+                        <td ${center}>${d.asisJust === 'Casi Nunca' ? '<b>X</b>' : '&nbsp;'}</td>
+                        <td ${td}>${escapeHtml(d.asisObs3) || '&nbsp;'}</td>
                     </tr>
                 </table>
 
-                <table style="width:100%; border-collapse:collapse; margin-bottom:7pt;">
-                    <tr><td colspan="2" ${th}>VI. NOTA DE CONDUCTA</td></tr>
+                <div ${secTitle}>VI. &nbsp;&nbsp;NOTA DE CONDUCTA</div>
+                <table style="width:100%; border-collapse:collapse; margin-bottom:6pt;">
                     <tr>
-                        <td style="width:20%; border:0.5pt solid #000000; padding:3pt; font-size:8.5pt; font-weight:bold; text-align:center;">Nota obtenida</td>
-                        <td style="width:80%; border:0.5pt solid #000000; padding:3pt; font-size:8.5pt; font-weight:bold; text-align:center;">Descripción</td>
+                        <td ${thStyle('20%')}><b>Nota obtenida</b></td>
+                        <td ${thStyle('80%')}><b>Descripción</b></td>
                     </tr>
                     <tr>
                         <td ${center}><b>${escapeHtml(d.conductaNota) || '&nbsp;'}</b></td>
-                        <td ${td}>${escapeHtml(d.conductaDesc) || '&nbsp;'}</td>
+                        <td style="border:0.5pt solid #000000; padding:5pt; font-size:9pt; vertical-align:top; font-family:Calibri,Arial,sans-serif;">${escapeHtml(d.conductaDesc) || '&nbsp;'}</td>
                     </tr>
                 </table>
 
-                <table style="width:100%; border-collapse:collapse; margin-bottom:7pt;">
-                    <tr><td ${th}>VII. BARRERAS Y APOYOS EDUCATIVOS</td></tr>
-                    <tr><td style="border:0.5pt solid #000000; padding:3pt 5pt; font-size:8.5pt; font-weight:bold; background:#f2f2f2;">Barrera educativa que enfrenta el estudiante (describir)</td></tr>
-                    <tr><td ${td}>${escapeHtml(d.barreras) || '&nbsp;'}</td></tr>
-                    <tr><td style="border:0.5pt solid #000000; padding:3pt 5pt; font-size:8.5pt; font-weight:bold; background:#f2f2f2;">Apoyo educativo que requiere el estudiante (describir)</td></tr>
-                    <tr><td ${td}>${escapeHtml(d.apoyos) || '&nbsp;'}</td></tr>
+                <div ${secTitle}>VII. &nbsp;&nbsp;BARRERAS Y APOYOS EDUCATIVOS</div>
+                <table style="width:100%; border-collapse:collapse; margin-bottom:6pt;">
+                    <tr><td ${subLabel}>Barrera educativa que enfrenta el estudiante (describir)</td></tr>
+                    <tr><td style="border:0.5pt solid #000000; padding:5pt; font-size:9pt; vertical-align:top; font-family:Calibri,Arial,sans-serif;">${escapeHtml(d.barreras) || '&nbsp;'}</td></tr>
+                    <tr><td ${subLabel}>Apoyo educativo que requiere el estudiante (describir)</td></tr>
+                    <tr><td style="border:0.5pt solid #000000; padding:5pt; font-size:9pt; vertical-align:top; font-family:Calibri,Arial,sans-serif;">${escapeHtml(d.apoyos) || '&nbsp;'}</td></tr>
                 </table>
 
+                <div ${secTitle}>VIII. &nbsp;&nbsp;RECOMENDACIONES PARA EL NUEVO GRADO</div>
                 <table style="width:100%; border-collapse:collapse;">
-                    <tr><td ${th}>VIII. RECOMENDACIONES PARA EL NUEVO GRADO</td></tr>
-                    <tr><td ${td}>${escapeHtml(d.recomendaciones) || '&nbsp;'}</td></tr>
+                    <tr><td style="border:0.5pt solid #000000; padding:6pt 5pt; font-size:9pt; vertical-align:top; font-family:Calibri,Arial,sans-serif;">${escapeHtml(d.recomendaciones) || '&nbsp;'}</td></tr>
                 </table>
             `;
         }
