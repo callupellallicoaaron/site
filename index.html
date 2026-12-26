@@ -150,7 +150,7 @@
     </div>
 
     <!-- Barra de navegación superior -->
-    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <header class="bg-white border-b border-slate-200 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div class="flex items-center gap-3">
                 <div class="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center shadow-md shrink-0">
@@ -233,7 +233,7 @@
         </section>
 
         <!-- Barra de selección de estudiante (Visible cuando hay estudiantes cargados) -->
-        <section id="student-selector-bar" class="hidden bg-white rounded-2xl border border-brand-200 shadow-sm p-4 sm:p-5 sticky top-[70px] z-20">
+        <section id="student-selector-bar" class="hidden bg-white rounded-2xl border border-brand-200 shadow-sm p-4 sm:p-5">
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div class="flex-1 flex flex-col sm:flex-row sm:items-center gap-3">
                     <div class="flex items-center gap-2 shrink-0">
@@ -1369,7 +1369,7 @@
                     wb.SheetNames.forEach(sheetName => {
                         const sheet = wb.Sheets[sheetName];
                         const rows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '' });
-                        const detected = tryAutoDetectColumns(rows, sheetName);
+                        const detected = tryAutoDetectColumns(rows, sheetName, sheet);
                         if (detected && detected.students.length > 0) {
                             detected.detectedCompKeys.forEach(k => totalDetectedComps.add(k));
                             detectedBySheet.push(detected);
@@ -1435,11 +1435,12 @@
                         newCount++;
                     }
 
-                    // Fusionar ÚNICAMENTE las competencias/cursos que vinieron en el Excel
+                    // Fusionar únicamente las competencias presentes en este archivo/hoja
+                    target.data.areas = target.data.areas || {};
+                    const incomingAreas = (incoming.data && incoming.data.areas) ? incoming.data.areas : {};
                     batch.detectedCompKeys.forEach(compKey => {
-                        const val = incoming.data.areas ? incoming.data.areas[compKey] : '';
+                        const val = incomingAreas[compKey];
                         if (val !== undefined && String(val).trim() !== '') {
-                            target.data.areas = target.data.areas || {};
                             target.data.areas[compKey] = val;
                             if (compToArea[compKey]) updatedAreasSet.add(compToArea[compKey]);
                         }
@@ -1450,7 +1451,7 @@
             });
 
             if (state.currentIndex >= state.students.length) {
-                state.currentIndex = 0;
+                state.currentIndex = Math.max(0, state.students.length - 1);
             }
 
             return {
@@ -1460,56 +1461,99 @@
             };
         }
 
-        function matchCompetencyKey(headerText) {
-            const h = normalizeStr(headerText);
-            if (!h) return null;
-            // Coincidencias específicas por competencia
-            if (h.includes('cantidad')) return 'mat_1';
-            if (h.includes('regularidad') || h.includes('equivalencia')) return 'mat_2';
-            if (h.includes('forma, movimiento') || h.includes('movimiento y localizacion')) return 'mat_3';
-            if (h.includes('gestion de datos') || h.includes('incertidumbre')) return 'mat_4';
-            if (h.includes('oralmente') && h.includes('ingles')) return 'ing_1';
-            if (h.includes('lee') && h.includes('ingles')) return 'ing_2';
-            if (h.includes('escribe') && h.includes('ingles')) return 'ing_3';
-            if (h.includes('oralmente') && !h.includes('ingles')) return 'com_1';
-            if (h.includes('lee diversos')) return 'com_2';
-            if (h.includes('escribe diversos')) return 'com_3';
-            if (h.includes('construye su identidad')) return state.level === 'secundaria' ? 'dpcc_1' : 'ps_1';
-            if (h.includes('convive y participa')) return state.level === 'secundaria' ? 'dpcc_2' : 'ps_2';
-            if (h.includes('interpretaciones historicas')) return state.level === 'secundaria' ? 'ccss_1' : 'ps_3';
-            if (h.includes('espacio y el ambiente')) return state.level === 'secundaria' ? 'ccss_2' : 'ps_4';
-            if (h.includes('recursos economicos')) return state.level === 'secundaria' ? 'ccss_3' : 'ps_5';
-            if (h.includes('indaga')) return 'cyt_1';
-            if (h.includes('mundo fisico')) return 'cyt_2';
-            if (h.includes('soluciones tecnologicas')) return 'cyt_3';
-            if (h.includes('aprecia')) return 'art_1';
-            if (h.includes('crea proyectos')) return 'art_2';
-            if (h.includes('motricidad')) return 'ef_1';
-            if (h.includes('vida saludable')) return 'ef_2';
-            if (h.includes('sociomotrices')) return 'ef_3';
-            if (h.includes('emprendimiento') || h.includes('ept')) return 'ept_1';
-            if (h.includes('otra') || h.includes('religion') || h.includes('tutoria')) return 'otras';
+        function matchCompetencyKey(text) {
+            const norm = normalizeStr(text);
+            if (!norm) return null;
 
-            // Respaldo: coincidencia general por nombre de área (asigna a la primera competencia)
-            if (h.includes('matem')) return 'mat_1';
-            if (h.includes('comunic')) return 'com_1';
-            if (h.includes('personal social')) return 'ps_1';
-            if (h.includes('ciudadania') || h.includes('dpcc')) return 'dpcc_1';
-            if (h.includes('ciencias sociales') || h.includes('ccss')) return 'ccss_1';
-            if (h.includes('ciencia')) return 'cyt_1';
-            if (h.includes('ingles') || h.includes('english')) return 'ing_1';
-            if (h.includes('arte')) return 'art_1';
-            if (h.includes('fisica')) return 'ef_1';
+            const isSec = state.level === 'secundaria';
+            const patterns = [
+                // Matemática
+                { key: 'mat_1', kws: ['resuelve problemas de cantidad'] },
+                { key: 'mat_2', kws: ['regularidad', 'equivalencia y cambio'] },
+                { key: 'mat_3', kws: ['forma, movimiento y localizacion', 'forma movimiento y localizacion'] },
+                { key: 'mat_4', kws: ['gestion de datos e incertidumbre', 'datos e incertidumbre'] },
+                // Comunicación
+                { key: 'com_1', kws: ['se comunica oralmente en su lengua materna'] },
+                { key: 'com_2', kws: ['lee diversos tipos de textos escritos en su lengua materna'] },
+                { key: 'com_3', kws: ['escribe diversos tipos de textos en su lengua materna'] },
+                // Inglés
+                { key: 'ing_1', kws: ['se comunica oralmente en ingles'] },
+                { key: 'ing_2', kws: ['lee diversos tipos de textos escritos en ingles'] },
+                { key: 'ing_3', kws: ['escribe diversos tipos de textos en ingles'] },
+                // Ciencia y Tecnología
+                { key: 'cyt_1', kws: ['indaga mediante metodos cientificos'] },
+                { key: 'cyt_2', kws: ['explica el mundo fisico'] },
+                { key: 'cyt_3', kws: ['disena y construye soluciones tecnologicas'] },
+                // Arte
+                { key: 'art_1', kws: ['aprecia de manera critica manifestaciones'] },
+                { key: 'art_2', kws: ['crea proyectos desde los lenguajes artisticos'] },
+                // Educación Física
+                { key: 'ef_1', kws: ['se desenvuelve de manera autonoma a traves de su motricidad', 'motricidad'] },
+                { key: 'ef_2', kws: ['asume una vida saludable'] },
+                { key: 'ef_3', kws: ['interactua a traves de sus habilidades sociomotrices', 'sociomotrices'] },
+                // Personal Social / DPCC / CCSS
+                { key: isSec ? 'dpcc_1' : 'ps_1', kws: ['construye su identidad'] },
+                { key: isSec ? 'dpcc_2' : 'ps_2', kws: ['convive y participa democraticamente'] },
+                { key: isSec ? 'ccss_1' : 'ps_3', kws: ['construye interpretaciones historicas'] },
+                { key: isSec ? 'ccss_2' : 'ps_4', kws: ['gestiona responsablemente el espacio y el ambiente'] },
+                { key: isSec ? 'ccss_3' : 'ps_5', kws: ['gestiona responsablemente los recursos economicos'] },
+                // Educación para el Trabajo (Secundaria)
+                { key: 'ept_1', kws: ['gestiona proyectos de emprendimiento'] }
+            ];
+
+            for (const p of patterns) {
+                if (p.kws.some(kw => norm.includes(kw))) return p.key;
+            }
             return null;
         }
 
-        function tryAutoDetectColumns(rows, sheetName = '') {
+        function expandSheetMerges(rows, sheet, maxRows = 12) {
+            const expanded = rows.map(r => (Array.isArray(r) ? r.slice() : []));
+            if (!sheet || !Array.isArray(sheet['!merges'])) return expanded;
+
+            sheet['!merges'].forEach(merge => {
+                if (merge.s.r >= maxRows) return;
+                const val = (expanded[merge.s.r] && expanded[merge.s.r][merge.s.c] !== undefined)
+                    ? expanded[merge.s.r][merge.s.c]
+                    : '';
+                for (let r = merge.s.r; r <= Math.min(merge.e.r, maxRows - 1); r++) {
+                    if (!expanded[r]) expanded[r] = [];
+                    for (let c = merge.s.c; c <= merge.e.c; c++) {
+                        if (expanded[r][c] === undefined || String(expanded[r][c]).trim() === '') {
+                            expanded[r][c] = val;
+                        }
+                    }
+                }
+            });
+            return expanded;
+        }
+
+        function isSubHeaderRow(row, nameCol) {
+            if (!row) return false;
+            const nameVal = normalizeStr(row[nameCol]);
+            // En encabezados combinados, la celda de nombre está vacía o repite "nombres y apellidos"
+            if (nameVal && !nameVal.includes('nombres y apellidos') && !nameVal.includes('apellidos y nombres') && !nameVal.includes('estudiante')) {
+                return false;
+            }
+            const subKeywords = ['nota', 'calific', 'descripcion', 'logro', 'conclusion', 'competencia', 'se comunica', 'lee diversos', 'escribe diversos', 'resuelve problemas', 'construye', 'convive', 'indaga', 'explica', 'disena', 'aprecia', 'crea proyectos', 'motricidad', 'vida saludable', 'sociomotrices', 'gestiona'];
+            let hits = 0;
+            for (let c = 0; c < row.length; c++) {
+                if (c === nameCol) continue;
+                const cell = normalizeStr(row[c]);
+                if (subKeywords.some(kw => cell.includes(kw))) hits++;
+            }
+            return hits >= 1;
+        }
+
+        function tryAutoDetectColumns(rows, sheetName = '', sheet = null) {
+            const expandedRows = expandSheetMerges(rows, sheet, 12);
+
             // Buscar en las primeras 10 filas una fila de encabezados que contenga "nombre" o "estudiante" o "alumno"
             let headerRowIdx = -1;
             let nameCol = -1;
 
-            for (let r = 0; r < Math.min(10, rows.length); r++) {
-                const row = rows[r];
+            for (let r = 0; r < Math.min(10, expandedRows.length); r++) {
+                const row = expandedRows[r];
                 if (!row) continue;
                 for (let c = 0; c < row.length; c++) {
                     const cell = normalizeStr(row[c]);
@@ -1524,37 +1568,100 @@
 
             if (headerRowIdx === -1 || nameCol === -1) return null;
 
-            const headers = rows[headerRowIdx];
-            const compCols = {}; // compKey -> [indices]
-            for (let c = 0; c < headers.length; c++) {
-                if (c === nameCol) continue;
-                let key = matchCompetencyKey(headers[c]);
-                // Si la columna no menciona el área pero el nombre de la hoja sí (ej. hoja "Matemática" con col "C1" o "Descripción")
-                if (!key && sheetName) {
-                    const combinedHeader = `${sheetName} ${headers[c]}`;
-                    key = matchCompetencyKey(combinedHeader);
-                }
-                if (key) {
-                    if (!compCols[key]) compCols[key] = [];
-                    compCols[key].push(c);
+            // Detectar si el encabezado tiene varias filas (ej: Área -> Competencia -> Nota / Descripción)
+            let lastHeaderRowIdx = headerRowIdx;
+            for (let r = headerRowIdx + 1; r < Math.min(headerRowIdx + 4, expandedRows.length); r++) {
+                if (isSubHeaderRow(expandedRows[r], nameCol)) {
+                    lastHeaderRowIdx = r;
+                } else {
+                    break;
                 }
             }
+
+            // Calcular el ancho máximo de columnas en el bloque de encabezados
+            let maxCols = 0;
+            for (let r = headerRowIdx; r <= lastHeaderRowIdx; r++) {
+                if (expandedRows[r] && expandedRows[r].length > maxCols) {
+                    maxCols = expandedRows[r].length;
+                }
+            }
+
+            const compCols = {}; // compKey -> [indices]
+            const assignedCols = new Set();
+            for (let c = 0; c < maxCols; c++) {
+                if (c === nameCol) continue;
+
+                // Priorizar la coincidencia más específica (de abajo hacia arriba: Competencia antes que Área)
+                let key = null;
+                for (let r = lastHeaderRowIdx; r >= headerRowIdx; r--) {
+                    const cellText = expandedRows[r] ? expandedRows[r][c] : '';
+                    const candidate = matchCompetencyKey(cellText);
+                    if (candidate) {
+                        key = candidate;
+                        break;
+                    }
+                }
+
+                // Respaldo: combinar texto de las filas de encabezado + nombre de la hoja
+                if (!key) {
+                    const headerStack = [];
+                    for (let r = headerRowIdx; r <= lastHeaderRowIdx; r++) {
+                        if (expandedRows[r] && expandedRows[r][c]) headerStack.push(expandedRows[r][c]);
+                    }
+                    const combinedHeader = `${sheetName} ${headerStack.join(' ')}`;
+                    key = matchCompetencyKey(combinedHeader);
+                }
+
+                // Si la columna actual no tiene competencia explícita pero su encabezado dice "Descripcion" / "Conclusion" / "Logro",
+                // asociarla automáticamente a la competencia de la columna anterior (Nota)
+                if (!key) {
+                    const subText = expandedRows[lastHeaderRowIdx] ? normalizeStr(expandedRows[lastHeaderRowIdx][c]) : '';
+                    if (c > 0 && assignedCols.has(c - 1) && (subText.includes('descrip') || subText.includes('conclusion') || subText.includes('logro') || subText.includes('observ'))) {
+                        const prevKey = Object.keys(compCols).find(k => compCols[k].includes(c - 1));
+                        if (prevKey) key = prevKey;
+                    }
+                }
+
+                if (key) {
+                    if (!compCols[key]) compCols[key] = [];
+                    if (!compCols[key].includes(c)) compCols[key].push(c);
+                    assignedCols.add(c);
+
+                    // Además, si la columna inmediatamente siguiente es una "Descripción" / "Conclusión" / "Logro",
+                    // agregarla también a esta misma competencia (aunque la celda superior no esté combinada)
+                    if (c + 1 < maxCols && c + 1 !== nameCol) {
+                        const nextSubText = expandedRows[lastHeaderRowIdx] ? normalizeStr(expandedRows[lastHeaderRowIdx][c + 1]) : '';
+                        if (nextSubText.includes('descrip') || nextSubText.includes('conclusion') || nextSubText.includes('logro') || nextSubText.includes('observ')) {
+                            if (!compCols[key].includes(c + 1)) {
+                                compCols[key].push(c + 1);
+                                assignedCols.add(c + 1);
+                            }
+                        }
+                    }
+                }
+            }
+
+            // Ordenar los índices de columna para que siempre quede primero la Nota y luego la Descripción
+            Object.keys(compCols).forEach(k => compCols[k].sort((a, b) => a - b));
 
             const detectedCompKeys = Object.keys(compCols);
             const allComps = getAllCompetencies();
             const students = [];
-            for (let r = headerRowIdx + 1; r < rows.length; r++) {
+            for (let r = lastHeaderRowIdx + 1; r < rows.length; r++) {
                 const row = rows[r];
                 if (!row) continue;
                 const name = String(row[nameCol] || '').trim();
                 if (!name) continue;
+                // Evitar leer una fila repetida de encabezado
+                const normName = normalizeStr(name);
+                if (normName.includes('nombres y apellidos') || normName.includes('apellidos y nombres')) continue;
 
                 const grades = {};
                 allComps.forEach(item => {
                     const cols = compCols[item.compKey];
                     if (!cols) return; // Dejar intactas las competencias que no están en el Excel
                     const parts = cols
-                        .map(ci => String(row[ci] || '').trim())
+                        .map(ci => String(row[ci] ?? '').trim())
                         .filter(Boolean);
                     if (parts.length > 0) {
                         grades[item.compKey] = parts.join(' - ');
