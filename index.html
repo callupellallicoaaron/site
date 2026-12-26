@@ -1,0 +1,2236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador Anexo N° 3 | Ficha de Trayectoria Educativa</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fuente Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- SheetJS (xlsx) para leer y generar archivos Excel en el navegador -->
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Estilos personalizados para transiciones y scroll suave */
+        html { scroll-behavior: smooth; }
+        .doc-preview table {
+            border-collapse: collapse;
+            width: 100%;
+            font-family: Arial, sans-serif;
+            font-size: 11px;
+        }
+        .doc-preview td, .doc-preview th {
+            border: 1px solid #334155;
+            padding: 5px 8px;
+            vertical-align: top;
+        }
+        .doc-preview .section-header {
+            background-color: #e2e8f0;
+            font-weight: bold;
+            font-size: 11.5px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col">
+
+    <!-- Notificación Toast (reemplaza alert) -->
+    <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- Modal de Vista Previa del Anexo 3 -->
+    <div id="preview-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-3 sm:p-6">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+                <div class="flex items-center gap-2">
+                    <i class="fa-regular fa-file-word text-brand-600 text-xl"></i>
+                    <h3 class="font-semibold text-slate-800">Vista previa del Anexo N° 3</h3>
+                </div>
+                <button id="close-preview-btn" class="p-2 rounded-lg text-slate-500 hover:bg-slate-200 transition-colors" aria-label="Cerrar vista previa">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div id="preview-content" class="p-5 sm:p-8 overflow-y-auto flex-1 bg-white doc-preview">
+                <!-- Se rellena dinámicamente -->
+            </div>
+            <div class="px-5 py-3 border-t border-slate-200 bg-slate-50 flex flex-wrap items-center justify-end gap-3">
+                <button id="close-preview-footer-btn" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-200 transition-colors">
+                    Cerrar
+                </button>
+                <button id="download-from-preview-btn" class="px-5 py-2 rounded-xl text-sm font-semibold text-white bg-brand-600 hover:bg-brand-700 shadow-sm transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-download"></i>
+                    Descargar en Word (.doc)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para Mapeo de Columnas Excel (si el archivo no tiene formato estándar) -->
+    <div id="mapper-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-3 sm:p-6">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+                <div>
+                    <h3 class="font-semibold text-slate-800">Configurar columnas del Excel</h3>
+                    <p class="text-xs text-slate-500 mt-0.5">Selecciona en qué columna se encuentra cada dato de tu archivo.</p>
+                </div>
+                <button id="close-mapper-btn" class="p-2 rounded-lg text-slate-500 hover:bg-slate-200 transition-colors">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div class="p-5 overflow-y-auto flex-1 space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="mapper-sheet" class="block text-xs font-semibold text-slate-700 mb-1">Hoja del Excel</label>
+                        <select id="mapper-sheet" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"></select>
+                    </div>
+                    <div>
+                        <label for="mapper-header-row" class="block text-xs font-semibold text-slate-700 mb-1">Fila de encabezados</label>
+                        <input id="mapper-header-row" type="number" min="1" value="1" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    </div>
+                </div>
+                <div id="mapper-fields" class="space-y-3"></div>
+            </div>
+            <div class="px-5 py-3 border-t border-slate-200 bg-slate-50 flex justify-end gap-2">
+                <button id="cancel-mapper-btn" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-200 transition-colors">Cancelar</button>
+                <button id="apply-mapper-btn" class="px-5 py-2 rounded-xl text-sm font-semibold text-white bg-brand-600 hover:bg-brand-700 shadow-sm transition-all">Aplicar columnas</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para Agregar Estudiante Manualmente -->
+    <div id="add-student-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-3 sm:p-6">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-user-plus text-brand-600 text-lg"></i>
+                    <h3 class="font-semibold text-slate-800">Agregar estudiante</h3>
+                </div>
+                <button id="close-add-student-btn" class="p-2 rounded-lg text-slate-500 hover:bg-slate-200 transition-colors" aria-label="Cerrar">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div class="p-5 space-y-3">
+                <div>
+                    <label for="new-student-name" class="block text-xs font-semibold text-slate-700 mb-1">Nombres y Apellidos</label>
+                    <input id="new-student-name" type="text" placeholder="Ej: PÉREZ LÓPEZ, Sofía Camila" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                </div>
+                <p class="text-[11px] text-slate-500">Luego podrás completar sus notas y demás secciones directamente en el formulario.</p>
+            </div>
+            <div class="px-5 py-3 border-t border-slate-200 bg-slate-50 flex justify-end gap-2">
+                <button id="cancel-add-student-btn" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-200 transition-colors">Cancelar</button>
+                <button id="confirm-add-student-btn" class="px-5 py-2 rounded-xl text-sm font-semibold text-white bg-brand-600 hover:bg-brand-700 shadow-sm transition-all flex items-center gap-1.5">
+                    <i class="fa-solid fa-plus"></i> Agregar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Barra de navegación superior -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center shadow-md shrink-0">
+                    <i class="fa-solid fa-graduation-cap text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">Generador Anexo N° 3</h1>
+                    <p class="text-xs text-slate-500">Ficha de Trayectoria Educativa del Estudiante</p>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+                <button id="btn-add-student" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-white bg-brand-600 hover:bg-brand-700 shadow-sm transition-colors flex items-center gap-1.5">
+                    <i class="fa-solid fa-user-plus"></i>
+                    <span>Agregar estudiante</span>
+                </button>
+                <button id="btn-clear-data" class="hidden px-3 py-2 rounded-xl text-xs font-medium text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 transition-colors flex items-center gap-1.5" title="Reiniciar datos guardados">
+                    <i class="fa-solid fa-trash-can"></i>
+                    <span class="hidden md:inline">Limpiar</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenido principal -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1 w-full space-y-6">
+
+        <!-- Paso 1: Subir archivo Excel y configuración global -->
+        <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+                <!-- Zona de carga -->
+                <div class="flex-1">
+                    <h2 class="text-sm font-bold text-slate-900 flex items-center gap-2 mb-1">
+                        <span class="w-6 h-6 rounded-full bg-brand-600 text-white text-xs flex items-center justify-center">1</span>
+                        Sube el registro de notas (Excel)
+                    </h2>
+                    <p class="text-xs text-slate-500 mb-3">
+                        El sistema extraerá los <strong>nombres de los estudiantes</strong> y las <strong>calificaciones con sus descripciones</strong> por área.
+                    </p>
+
+                    <label id="excel-dropzone" for="excel-upload" class="flex flex-col sm:flex-row items-center justify-center gap-3 p-4 border-2 border-dashed border-slate-300 rounded-xl bg-slate-50 hover:bg-brand-50 hover:border-brand-400 cursor-pointer transition-all">
+                        <i class="fa-solid fa-cloud-arrow-up text-2xl text-brand-600"></i>
+                        <div class="text-center sm:text-left">
+                            <p class="text-sm font-semibold text-slate-700">Haz clic o arrastra tu archivo Excel aquí</p>
+                            <p class="text-xs text-slate-500">Formatos soportados: .xlsx, .xls, .csv</p>
+                        </div>
+                        <input id="excel-upload" type="file" accept=".xlsx,.xls,.csv" class="hidden">
+                    </label>
+                    <p id="upload-status-text" class="text-xs text-slate-500 mt-2">Ningún archivo cargado aún</p>
+                </div>
+
+                <!-- Configuración Global (Nivel, Año y Grado) -->
+                <div class="lg:w-96 bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-3">
+                    <p class="text-xs font-semibold text-slate-700 uppercase tracking-wide flex items-center gap-1.5">
+                        <i class="fa-solid fa-sliders text-brand-600"></i>
+                        Datos generales del aula
+                    </p>
+                    <div>
+                        <label for="global-level" class="block text-xs font-medium text-slate-600 mb-1">Nivel Educativo (Formato Anexo 3)</label>
+                        <select id="global-level" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                            <option value="primaria">Primaria (8 áreas / competencias)</option>
+                            <option value="secundaria">Secundaria (10 áreas / competencias)</option>
+                        </select>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label for="global-year" class="block text-xs font-medium text-slate-600 mb-1">Año del Anexo</label>
+                            <input id="global-year" type="number" min="2020" max="2035" value="2026" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                        </div>
+                        <div>
+                            <label for="global-grade" class="block text-xs font-medium text-slate-600 mb-1">Grado cursado (único)</label>
+                            <select id="global-grade" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-500">
+                                <!-- Se llena dinámicamente según Primaria (1° a 6°) o Secundaria (1° a 5°) -->
+                            </select>
+                        </div>
+                    </div>
+                    <p class="text-[11px] text-slate-500">El grado seleccionado se aplica automáticamente a todos los estudiantes.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Barra de selección de estudiante (Visible cuando hay estudiantes cargados) -->
+        <section id="student-selector-bar" class="hidden bg-white rounded-2xl border border-brand-200 shadow-sm p-4 sm:p-5 sticky top-[70px] z-20">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div class="flex-1 flex flex-col sm:flex-row sm:items-center gap-3">
+                    <div class="flex items-center gap-2 shrink-0">
+                        <span class="w-6 h-6 rounded-full bg-brand-600 text-white text-xs font-bold flex items-center justify-center">2</span>
+                        <label for="student-select" class="text-sm font-bold text-slate-900">Estudiante:</label>
+                    </div>
+                    <div class="flex-1 flex items-center gap-2">
+                        <button id="prev-student-btn" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors" title="Estudiante anterior">
+                            <i class="fa-solid fa-chevron-left"></i>
+                        </button>
+                        <select id="student-select" class="flex-1 rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                            <!-- Opciones dinámicas -->
+                        </select>
+                        <button id="next-student-btn" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors" title="Siguiente estudiante">
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Estado y acciones de descarga -->
+                <div class="flex flex-wrap items-center justify-between md:justify-end gap-2">
+                    <span id="student-progress-badge" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 flex items-center gap-1.5">
+                        <i class="fa-regular fa-clock"></i> En edición
+                    </span>
+                    <button id="btn-preview-doc" class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 transition-colors flex items-center gap-2">
+                        <i class="fa-regular fa-eye"></i>
+                        <span>Vista Previa</span>
+                    </button>
+                    <button id="btn-download-word" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white bg-brand-600 hover:bg-brand-700 shadow-sm hover:shadow transition-all flex items-center gap-2">
+                        <i class="fa-regular fa-file-word"></i>
+                        <span>Descargar Word</span>
+                    </button>
+                </div>
+            </div>
+            <!-- Barra de progreso general de la clase -->
+            <div class="mt-3 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span id="class-progress-text">0 de 0 fichas marcadas como completas</span>
+                    <button type="button" id="btn-autofill-current" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200 transition-colors flex items-center gap-1" title="Rellena automáticamente esta ficha usando las notas del estudiante">
+                        <i class="fa-solid fa-bolt"></i> Auto-rellenar ficha
+                    </button>
+                    <button type="button" id="btn-autofill-all" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-violet-50 text-violet-700 hover:bg-violet-100 border border-violet-200 transition-colors flex items-center gap-1" title="Rellena automáticamente todas las fichas que aún están vacías">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> Auto-rellenar todos
+                    </button>
+                </div>
+                <label class="flex items-center gap-2 cursor-pointer select-none font-medium text-slate-700">
+                    <input type="checkbox" id="mark-complete-checkbox" class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 border-slate-300">
+                    Marcar esta ficha como terminada
+                </label>
+            </div>
+        </section>
+
+        <!-- Estado vacío cuando no hay Excel cargado -->
+        <section id="empty-state" class="bg-white rounded-2xl border border-slate-200 p-10 text-center">
+            <div class="w-16 h-16 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-4">
+                <i class="fa-solid fa-table-list text-3xl"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-800 mb-1">Aún no hay estudiantes cargados</h3>
+            <p class="text-sm text-slate-500 max-w-md mx-auto mb-5">
+                Sube tu archivo Excel de notas arriba o pulsa el botón <strong>"Agregar estudiante"</strong> para registrar manualmente a tus estudiantes y completar su Anexo N° 3.
+            </p>
+            <button id="btn-empty-add-student" class="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-brand-600 hover:bg-brand-700 shadow-sm transition-all inline-flex items-center gap-2">
+                <i class="fa-solid fa-user-plus"></i>
+                Agregar estudiante
+            </button>
+        </section>
+
+        <!-- Formulario principal del Anexo N° 3 -->
+        <form id="anexo-form" class="hidden space-y-6 pb-12">
+
+            <!-- SECCIÓN I: DATOS GENERALES + CONDICIÓN OPCIONAL -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                    <h3 class="font-bold text-slate-800 text-sm sm:text-base">I. DATOS GENERALES</h3>
+                    <span class="text-xs text-slate-500">Sección 1 de 8</span>
+                </div>
+                <div class="p-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="md:col-span-2">
+                        <label for="f-nombre" class="block text-xs font-semibold text-slate-700 mb-1">Nombres y Apellidos <span class="text-brand-600">(del Excel)</span></label>
+                        <input id="f-nombre" type="text" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    </div>
+                    <div>
+                        <label for="f-grado" class="block text-xs font-semibold text-slate-700 mb-1">Grado Cursado <span class="text-[11px] font-normal text-slate-400">(del selector superior)</span></label>
+                        <input id="f-grado" type="text" readonly class="w-full rounded-xl border border-slate-200 bg-slate-100 text-slate-600 px-3 py-2.5 text-sm font-medium focus:outline-none cursor-not-allowed">
+                    </div>
+                    <div>
+                        <label for="f-edad" class="block text-xs font-semibold text-slate-700 mb-1">Edad</label>
+                        <input id="f-edad" type="text" placeholder="Ej: 9 años" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label for="f-hermanos" class="block text-xs font-semibold text-slate-700 mb-1">Número de hermanos y lugar que ocupa</label>
+                        <input id="f-hermanos" type="text" placeholder="Ej: 2 hermanos, ocupa el 1° lugar" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    </div>
+                    <!-- Campo opcional de condición especial -->
+                    <div class="md:col-span-2 bg-indigo-50/60 border border-indigo-100 rounded-xl p-3">
+                        <label class="flex items-center gap-2 cursor-pointer text-xs font-semibold text-indigo-900 mb-1.5">
+                            <input id="f-tiene-condicion" type="checkbox" class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 border-indigo-300">
+                            <span>¿El estudiante presenta alguna condición especial? <span class="font-normal text-indigo-600">(Opcional)</span></span>
+                        </label>
+                        <input id="f-condicion-detalle" type="text" disabled placeholder="Ej: TDAH, TEA, dificultad auditiva, baja visión, etc." class="w-full rounded-lg border border-indigo-200 bg-white disabled:bg-slate-100 disabled:text-slate-400 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECCIÓN II: ESTUDIANTE Y FAMILIA -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                    <h3 class="font-bold text-slate-800 text-sm sm:text-base">II. ESTUDIANTE Y FAMILIA</h3>
+                    <span class="text-xs text-slate-500">Sección 2 de 8</span>
+                </div>
+                <div class="p-5 overflow-x-auto">
+                    <table class="w-full text-sm border-collapse min-w-[680px]">
+                        <thead>
+                            <tr class="bg-slate-100 text-slate-700 text-xs uppercase">
+                                <th class="text-left p-3 rounded-tl-lg w-2/5">Ítem</th>
+                                <th class="text-center p-3 w-2/5">Alternativas</th>
+                                <th class="text-left p-3 rounded-tr-lg w-1/5">Observaciones</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200">
+                            <!-- Vive con (múltiple) -->
+                            <tr>
+                                <td class="p-3 font-medium text-slate-800">El estudiante vive con <span class="text-xs text-slate-500 font-normal block">(puede marcar una o más)</span></td>
+                                <td class="p-3">
+                                    <div class="flex flex-wrap gap-3 justify-center">
+                                        <label class="flex items-center gap-1.5 text-xs bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-200 cursor-pointer hover:bg-brand-50">
+                                            <input type="checkbox" name="viveCon" value="Madre" class="rounded text-brand-600"> Madre
+                                        </label>
+                                        <label class="flex items-center gap-1.5 text-xs bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-200 cursor-pointer hover:bg-brand-50">
+                                            <input type="checkbox" name="viveCon" value="Padre" class="rounded text-brand-600"> Padre
+                                        </label>
+                                        <label class="flex items-center gap-1.5 text-xs bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-200 cursor-pointer hover:bg-brand-50">
+                                            <input type="checkbox" name="viveCon" value="Otro familiar o cuidador" class="rounded text-brand-600"> Otro familiar o cuidador
+                                        </label>
+                                    </div>
+                                </td>
+                                <td class="p-3">
+                                    <input id="f-obs-vive" type="text" placeholder="Opcional" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-brand-500">
+                                </td>
+                            </tr>
+                            <!-- Participa -->
+                            <tr>
+                                <td class="p-3 font-medium text-slate-800">La familia participa de las actividades del aula/escuela</td>
+                                <td class="p-3">
+                                    <div class="flex flex-wrap gap-2 justify-center">
+                                        <label class="flex items-center gap-1.5 text-xs bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-200 cursor-pointer hover:bg-brand-50"><input type="radio" name="famParticipa" value="Siempre" class="text-brand-600"> Siempre</label>
+                                        <label class="flex items-center gap-1.5 text-xs bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-200 cursor-pointer hover:bg-brand-50"><input type="radio" name="famParticipa" value="Ocasionalmente" class="text-brand-600"> Ocasionalmente</label>
+                                        <label class="flex items-center gap-1.5 text-xs bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-200 cursor-pointer hover:bg-brand-50"><input type="radio" name="famParticipa" value="Casi Nunca" class="text-brand-600"> Casi Nunca</label>
+                                    </div>
+                                </td>
+                                <td class="p-3">
+                                    <input id="f-obs-participa" type="text" placeholder="Opcional" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-brand-500">
+                                </td>
+                            </tr>
+                            <!-- Comunicación fluida -->
+                            <tr>
+                                <td class="p-3 font-medium text-slate-800">Existe una comunicación fluida entre el docente y la familia</td>
+                                <td class="p-3">
+                                    <div class="flex flex-wrap gap-2 justify-center">
+                                        <label class="flex items-center gap-1.5 text-xs bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-200 cursor-pointer hover:bg-brand-50"><input type="radio" name="famComunicacion" value="Siempre" class="text-brand-600"> Siempre</label>
+                                        <label class="flex items-center gap-1.5 text-xs bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-200 cursor-pointer hover:bg-brand-50"><input type="radio" name="famComunicacion" value="Ocasionalmente" class="text-brand-600"> Ocasionalmente</label>
+                                        <label class="flex items-center gap-1.5 text-xs bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-200 cursor-pointer hover:bg-brand-50"><input type="radio" name="famComunicacion" value="Casi Nunca" class="text-brand-600"> Casi Nunca</label>
+                                    </div>
+                                </td>
+                                <td class="p-3">
+                                    <input id="f-obs-comunicacion" type="text" placeholder="Opcional" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-brand-500">
+                                </td>
+                            </tr>
+                            <!-- Situación familiar -->
+                            <tr>
+                                <td class="p-3 font-medium text-slate-800">La situación familiar ha afectado el desenvolvimiento del estudiante en la escuela</td>
+                                <td class="p-3">
+                                    <div class="flex flex-col gap-1.5 text-xs">
+                                        <label class="flex items-center gap-2 bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-200 cursor-pointer hover:bg-brand-50"><input type="radio" name="famSituacion" value="Sí, en relación con sus aprendizajes y comportamiento" class="text-brand-600"> Sí, aprendizajes y comportamiento</label>
+                                        <label class="flex items-center gap-2 bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-200 cursor-pointer hover:bg-brand-50"><input type="radio" name="famSituacion" value="Sí, en relación con su comportamiento" class="text-brand-600"> Sí, en su comportamiento</label>
+                                        <label class="flex items-center gap-2 bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-200 cursor-pointer hover:bg-brand-50"><input type="radio" name="famSituacion" value="No ha sido afectado" class="text-brand-600"> No ha sido afectado</label>
+                                    </div>
+                                </td>
+                                <td class="p-3">
+                                    <input id="f-obs-situacion" type="text" placeholder="Opcional" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-brand-500">
+                                </td>
+                            </tr>
+                            <!-- Apoyo específico -->
+                            <tr>
+                                <td class="p-3 font-medium text-slate-800">La familia brinda apoyo específico en relación a su aprendizaje y comportamiento</td>
+                                <td class="p-3">
+                                    <div class="flex flex-wrap gap-2 justify-center">
+                                        <label class="flex items-center gap-1.5 text-xs bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-200 cursor-pointer hover:bg-brand-50"><input type="radio" name="famApoyo" value="Siempre" class="text-brand-600"> Siempre</label>
+                                        <label class="flex items-center gap-1.5 text-xs bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-200 cursor-pointer hover:bg-brand-50"><input type="radio" name="famApoyo" value="Ocasionalmente" class="text-brand-600"> Ocasionalmente</label>
+                                        <label class="flex items-center gap-1.5 text-xs bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-200 cursor-pointer hover:bg-brand-50"><input type="radio" name="famApoyo" value="Casi Nunca" class="text-brand-600"> Casi Nunca</label>
+                                    </div>
+                                </td>
+                                <td class="p-3">
+                                    <input id="f-obs-apoyo" type="text" placeholder="Opcional" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-brand-500">
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- SECCIÓN III: ESTUDIANTE -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                    <h3 class="font-bold text-slate-800 text-sm sm:text-base">III. ESTUDIANTE</h3>
+                    <span class="text-xs text-slate-500">Sección 3 de 8</span>
+                </div>
+                <div class="p-5 space-y-5">
+                    <div>
+                        <label for="f-fortalezas" class="block text-xs font-semibold text-slate-700 mb-1">Fortalezas, cualidades o intereses destacados durante el año escolar</label>
+                        <textarea id="f-fortalezas" rows="3" placeholder="Describe las fortalezas del estudiante..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"></textarea>
+                        <div class="flex flex-wrap gap-1.5 mt-1.5">
+                            <button type="button" class="quick-chip text-[11px] bg-slate-100 hover:bg-brand-100 hover:text-brand-800 text-slate-600 px-2.5 py-1 rounded-full transition-colors" data-target="f-fortalezas" data-text="Participa activamente en clase y muestra entusiasmo por aprender. ">+ Participativo</button>
+                            <button type="button" class="quick-chip text-[11px] bg-slate-100 hover:bg-brand-100 hover:text-brand-800 text-slate-600 px-2.5 py-1 rounded-full transition-colors" data-target="f-fortalezas" data-text="Es responsable con sus tareas, cumplimiento de acuerdos y materiales escolares. ">+ Responsable</button>
+                            <button type="button" class="quick-chip text-[11px] bg-slate-100 hover:bg-brand-100 hover:text-brand-800 text-slate-600 px-2.5 py-1 rounded-full transition-colors" data-target="f-fortalezas" data-text="Muestra creatividad e interés por actividades artísticas y culturales. ">+ Creativo / Artístico</button>
+                            <button type="button" class="quick-chip text-[11px] bg-slate-100 hover:bg-brand-100 hover:text-brand-800 text-slate-600 px-2.5 py-1 rounded-full transition-colors" data-target="f-fortalezas" data-text="Es solidario, empático y apoya a sus compañeros cuando lo necesitan. ">+ Solidario y empático</button>
+                            <button type="button" class="quick-chip text-[11px] bg-slate-100 hover:bg-brand-100 hover:text-brand-800 text-slate-600 px-2.5 py-1 rounded-full transition-colors" data-target="f-fortalezas" data-text="Demuestra liderazgo positivo e iniciativa en los trabajos grupales. ">+ Liderazgo positivo</button>
+                            <button type="button" class="quick-chip text-[11px] bg-slate-100 hover:bg-brand-100 hover:text-brand-800 text-slate-600 px-2.5 py-1 rounded-full transition-colors" data-target="f-fortalezas" data-text="Destaca por su pensamiento crítico y capacidad para resolver problemas. ">+ Pensamiento crítico</button>
+                            <button type="button" class="quick-chip text-[11px] bg-slate-100 hover:bg-brand-100 hover:text-brand-800 text-slate-600 px-2.5 py-1 rounded-full transition-colors" data-target="f-fortalezas" data-text="Sobresale en actividades deportivas y demuestra buen trabajo en equipo. ">+ Deportivo</button>
+                            <button type="button" class="quick-chip text-[11px] bg-slate-100 hover:bg-brand-100 hover:text-brand-800 text-slate-600 px-2.5 py-1 rounded-full transition-colors" data-target="f-fortalezas" data-text="Muestra autonomía en la organización de su tiempo y actividades escolares. ">+ Autónomo</button>
+                            <button type="button" class="quick-chip text-[11px] bg-slate-100 hover:bg-brand-100 hover:text-brand-800 text-slate-600 px-2.5 py-1 rounded-full transition-colors" data-target="f-fortalezas" data-text="Tiene buena expresión oral y facilidad para comunicar sus ideas. ">+ Buena expresión oral</button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="f-debilidades" class="block text-xs font-semibold text-slate-700 mb-1">Debilidades, limitaciones o necesidades (emocionales, físicas u otras) identificadas</label>
+                        <textarea id="f-debilidades" rows="3" placeholder="Describe las necesidades o aspectos a mejorar..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"></textarea>
+                        <div class="flex flex-wrap gap-1.5 mt-1.5">
+                            <button type="button" class="quick-chip text-[11px] bg-slate-100 hover:bg-brand-100 hover:text-brand-800 text-slate-600 px-2.5 py-1 rounded-full transition-colors" data-target="f-debilidades" data-text="Se distrae con facilidad durante las explicaciones prolongadas. ">+ Distracción</button>
+                            <button type="button" class="quick-chip text-[11px] bg-slate-100 hover:bg-brand-100 hover:text-brand-800 text-slate-600 px-2.5 py-1 rounded-full transition-colors" data-target="f-debilidades" data-text="Requiere fortalecer su comprensión lectora y producción de textos. ">+ Comprensión lectora</button>
+                            <button type="button" class="quick-chip text-[11px] bg-slate-100 hover:bg-brand-100 hover:text-brand-800 text-slate-600 px-2.5 py-1 rounded-full transition-colors" data-target="f-debilidades" data-text="Necesita reforzar la resolución de problemas matemáticos y cálculo básico. ">+ Matemática</button>
+                            <button type="button" class="quick-chip text-[11px] bg-slate-100 hover:bg-brand-100 hover:text-brand-800 text-slate-600 px-2.5 py-1 rounded-full transition-colors" data-target="f-debilidades" data-text="Necesita mayor seguridad para expresar sus opiniones en público. ">+ Timidez / Seguridad</button>
+                            <button type="button" class="quick-chip text-[11px] bg-slate-100 hover:bg-brand-100 hover:text-brand-800 text-slate-600 px-2.5 py-1 rounded-full transition-colors" data-target="f-debilidades" data-text="Requiere mejorar la organización de su tiempo y el cumplimiento puntual de tareas. ">+ Organización de tareas</button>
+                            <button type="button" class="quick-chip text-[11px] bg-slate-100 hover:bg-brand-100 hover:text-brand-800 text-slate-600 px-2.5 py-1 rounded-full transition-colors" data-target="f-debilidades" data-text="Necesita acompañamiento para regular sus emociones ante situaciones de frustración. ">+ Regulación emocional</button>
+                            <button type="button" class="quick-chip text-[11px] bg-slate-100 hover:bg-brand-100 hover:text-brand-800 text-slate-600 px-2.5 py-1 rounded-full transition-colors" data-target="f-debilidades" data-text="Se le dificulta trabajar de forma autónoma y requiere monitoreo constante. ">+ Requiere monitoreo</button>
+                            <button type="button" class="quick-chip text-[11px] bg-slate-100 hover:bg-brand-100 hover:text-brand-800 text-slate-600 px-2.5 py-1 rounded-full transition-colors" data-target="f-debilidades" data-text="Presenta inasistencias o tardanzas que afectan la continuidad de sus aprendizajes. ">+ Inasistencias</button>
+                            <button type="button" class="quick-chip text-[11px] bg-slate-100 hover:bg-brand-100 hover:text-brand-800 text-slate-600 px-2.5 py-1 rounded-full transition-colors" data-target="f-debilidades" data-text="Ninguna necesidad física o emocional significativa observada. ">+ Ninguna relevante</button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="f-relacion" class="block text-xs font-semibold text-slate-700 mb-1">Descripción de la relación del estudiante con sus compañeros en el aula, recreos y otras actividades</label>
+                        <textarea id="f-relacion" rows="2" placeholder="Describe cómo se relaciona con sus pares..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"></textarea>
+                        <div class="flex flex-wrap gap-1.5 mt-1.5">
+                            <button type="button" class="quick-chip text-[11px] bg-slate-100 hover:bg-brand-100 hover:text-brand-800 text-slate-600 px-2.5 py-1 rounded-full transition-colors" data-target="f-relacion" data-text="Mantiene una relación respetuosa y cordial con sus compañeros tanto en el aula como en el recreo. ">+ Respetuosa y cordial</button>
+                            <button type="button" class="quick-chip text-[11px] bg-slate-100 hover:bg-brand-100 hover:text-brand-800 text-slate-600 px-2.5 py-1 rounded-full transition-colors" data-target="f-relacion" data-text="Trabaja muy bien en equipo, escucha opiniones y comparte sus materiales. ">+ Trabajo en equipo</button>
+                            <button type="button" class="quick-chip text-[11px] bg-slate-100 hover:bg-brand-100 hover:text-brand-800 text-slate-600 px-2.5 py-1 rounded-full transition-colors" data-target="f-relacion" data-text="Es sociable, se integra con facilidad en juegos y actividades escolares. ">+ Sociable e integrado</button>
+                            <button type="button" class="quick-chip text-[11px] bg-slate-100 hover:bg-brand-100 hover:text-brand-800 text-slate-600 px-2.5 py-1 rounded-full transition-colors" data-target="f-relacion" data-text="Suele relacionarse principalmente con un grupo pequeño de amigos cercanos. ">+ Grupo pequeño</button>
+                            <button type="button" class="quick-chip text-[11px] bg-slate-100 hover:bg-brand-100 hover:text-brand-800 text-slate-600 px-2.5 py-1 rounded-full transition-colors" data-target="f-relacion" data-text="En ocasiones prefiere trabajar solo y requiere estímulo para integrarse. ">+ Prefiere trabajar solo</button>
+                            <button type="button" class="quick-chip text-[11px] bg-slate-100 hover:bg-brand-100 hover:text-brand-800 text-slate-600 px-2.5 py-1 rounded-full transition-colors" data-target="f-relacion" data-text="A veces presenta pequeños desacuerdos con sus pares, pero los resuelve mediante el diálogo. ">+ Desacuerdos resueltos</button>
+                            <button type="button" class="quick-chip text-[11px] bg-slate-100 hover:bg-brand-100 hover:text-brand-800 text-slate-600 px-2.5 py-1 rounded-full transition-colors" data-target="f-relacion" data-text="Muestra empatía e incluye a compañeros nuevos o con mayores dificultades. ">+ Inclusivo y solidario</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECCIÓN IV: ESTUDIANTE Y APRENDIZAJE (AUTO-RELLENADO DEL EXCEL) -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="px-5 py-3.5 bg-emerald-50 border-b border-emerald-200 flex items-center justify-between">
+                    <div>
+                        <h3 class="font-bold text-emerald-950 text-sm sm:text-base">IV. ESTUDIANTE Y APRENDIZAJE</h3>
+                        <p class="text-[11px] text-emerald-700">Avance del estudiante por área y competencia (<span id="level-badge-label">Primaria</span>).</p>
+                    </div>
+                    <span class="text-xs font-medium text-emerald-800 bg-emerald-100 px-2.5 py-1 rounded-full">Auto-rellenado</span>
+                </div>
+                <div id="areas-container" class="p-5 space-y-4">
+                    <!-- Se genera dinámicamente según las áreas y competencias de Primaria o Secundaria -->
+                </div>
+            </div>
+
+            <!-- SECCIÓN V: REPORTE DE ASISTENCIA Y PUNTUALIDAD -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                    <h3 class="font-bold text-slate-800 text-sm sm:text-base">V. REPORTE DE ASISTENCIA Y PUNTUALIDAD</h3>
+                    <span class="text-xs text-slate-500">Sección 5 de 8</span>
+                </div>
+                <div class="p-5 overflow-x-auto">
+                    <table class="w-full text-sm border-collapse min-w-[650px]">
+                        <thead>
+                            <tr class="bg-slate-100 text-slate-700 text-xs uppercase">
+                                <th class="text-left p-3 rounded-tl-lg w-2/5">Ítem</th>
+                                <th class="text-center p-3 w-2/5">Alternativas</th>
+                                <th class="text-left p-3 rounded-tr-lg w-1/5">Describa brevemente</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200">
+                            <tr>
+                                <td class="p-3 font-medium text-slate-800">El estudiante asiste a la escuela regularmente.</td>
+                                <td class="p-3">
+                                    <div class="flex flex-wrap gap-2 justify-center">
+                                        <label class="flex items-center gap-1.5 text-xs bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-200 cursor-pointer"><input type="radio" name="asistRegular" value="Siempre"> Siempre</label>
+                                        <label class="flex items-center gap-1.5 text-xs bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-200 cursor-pointer"><input type="radio" name="asistRegular" value="Ocasionalmente"> Ocasionalmente</label>
+                                        <label class="flex items-center gap-1.5 text-xs bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-200 cursor-pointer"><input type="radio" name="asistRegular" value="Casi Nunca"> Casi Nunca</label>
+                                    </div>
+                                </td>
+                                <td class="p-3"><input id="f-asist-obs1" type="text" placeholder="Ej: Asistencia continua" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-brand-500"></td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-medium text-slate-800">El estudiante llega a la escuela puntualmente.</td>
+                                <td class="p-3">
+                                    <div class="flex flex-wrap gap-2 justify-center">
+                                        <label class="flex items-center gap-1.5 text-xs bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-200 cursor-pointer"><input type="radio" name="asistPuntual" value="Siempre"> Siempre</label>
+                                        <label class="flex items-center gap-1.5 text-xs bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-200 cursor-pointer"><input type="radio" name="asistPuntual" value="Ocasionalmente"> Ocasionalmente</label>
+                                        <label class="flex items-center gap-1.5 text-xs bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-200 cursor-pointer"><input type="radio" name="asistPuntual" value="Casi Nunca"> Casi Nunca</label>
+                                    </div>
+                                </td>
+                                <td class="p-3"><input id="f-asist-obs2" type="text" placeholder="Opcional" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-brand-500"></td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-medium text-slate-800">Cuando falta o llega tarde justifica su tardanza o inasistencia.</td>
+                                <td class="p-3">
+                                    <div class="flex flex-wrap gap-2 justify-center">
+                                        <label class="flex items-center gap-1.5 text-xs bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-200 cursor-pointer"><input type="radio" name="asistJustifica" value="Siempre"> Siempre</label>
+                                        <label class="flex items-center gap-1.5 text-xs bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-200 cursor-pointer"><input type="radio" name="asistJustifica" value="Ocasionalmente"> Ocasionalmente</label>
+                                        <label class="flex items-center gap-1.5 text-xs bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-200 cursor-pointer"><input type="radio" name="asistJustifica" value="Casi Nunca"> Casi Nunca</label>
+                                    </div>
+                                </td>
+                                <td class="p-3"><input id="f-asist-obs3" type="text" placeholder="Opcional" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-brand-500"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- SECCIÓN VI: NOTA DE CONDUCTA -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                    <h3 class="font-bold text-slate-800 text-sm sm:text-base">VI. NOTA DE CONDUCTA</h3>
+                    <span class="text-xs text-slate-500">Sección 6 de 8</span>
+                </div>
+                <div class="p-5 grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div>
+                        <label for="f-conducta-nota" class="block text-xs font-semibold text-slate-700 mb-1">Nota obtenida</label>
+                        <select id="f-conducta-nota" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand-500">
+                            <option value="">Seleccionar...</option>
+                            <option value="AD">AD (Logro destacado)</option>
+                            <option value="A">A (Logro esperado)</option>
+                            <option value="B">B (En proceso)</option>
+                            <option value="C">C (En inicio)</option>
+                        </select>
+                    </div>
+                    <div class="md:col-span-3">
+                        <label for="f-conducta-desc" class="block text-xs font-semibold text-slate-700 mb-1">Descripción</label>
+                        <textarea id="f-conducta-desc" rows="2" placeholder="Describe el comportamiento general del estudiante..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"></textarea>
+                        <div id="conducta-chips-container" class="flex flex-wrap gap-1.5 mt-1.5">
+                            <!-- Sugerencias dinámicas según nota AD / A / B / C -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECCIÓN VII: BARRERAS Y APOYOS EDUCATIVOS -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                    <h3 class="font-bold text-slate-800 text-sm sm:text-base">VII. BARRERAS Y APOYOS EDUCATIVOS</h3>
+                    <span class="text-xs text-slate-500">Sección 7 de 8</span>
+                </div>
+                <div class="p-5 grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label for="f-barrera" class="block text-xs font-semibold text-slate-700 mb-1">Barrera educativa que enfrenta el estudiante</label>
+                        <textarea id="f-barrera" rows="3" placeholder="Ej: Ninguna barrera identificada, o describir si la hubiera..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"></textarea>
+                        <div class="flex flex-wrap gap-1.5 mt-1.5">
+                            <button type="button" class="quick-chip text-[11px] bg-slate-100 hover:bg-brand-100 hover:text-brand-800 text-slate-600 px-2.5 py-1 rounded-full transition-colors" data-target="f-barrera" data-text="Ninguna barrera educativa identificada durante el año escolar. ">+ Ninguna</button>
+                            <button type="button" class="quick-chip text-[11px] bg-slate-100 hover:bg-brand-100 hover:text-brand-800 text-slate-600 px-2.5 py-1 rounded-full transition-colors" data-target="f-barrera" data-text="Dificultad para sostener la atención en actividades prolongadas sin apoyo visual. ">+ Atención</button>
+                            <button type="button" class="quick-chip text-[11px] bg-slate-100 hover:bg-brand-100 hover:text-brand-800 text-slate-600 px-2.5 py-1 rounded-full transition-colors" data-target="f-barrera" data-text="Ritmo de aprendizaje que requiere mayor tiempo y explicación paso a paso. ">+ Ritmo de aprendizaje</button>
+                            <button type="button" class="quick-chip text-[11px] bg-slate-100 hover:bg-brand-100 hover:text-brand-800 text-slate-600 px-2.5 py-1 rounded-full transition-colors" data-target="f-barrera" data-text="Escaso acompañamiento familiar en casa para reforzar tareas escolares. ">+ Bajo apoyo familiar</button>
+                            <button type="button" class="quick-chip text-[11px] bg-slate-100 hover:bg-brand-100 hover:text-brand-800 text-slate-600 px-2.5 py-1 rounded-full transition-colors" data-target="f-barrera" data-text="Dificultad en la comprensión lectora de consignas e instrucciones escritas. ">+ Comprensión de consignas</button>
+                            <button type="button" class="quick-chip text-[11px] bg-slate-100 hover:bg-brand-100 hover:text-brand-800 text-slate-600 px-2.5 py-1 rounded-full transition-colors" data-target="f-barrera" data-text="Barrera socioemocional (inseguridad o timidez al participar). ">+ Socioemocional</button>
+                            <button type="button" class="quick-chip text-[11px] bg-slate-100 hover:bg-brand-100 hover:text-brand-800 text-slate-600 px-2.5 py-1 rounded-full transition-colors" data-target="f-barrera" data-text="Limitado acceso a recursos tecnológicos o conectividad fuera de la escuela. ">+ Acceso tecnológico</button>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="f-apoyo-educativo" class="block text-xs font-semibold text-slate-700 mb-1">Apoyo educativo que requiere el estudiante</label>
+                        <textarea id="f-apoyo-educativo" rows="3" placeholder="Ej: Material visual, acompañamiento personalizado, tiempo adicional..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"></textarea>
+                        <div class="flex flex-wrap gap-1.5 mt-1.5">
+                            <button type="button" class="quick-chip text-[11px] bg-slate-100 hover:bg-brand-100 hover:text-brand-800 text-slate-600 px-2.5 py-1 rounded-full transition-colors" data-target="f-apoyo-educativo" data-text="No requiere apoyos específicos adicionales; mantener estrategias regulares y retos acordes a su nivel. ">+ Sin apoyo especial</button>
+                            <button type="button" class="quick-chip text-[11px] bg-slate-100 hover:bg-brand-100 hover:text-brand-800 text-slate-600 px-2.5 py-1 rounded-full transition-colors" data-target="f-apoyo-educativo" data-text="Uso de material visual, esquemas e instrucciones breves y concretas. ">+ Material visual</button>
+                            <button type="button" class="quick-chip text-[11px] bg-slate-100 hover:bg-brand-100 hover:text-brand-800 text-slate-600 px-2.5 py-1 rounded-full transition-colors" data-target="f-apoyo-educativo" data-text="Acompañamiento personalizado y monitoreo frecuente durante las actividades. ">+ Monitoreo personalizado</button>
+                            <button type="button" class="quick-chip text-[11px] bg-slate-100 hover:bg-brand-100 hover:text-brand-800 text-slate-600 px-2.5 py-1 rounded-full transition-colors" data-target="f-apoyo-educativo" data-text="Ubicarlo en las primeras carpetas cerca del docente y realizar pausas activas. ">+ Ubicación estratégica</button>
+                            <button type="button" class="quick-chip text-[11px] bg-slate-100 hover:bg-brand-100 hover:text-brand-800 text-slate-600 px-2.5 py-1 rounded-full transition-colors" data-target="f-apoyo-educativo" data-text="Brindar tiempo adicional en evaluaciones y retroalimentación oportuna. ">+ Tiempo adicional</button>
+                            <button type="button" class="quick-chip text-[11px] bg-slate-100 hover:bg-brand-100 hover:text-brand-800 text-slate-600 px-2.5 py-1 rounded-full transition-colors" data-target="f-apoyo-educativo" data-text="Refuerzo positivo constante y actividades que fortalezcan su autoestima. ">+ Refuerzo positivo</button>
+                            <button type="button" class="quick-chip text-[11px] bg-slate-100 hover:bg-brand-100 hover:text-brand-800 text-slate-600 px-2.5 py-1 rounded-full transition-colors" data-target="f-apoyo-educativo" data-text="Coordinación periódica con la familia y orientación psicopedagógica si se requiere. ">+ Apoyo familia / TOECE</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECCIÓN VIII: RECOMENDACIONES PARA EL NUEVO GRADO -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                    <h3 class="font-bold text-slate-800 text-sm sm:text-base">VIII. RECOMENDACIONES PARA EL NUEVO GRADO</h3>
+                    <span class="text-xs text-slate-500">Sección 8 de 8</span>
+                </div>
+                <div class="p-5">
+                    <textarea id="f-recomendaciones" rows="3" placeholder="Escribe las recomendaciones pedagógicas o familiares para el siguiente año..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"></textarea>
+                    <div class="flex flex-wrap gap-1.5 mt-2">
+                        <button type="button" class="quick-chip text-[11px] bg-slate-100 hover:bg-brand-100 hover:text-brand-800 text-slate-600 px-2.5 py-1 rounded-full transition-colors" data-target="f-recomendaciones" data-text="Continuar reforzando los hábitos de lectura en casa durante el periodo vacacional. ">+ Reforzar lectura</button>
+                        <button type="button" class="quick-chip text-[11px] bg-slate-100 hover:bg-brand-100 hover:text-brand-800 text-slate-600 px-2.5 py-1 rounded-full transition-colors" data-target="f-recomendaciones" data-text="Reforzar la resolución de problemas matemáticos cotidianos y cálculo mental. ">+ Reforzar matemática</button>
+                        <button type="button" class="quick-chip text-[11px] bg-slate-100 hover:bg-brand-100 hover:text-brand-800 text-slate-600 px-2.5 py-1 rounded-full transition-colors" data-target="f-recomendaciones" data-text="Mantener la comunicación constante entre la familia y el docente del nuevo grado. ">+ Comunicación familia-escuela</button>
+                        <button type="button" class="quick-chip text-[11px] bg-slate-100 hover:bg-brand-100 hover:text-brand-800 text-slate-600 px-2.5 py-1 rounded-full transition-colors" data-target="f-recomendaciones" data-text="Brindar actividades de reto que estimulen su pensamiento crítico, liderazgo y autonomía. ">+ Retos y autonomía</button>
+                        <button type="button" class="quick-chip text-[11px] bg-slate-100 hover:bg-brand-100 hover:text-brand-800 text-slate-600 px-2.5 py-1 rounded-full transition-colors" data-target="f-recomendaciones" data-text="Establecer rutinas de estudio en casa con horarios definidos y sin distracciones. ">+ Rutinas de estudio</button>
+                        <button type="button" class="quick-chip text-[11px] bg-slate-100 hover:bg-brand-100 hover:text-brand-800 text-slate-600 px-2.5 py-1 rounded-full transition-colors" data-target="f-recomendaciones" data-text="Promover su participación en exposiciones y trabajos colaborativos para fortalecer su seguridad. ">+ Participación oral</button>
+                        <button type="button" class="quick-chip text-[11px] bg-slate-100 hover:bg-brand-100 hover:text-brand-800 text-slate-600 px-2.5 py-1 rounded-full transition-colors" data-target="f-recomendaciones" data-text="Garantizar la asistencia regular y puntual para evitar vacíos en su aprendizaje. ">+ Asistencia puntual</button>
+                        <button type="button" class="quick-chip text-[11px] bg-slate-100 hover:bg-brand-100 hover:text-brand-800 text-slate-600 px-2.5 py-1 rounded-full transition-colors" data-target="f-recomendaciones" data-text="Continuar aplicando estrategias de apoyo socioemocional y motivación positiva. ">+ Apoyo socioemocional</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Botón de acción inferior -->
+            <div class="flex flex-col sm:flex-row items-center justify-end gap-3 pt-2">
+                <button type="button" id="btn-preview-bottom" class="w-full sm:w-auto px-5 py-3 rounded-xl text-sm font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 transition-colors flex items-center justify-center gap-2">
+                    <i class="fa-regular fa-eye"></i>
+                    Vista Previa del Documento
+                </button>
+                <button type="button" id="btn-download-bottom" class="w-full sm:w-auto px-6 py-3 rounded-xl text-sm font-semibold text-white bg-brand-600 hover:bg-brand-700 shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2">
+                    <i class="fa-regular fa-file-word text-lg"></i>
+                    Descargar Anexo N° 3 en Word (.doc)
+                </button>
+            </div>
+        </form>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500">
+        Tus datos se procesan y guardan localmente en tu navegador (privacidad 100% garantizada).<br>
+        &copyAaron Sixto Callupe Llallico
+    </footer>
+
+    <script>
+        // =========================================================================
+        // CONFIGURACIÓN Y ESTADO DE LA APLICACIÓN (PRIMARIA Y SECUNDARIA)
+        // =========================================================================
+        const LEVEL_STRUCTURES = {
+            primaria: {
+                label: 'Primaria',
+                areas: [
+                    {
+                        key: 'matematica',
+                        label: 'Matemática',
+                        competencies: [
+                            { key: 'mat_1', text: '1. Resuelve problemas de cantidad.' },
+                            { key: 'mat_2', text: '2. Resuelve problemas de regularidad, equivalencia y cambio.' },
+                            { key: 'mat_3', text: '3. Resuelve problemas de forma, movimiento y localización.' },
+                            { key: 'mat_4', text: '4. Resuelve problemas de gestión de datos e incertidumbre.' }
+                        ]
+                    },
+                    {
+                        key: 'comunicacion',
+                        label: 'Comunicación',
+                        competencies: [
+                            { key: 'com_1', text: '1. Se comunica oralmente en su lengua materna.' },
+                            { key: 'com_2', text: '2. Lee diversos tipos de textos escritos en su lengua materna.' },
+                            { key: 'com_3', text: '3. Escribe diversos tipos de textos en su lengua materna.' }
+                        ]
+                    },
+                    {
+                        key: 'personal_social',
+                        label: 'Personal Social',
+                        competencies: [
+                            { key: 'ps_1', text: '1. Construye su identidad.' },
+                            { key: 'ps_2', text: '2. Convive y participa democráticamente en la búsqueda del bien común.' },
+                            { key: 'ps_3', text: '3. Construye interpretaciones históricas.' },
+                            { key: 'ps_4', text: '4. Gestiona responsablemente el espacio y el ambiente.' },
+                            { key: 'ps_5', text: '5. Gestiona responsablemente los recursos económicos.' }
+                        ]
+                    },
+                    {
+                        key: 'ciencia_tecnologia',
+                        label: 'Ciencia y Tecnología',
+                        competencies: [
+                            { key: 'cyt_1', text: '1. Indaga mediante métodos científicos para construir sus conocimientos.' },
+                            { key: 'cyt_2', text: '2. Explica el mundo físico basándose en conocimientos sobre los seres vivos, materia y energía, biodiversidad, Tierra y universo.' },
+                            { key: 'cyt_3', text: '3. Diseña y construye soluciones tecnológicas para resolver problemas de su entorno.' }
+                        ]
+                    },
+                    {
+                        key: 'ingles',
+                        label: 'Inglés',
+                        competencies: [
+                            { key: 'ing_1', text: '1. Se comunica oralmente en inglés como lengua extranjera.' },
+                            { key: 'ing_2', text: '2. Lee diversos tipos de textos escritos en inglés como lengua extranjera.' },
+                            { key: 'ing_3', text: '3. Escribe diversos tipos de textos en inglés como lengua extranjera.' }
+                        ]
+                    },
+                    {
+                        key: 'arte',
+                        label: 'Arte',
+                        competencies: [
+                            { key: 'art_1', text: '1. Aprecia de manera crítica manifestaciones artístico-culturales.' },
+                            { key: 'art_2', text: '2. Crea proyectos desde los lenguajes artísticos.' }
+                        ]
+                    },
+                    {
+                        key: 'educacion_fisica',
+                        label: 'Educación Física',
+                        competencies: [
+                            { key: 'ef_1', text: '1. Se desenvuelve de manera autónoma a través de su motricidad.' },
+                            { key: 'ef_2', text: '2. Asume una vida saludable.' },
+                            { key: 'ef_3', text: '3. Interactúa a través de sus habilidades sociomotrices.' }
+                        ]
+                    },
+                    {
+                        key: 'otras',
+                        label: 'Otras',
+                        competencies: [
+                            { key: 'otras', text: '' }
+                        ]
+                    }
+                ]
+            },
+            secundaria: {
+                label: 'Secundaria',
+                areas: [
+                    {
+                        key: 'dpcc',
+                        label: 'Desarrollo Personal, Ciudadanía y Cívica',
+                        competencies: [
+                            { key: 'dpcc_1', text: '1. Construye su identidad.' },
+                            { key: 'dpcc_2', text: '2. Convive y participa democráticamente en la búsqueda del bien común.' }
+                        ]
+                    },
+                    {
+                        key: 'ccss',
+                        label: 'Ciencias Sociales',
+                        competencies: [
+                            { key: 'ccss_1', text: '1. Construye interpretaciones históricas.' },
+                            { key: 'ccss_2', text: '2. Gestiona responsablemente el espacio y el ambiente.' },
+                            { key: 'ccss_3', text: '3. Gestiona responsablemente los recursos económicos.' }
+                        ]
+                    },
+                    {
+                        key: 'educacion_fisica',
+                        label: 'Educación Física',
+                        competencies: [
+                            { key: 'ef_1', text: '1. Se desenvuelve de manera autónoma a través de su motricidad.' },
+                            { key: 'ef_2', text: '2. Asume una vida saludable.' },
+                            { key: 'ef_3', text: '3. Interactúa a través de sus habilidades sociomotrices.' }
+                        ]
+                    },
+                    {
+                        key: 'arte',
+                        label: 'Arte y Cultura',
+                        competencies: [
+                            { key: 'art_1', text: '1. Aprecia de manera crítica manifestaciones artístico-culturales.' },
+                            { key: 'art_2', text: '2. Crea proyectos desde los lenguajes artísticos.' }
+                        ]
+                    },
+                    {
+                        key: 'comunicacion',
+                        label: 'Comunicación',
+                        competencies: [
+                            { key: 'com_1', text: '1. Se comunica oralmente en su lengua materna.' },
+                            { key: 'com_2', text: '2. Lee diversos tipos de textos escritos en su lengua materna.' },
+                            { key: 'com_3', text: '3. Escribe diversos tipos de textos en su lengua materna.' }
+                        ]
+                    },
+                    {
+                        key: 'ingles',
+                        label: 'Inglés como Lengua Extranjera',
+                        competencies: [
+                            { key: 'ing_1', text: '1. Se comunica oralmente en inglés como lengua extranjera.' },
+                            { key: 'ing_2', text: '2. Lee diversos tipos de textos escritos en inglés como lengua extranjera.' },
+                            { key: 'ing_3', text: '3. Escribe diversos tipos de textos en inglés como lengua extranjera.' }
+                        ]
+                    },
+                    {
+                        key: 'matematica',
+                        label: 'Matemática',
+                        competencies: [
+                            { key: 'mat_1', text: '1. Resuelve problemas de cantidad.' },
+                            { key: 'mat_2', text: '2. Resuelve problemas de regularidad, equivalencia y cambio.' },
+                            { key: 'mat_3', text: '3. Resuelve problemas de forma, movimiento y localización.' },
+                            { key: 'mat_4', text: '4. Resuelve problemas de gestión de datos e incertidumbre.' }
+                        ]
+                    },
+                    {
+                        key: 'ciencia_tecnologia',
+                        label: 'Ciencia y Tecnología',
+                        competencies: [
+                            { key: 'cyt_1', text: '1. Indaga mediante métodos científicos para construir sus conocimientos.' },
+                            { key: 'cyt_2', text: '2. Explica el mundo físico basándose en conocimientos sobre los seres vivos, materia y energía, biodiversidad, Tierra y universo.' },
+                            { key: 'cyt_3', text: '3. Diseña y construye soluciones tecnológicas para resolver problemas de su entorno.' }
+                        ]
+                    },
+                    {
+                        key: 'ept',
+                        label: 'Educación para el Trabajo',
+                        competencies: [
+                            { key: 'ept_1', text: '1. Gestiona proyectos de emprendimiento económico o social.' }
+                        ]
+                    },
+                    {
+                        key: 'otras',
+                        label: 'Otras',
+                        competencies: [
+                            { key: 'otras', text: '' }
+                        ]
+                    }
+                ]
+            }
+        };
+
+        const STORAGE_KEY = 'anexo3_generador_data_v2';
+
+        const GRADE_OPTIONS = {
+            primaria: [
+                '1° Primaria', '2° Primaria', '3° Primaria',
+                '4° Primaria', '5° Primaria', '6° Primaria'
+            ],
+            secundaria: [
+                '1° Secundaria', '2° Secundaria', '3° Secundaria',
+                '4° Secundaria', '5° Secundaria'
+            ]
+        };
+
+        const CONDUCTA_SUGGESTIONS = {
+            AD: [
+                'Excelente comportamiento; cumple y promueve las normas de convivencia dentro y fuera del aula.',
+                'Demuestra gran respeto, empatía y liderazgo positivo con sus compañeros y docentes.',
+                'Mantiene una actitud ejemplar, responsable y colaborativa durante todo el año escolar.'
+            ],
+            A: [
+                'Buen comportamiento; respeta las normas de convivencia y mantiene un trato cordial con sus pares.',
+                'Cumple con sus responsabilidades escolares y resuelve desacuerdos mediante el diálogo.',
+                'Demuestra una actitud respetuosa hacia sus compañeros y docentes en las diversas actividades.'
+            ],
+            B: [
+                'Comportamiento en proceso; en ocasiones requiere recordatorios para cumplir las normas del aula.',
+                'Muestra buen trato en general, pero necesita regular sus impulsos y mantener la atención en clase.',
+                'Requiere acompañamiento constante para mejorar su autorregulación y respeto de turnos.'
+            ],
+            C: [
+                'Presenta dificultades frecuentes para cumplir las normas de convivencia; requiere apoyo y seguimiento cercano.',
+                'Necesita un plan de acompañamiento conductual conjunto entre la escuela y la familia.',
+                'Muestra conductas disruptivas ocasionales que interfieren con su aprendizaje y el de sus compañeros.'
+            ]
+        };
+
+        let state = {
+            level: 'primaria',
+            year: '2026',
+            globalGrade: '1° Primaria',
+            students: [], // [{ id, name, data: { ... } }]
+            currentIndex: 0
+        };
+
+        let pendingWorkbook = null;
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+            const colors = {
+                success: 'bg-emerald-600 text-white',
+                warning: 'bg-amber-500 text-white',
+                error: 'bg-rose-600 text-white',
+                info: 'bg-slate-800 text-white'
+            };
+            const icons = {
+                success: 'fa-circle-check',
+                warning: 'fa-triangle-exclamation',
+                error: 'fa-circle-xmark',
+                info: 'fa-circle-info'
+            };
+            const toast = document.createElement('div');
+            toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-medium transition-all duration-300 ${colors[type] || colors.info}`;
+            toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info}"></i><span>${escapeHtml(message)}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(-6px)';
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        function getCurrentLevelStructure() {
+            return LEVEL_STRUCTURES[state.level] || LEVEL_STRUCTURES.primaria;
+        }
+
+        function getAllCompetencies() {
+            const list = [];
+            getCurrentLevelStructure().areas.forEach(area => {
+                area.competencies.forEach(comp => {
+                    list.push({
+                        areaKey: area.key,
+                        areaLabel: area.label,
+                        compKey: comp.key,
+                        compText: comp.text
+                    });
+                });
+            });
+            return list;
+        }
+
+        function escapeHtml(text) {
+            if (text === null || text === undefined) return '';
+            return String(text)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        function createEmptyStudentData(name, grades = {}) {
+            const areasData = {};
+            getAllCompetencies().forEach(item => {
+                areasData[item.compKey] = grades[item.compKey] || '';
+            });
+            return {
+                completed: false,
+                nombre: name || '',
+                edad: '',
+                grado: state.globalGrade || '',
+                hermanos: '',
+                tieneCondicion: false,
+                condicionDetalle: '',
+                viveCon: [],
+                obsVive: '',
+                famParticipa: '',
+                obsParticipa: '',
+                famComunicacion: '',
+                obsComunicacion: '',
+                famSituacion: '',
+                obsSituacion: '',
+                famApoyo: '',
+                obsApoyo: '',
+                fortalezas: '',
+                debilidades: '',
+                relacion: '',
+                areas: areasData,
+                asistRegular: '',
+                asistObs1: '',
+                asistPuntual: '',
+                asistObs2: '',
+                asistJustifica: '',
+                asistObs3: '',
+                conductaNota: '',
+                conductaDesc: '',
+                barrera: '',
+                apoyoEducativo: '',
+                recomendaciones: ''
+            };
+        }
+
+        function saveStateToLocalStorage() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {
+                console.warn('No se pudo guardar en localStorage:', e);
+            }
+        }
+
+        function loadStateFromLocalStorage() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && Array.isArray(parsed.students)) {
+                        state = parsed;
+                        if (!state.level || !LEVEL_STRUCTURES[state.level]) {
+                            state.level = 'primaria';
+                        }
+                    }
+                }
+            } catch (e) {
+                console.warn('Error cargando estado local:', e);
+            }
+        }
+
+        // =========================================================================
+        // RENDERIZADO DINÁMICO DE ÁREAS, GRADOS Y CONDUCTA
+        // =========================================================================
+        function buildGradeOptions() {
+            const select = document.getElementById('global-grade');
+            if (!select) return;
+            const opts = GRADE_OPTIONS[state.level] || GRADE_OPTIONS.primaria;
+            select.innerHTML = opts.map(g => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`).join('');
+            if (!opts.includes(state.globalGrade)) {
+                state.globalGrade = opts[0];
+            }
+            select.value = state.globalGrade;
+        }
+
+        function renderConductaChips(nota) {
+            const container = document.getElementById('conducta-chips-container');
+            if (!container) return;
+            const list = CONDUCTA_SUGGESTIONS[nota] || [];
+            if (list.length === 0) {
+                container.innerHTML = '<span class="text-[11px] text-slate-400 italic">Selecciona una nota (AD, A, B o C) para ver sugerencias automáticas.</span>';
+                return;
+            }
+            container.innerHTML = list.map((text, idx) => `
+                <button type="button" class="conducta-chip text-left text-[11px] bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 px-2.5 py-1 rounded-lg transition-colors" data-text="${escapeHtml(text)}">
+                    + Opción ${idx + 1}: ${escapeHtml(text.slice(0, 52))}...
+                </button>
+            `).join('');
+            container.querySelectorAll('.conducta-chip').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const descEl = document.getElementById('f-conducta-desc');
+                    descEl.value = btn.dataset.text;
+                    saveFormToCurrentStudent();
+                });
+            });
+        }
+
+        function analyzeStudentGrades(d) {
+            const counts = { AD: 0, A: 0, B: 0, C: 0 };
+            if (d && d.areas) {
+                Object.values(d.areas).forEach(val => {
+                    const upper = String(val || '').trim().toUpperCase();
+                    if (/^AD\b/.test(upper)) counts.AD++;
+                    else if (/^A\b/.test(upper)) counts.A++;
+                    else if (/^B\b/.test(upper)) counts.B++;
+                    else if (/^C\b/.test(upper)) counts.C++;
+                });
+            }
+            const total = counts.AD + counts.A + counts.B + counts.C;
+            if (total === 0) return 'A';
+            if (counts.C >= 2) return 'C';
+            if (counts.B >= counts.AD + counts.A) return 'B';
+            if (counts.AD > counts.A && counts.AD >= 2) return 'AD';
+            return 'A';
+        }
+
+        function autoFillStudentData(student, forceOverwrite = true) {
+            const d = student.data;
+            const profile = analyzeStudentGrades(d);
+            const setIf = (key, value) => {
+                if (forceOverwrite || !d[key] || (Array.isArray(d[key]) && d[key].length === 0)) {
+                    d[key] = value;
+                }
+            };
+
+            setIf('grado', state.globalGrade);
+            setIf('viveCon', ['Madre', 'Padre']);
+            setIf('famParticipa', profile === 'AD' || profile === 'A' ? 'Siempre' : 'Ocasionalmente');
+            setIf('famComunicacion', profile === 'C' ? 'Ocasionalmente' : 'Siempre');
+            setIf('famSituacion', 'No ha sido afectado');
+            setIf('famApoyo', profile === 'AD' || profile === 'A' ? 'Siempre' : 'Ocasionalmente');
+
+            setIf('asistRegular', 'Siempre');
+            setIf('asistPuntual', profile === 'C' ? 'Ocasionalmente' : 'Siempre');
+            setIf('asistJustifica', 'Siempre');
+
+            if (profile === 'AD') {
+                setIf('fortalezas', 'Demuestra un destacado compromiso con sus aprendizajes, participa activamente en clase y muestra autonomía y pensamiento crítico.');
+                setIf('debilidades', 'Ninguna necesidad significativa observada; continuar proponiendo retos de mayor complejidad.');
+                setIf('relacion', 'Mantiene una relación respetuosa, solidaria y colaborativa con sus compañeros en el aula y los recreos.');
+                setIf('conductaNota', 'AD');
+                setIf('conductaDesc', CONDUCTA_SUGGESTIONS.AD[0]);
+                setIf('barrera', 'Ninguna barrera educativa identificada durante el año escolar.');
+                setIf('apoyoEducativo', 'No requiere apoyos específicos adicionales; mantener estrategias regulares y retos acordes a su nivel.');
+                setIf('recomendaciones', 'Brindar actividades de reto que estimulen su pensamiento crítico, liderazgo y autonomía.');
+            } else if (profile === 'A') {
+                setIf('fortalezas', 'Es responsable con sus tareas y materiales escolares. Participa con entusiasmo y mantiene una buena disposición para aprender.');
+                setIf('debilidades', 'Requiere continuar fortaleciendo su expresión oral y seguridad al exponer sus ideas frente al grupo.');
+                setIf('relacion', 'Mantiene una relación respetuosa y cordial con sus compañeros tanto en el aula como en el recreo.');
+                setIf('conductaNota', 'A');
+                setIf('conductaDesc', CONDUCTA_SUGGESTIONS.A[0]);
+                setIf('barrera', 'Ninguna barrera educativa identificada durante el año escolar.');
+                setIf('apoyoEducativo', 'Refuerzo positivo constante y actividades que fortalezcan su autonomía y participación.');
+                setIf('recomendaciones', 'Continuar reforzando los hábitos de lectura en casa y mantener la comunicación constante entre la familia y el docente.');
+            } else if (profile === 'B') {
+                setIf('fortalezas', 'Muestra buena disposición en actividades grupales y responde positivamente cuando recibe orientación directa.');
+                setIf('debilidades', 'Se distrae con facilidad y requiere fortalecer su comprensión lectora y resolución de problemas.');
+                setIf('relacion', 'Es sociable y mantiene una relación cordial con sus compañeros durante los recreos y actividades grupales.');
+                setIf('conductaNota', 'B');
+                setIf('conductaDesc', CONDUCTA_SUGGESTIONS.B[0]);
+                setIf('barrera', 'Ritmo de aprendizaje que requiere mayor tiempo y explicación paso a paso.');
+                setIf('apoyoEducativo', 'Uso de material visual, esquemas, instrucciones breves y monitoreo personalizado durante las actividades.');
+                setIf('recomendaciones', 'Establecer rutinas de estudio en casa y reforzar lectura diaria y operaciones básicas con apoyo familiar.');
+            } else {
+                setIf('fortalezas', 'Muestra interés por actividades prácticas y artísticas cuando se le brinda acompañamiento cercano.');
+                setIf('debilidades', 'Necesita mayor acompañamiento para consolidar sus aprendizajes básicos y mejorar la organización de sus tareas.');
+                setIf('relacion', 'Suele relacionarse con un grupo pequeño de compañeros y requiere estímulo para integrarse en equipo.');
+                setIf('conductaNota', 'C');
+                setIf('conductaDesc', CONDUCTA_SUGGESTIONS.C[0]);
+                setIf('barrera', 'Dificultad en la comprensión de consignas y escaso acompañamiento familiar para reforzar tareas.');
+                setIf('apoyoEducativo', 'Acompañamiento personalizado, tiempo adicional en evaluaciones y coordinación periódica con la familia.');
+                setIf('recomendaciones', 'Garantizar la asistencia regular y puntual, y mantener un plan de refuerzo constante entre escuela y familia.');
+            }
+
+            if (d.tieneCondicion && d.condicionDetalle) {
+                d.apoyoEducativo = `${d.apoyoEducativo} Considerar adecuaciones específicas por: ${d.condicionDetalle}.`;
+            }
+        }
+
+        function buildAreasForm() {
+            const levelStruct = getCurrentLevelStructure();
+            const badge = document.getElementById('level-badge-label');
+            if (badge) badge.textContent = levelStruct.label;
+
+            const container = document.getElementById('areas-container');
+            container.innerHTML = '';
+
+            levelStruct.areas.forEach(area => {
+                const card = document.createElement('div');
+                card.className = 'rounded-xl border border-slate-200 overflow-hidden bg-white';
+
+                const header = document.createElement('div');
+                header.className = 'px-4 py-2.5 bg-slate-100 border-b border-slate-200 flex items-center justify-between';
+                header.innerHTML = `
+                    <span class="text-xs sm:text-sm font-bold text-slate-800">${escapeHtml(area.label)}</span>
+                    <span class="text-[11px] text-slate-500">${area.competencies.length === 1 && !area.competencies[0].text ? 'Campo libre' : `${area.competencies.length} competencia(s)`}</span>
+                `;
+                card.appendChild(header);
+
+                const body = document.createElement('div');
+                body.className = 'divide-y divide-slate-100';
+
+                area.competencies.forEach(comp => {
+                    const row = document.createElement('div');
+                    row.className = 'p-3 grid grid-cols-1 md:grid-cols-12 gap-2.5 items-start';
+                    const compLabel = comp.text
+                        ? `<div class="md:col-span-5 text-xs font-medium text-slate-700 leading-snug pt-1">${escapeHtml(comp.text)}</div>`
+                        : `<div class="md:col-span-5 text-xs italic text-slate-500 pt-1">Descripción / calificación general</div>`;
+                    row.innerHTML = `
+                        ${compLabel}
+                        <div class="md:col-span-7">
+                            <textarea id="f-comp-${comp.key}" data-comp="${comp.key}" rows="2" placeholder="Calificación y descripción de los logros obtenidos..." class="w-full rounded-lg border border-slate-300 bg-slate-50 focus:bg-white px-2.5 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+                        </div>
+                    `;
+                    body.appendChild(row);
+                });
+
+                card.appendChild(body);
+                container.appendChild(card);
+            });
+        }
+
+        // =========================================================================
+        // SINCRONIZACIÓN FORMULARIO <-> ESTADO
+        // =========================================================================
+        function updateUIVisibility() {
+            const hasStudents = state.students.length > 0;
+            document.getElementById('empty-state').classList.toggle('hidden', hasStudents);
+            document.getElementById('student-selector-bar').classList.toggle('hidden', !hasStudents);
+            document.getElementById('anexo-form').classList.toggle('hidden', !hasStudents);
+            document.getElementById('btn-clear-data').classList.toggle('hidden', !hasStudents);
+
+            document.getElementById('global-level').value = state.level || 'primaria';
+            document.getElementById('global-year').value = state.year || '2026';
+            buildGradeOptions();
+
+            if (hasStudents) {
+                populateStudentDropdown();
+                loadCurrentStudentIntoForm();
+                updateClassProgress();
+            }
+        }
+
+        function populateStudentDropdown() {
+            const select = document.getElementById('student-select');
+            select.innerHTML = '';
+            state.students.forEach((st, idx) => {
+                const opt = document.createElement('option');
+                opt.value = idx;
+                const status = st.data && st.data.completed ? '✅ ' : '⏳ ';
+                opt.textContent = `${idx + 1}. ${status}${st.data.nombre || st.name || 'Sin nombre'}`;
+                select.appendChild(opt);
+            });
+            select.value = state.currentIndex;
+        }
+
+        function updateClassProgress() {
+            const total = state.students.length;
+            const completed = state.students.filter(s => s.data.completed).length;
+            document.getElementById('class-progress-text').textContent = `${completed} de ${total} fichas marcadas como completas`;
+
+            const current = state.students[state.currentIndex];
+            const badge = document.getElementById('student-progress-badge');
+            const chk = document.getElementById('mark-complete-checkbox');
+            if (current) {
+                chk.checked = !!current.data.completed;
+                if (current.data.completed) {
+                    badge.className = 'px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 flex items-center gap-1.5';
+                    badge.innerHTML = '<i class="fa-solid fa-circle-check"></i> Terminada';
+                } else {
+                    badge.className = 'px-3 py-1.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 flex items-center gap-1.5';
+                    badge.innerHTML = '<i class="fa-regular fa-clock"></i> En edición';
+                }
+            }
+        }
+
+        function loadCurrentStudentIntoForm() {
+            const student = state.students[state.currentIndex];
+            if (!student) return;
+            const d = student.data;
+
+            document.getElementById('f-nombre').value = d.nombre || '';
+            document.getElementById('f-edad').value = d.edad || '';
+            document.getElementById('f-grado').value = d.grado || state.globalGrade || '';
+            document.getElementById('f-hermanos').value = d.hermanos || '';
+
+            const chkCond = document.getElementById('f-tiene-condicion');
+            const txtCond = document.getElementById('f-condicion-detalle');
+            chkCond.checked = !!d.tieneCondicion;
+            txtCond.disabled = !d.tieneCondicion;
+            txtCond.value = d.condicionDetalle || '';
+
+            // Checkboxes "viveCon"
+            document.querySelectorAll('input[name="viveCon"]').forEach(el => {
+                el.checked = Array.isArray(d.viveCon) && d.viveCon.includes(el.value);
+            });
+            document.getElementById('f-obs-vive').value = d.obsVive || '';
+
+            // Radios familia
+            setRadioValue('famParticipa', d.famParticipa);
+            document.getElementById('f-obs-participa').value = d.obsParticipa || '';
+            setRadioValue('famComunicacion', d.famComunicacion);
+            document.getElementById('f-obs-comunicacion').value = d.obsComunicacion || '';
+            setRadioValue('famSituacion', d.famSituacion);
+            document.getElementById('f-obs-situacion').value = d.obsSituacion || '';
+            setRadioValue('famApoyo', d.famApoyo);
+            document.getElementById('f-obs-apoyo').value = d.obsApoyo || '';
+
+            // Sección III
+            document.getElementById('f-fortalezas').value = d.fortalezas || '';
+            document.getElementById('f-debilidades').value = d.debilidades || '';
+            document.getElementById('f-relacion').value = d.relacion || '';
+
+            // Sección IV (Competencias)
+            getAllCompetencies().forEach(item => {
+                const el = document.getElementById(`f-comp-${item.compKey}`);
+                if (el) el.value = (d.areas && d.areas[item.compKey]) ? d.areas[item.compKey] : '';
+            });
+
+            // Sección V
+            setRadioValue('asistRegular', d.asistRegular);
+            document.getElementById('f-asist-obs1').value = d.asistObs1 || '';
+            setRadioValue('asistPuntual', d.asistPuntual);
+            document.getElementById('f-asist-obs2').value = d.asistObs2 || '';
+            setRadioValue('asistJustifica', d.asistJustifica);
+            document.getElementById('f-asist-obs3').value = d.asistObs3 || '';
+
+            // Sección VI, VII, VIII
+            document.getElementById('f-conducta-nota').value = d.conductaNota || '';
+            renderConductaChips(d.conductaNota || '');
+            document.getElementById('f-conducta-desc').value = d.conductaDesc || '';
+            document.getElementById('f-barrera').value = d.barrera || '';
+            document.getElementById('f-apoyo-educativo').value = d.apoyoEducativo || '';
+            document.getElementById('f-recomendaciones').value = d.recomendaciones || '';
+        }
+
+        function setRadioValue(name, value) {
+            document.querySelectorAll(`input[name="${name}"]`).forEach(el => {
+                el.checked = el.value === value;
+            });
+        }
+
+        function getRadioValue(name) {
+            const checked = document.querySelector(`input[name="${name}"]:checked`);
+            return checked ? checked.value : '';
+        }
+
+        function saveFormToCurrentStudent() {
+            const student = state.students[state.currentIndex];
+            if (!student) return;
+            const d = student.data;
+
+            d.nombre = document.getElementById('f-nombre').value;
+            d.edad = document.getElementById('f-edad').value;
+            d.grado = document.getElementById('f-grado').value;
+            d.hermanos = document.getElementById('f-hermanos').value;
+
+            d.tieneCondicion = document.getElementById('f-tiene-condicion').checked;
+            d.condicionDetalle = document.getElementById('f-condicion-detalle').value;
+
+            d.viveCon = Array.from(document.querySelectorAll('input[name="viveCon"]:checked')).map(el => el.value);
+            d.obsVive = document.getElementById('f-obs-vive').value;
+
+            d.famParticipa = getRadioValue('famParticipa');
+            d.obsParticipa = document.getElementById('f-obs-participa').value;
+            d.famComunicacion = getRadioValue('famComunicacion');
+            d.obsComunicacion = document.getElementById('f-obs-comunicacion').value;
+            d.famSituacion = getRadioValue('famSituacion');
+            d.obsSituacion = document.getElementById('f-obs-situacion').value;
+            d.famApoyo = getRadioValue('famApoyo');
+            d.obsApoyo = document.getElementById('f-obs-apoyo').value;
+
+            d.fortalezas = document.getElementById('f-fortalezas').value;
+            d.debilidades = document.getElementById('f-debilidades').value;
+            d.relacion = document.getElementById('f-relacion').value;
+
+            d.areas = d.areas || {};
+            getAllCompetencies().forEach(item => {
+                const el = document.getElementById(`f-comp-${item.compKey}`);
+                if (el) d.areas[item.compKey] = el.value;
+            });
+
+            d.asistRegular = getRadioValue('asistRegular');
+            d.asistObs1 = document.getElementById('f-asist-obs1').value;
+            d.asistPuntual = getRadioValue('asistPuntual');
+            d.asistObs2 = document.getElementById('f-asist-obs2').value;
+            d.asistJustifica = getRadioValue('asistJustifica');
+            d.asistObs3 = document.getElementById('f-asist-obs3').value;
+
+            d.conductaNota = document.getElementById('f-conducta-nota').value;
+            d.conductaDesc = document.getElementById('f-conducta-desc').value;
+            d.barrera = document.getElementById('f-barrera').value;
+            d.apoyoEducativo = document.getElementById('f-apoyo-educativo').value;
+            d.recomendaciones = document.getElementById('f-recomendaciones').value;
+
+            saveStateToLocalStorage();
+        }
+
+        // =========================================================================
+        // LECTURA DE EXCEL (SheetJS) Y MAPEO INTELIGENTE
+        // =========================================================================
+        function normalizeStr(s) {
+            return String(s || '')
+                .toLowerCase()
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .trim();
+        }
+
+        function handleExcelUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            document.getElementById('upload-status-text').textContent = `Leyendo: ${file.name}...`;
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                try {
+                    const data = new Uint8Array(e.target.result);
+                    const wb = XLSX.read(data, { type: 'array' });
+                    pendingWorkbook = wb;
+
+                    // Escanear TODAS las hojas del libro (por si cada curso viene en una hoja distinta)
+                    let totalDetectedComps = new Set();
+                    const detectedBySheet = [];
+                    wb.SheetNames.forEach(sheetName => {
+                        const sheet = wb.Sheets[sheetName];
+                        const rows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '' });
+                        const detected = tryAutoDetectColumns(rows, sheetName);
+                        if (detected && detected.students.length > 0) {
+                            detected.detectedCompKeys.forEach(k => totalDetectedComps.add(k));
+                            detectedBySheet.push(detected);
+                        }
+                    });
+
+                    if (detectedBySheet.length > 0) {
+                        const { mergedCount, newCount, updatedAreas } = mergeUploadedStudents(detectedBySheet);
+                        saveStateToLocalStorage();
+                        updateUIVisibility();
+                        const areasLabel = updatedAreas.length > 0
+                            ? updatedAreas.join(', ')
+                            : 'sin áreas específicas detectadas';
+                        document.getElementById('upload-status-text').textContent =
+                            `✅ Cargado: ${file.name} (${state.students.length} estudiantes | Áreas llenadas: ${areasLabel})`;
+                        showToast(
+                            `Se actualizaron ${mergedCount} estudiante(s)${newCount > 0 ? ` (${newCount} nuevos)` : ''}. Áreas: ${areasLabel}.`,
+                            'success'
+                        );
+                    } else {
+                        document.getElementById('upload-status-text').textContent = `⚙️ Configura las columnas de: ${file.name}`;
+                        openColumnMapper(wb);
+                    }
+                } catch (err) {
+                    console.error(err);
+                    document.getElementById('upload-status-text').textContent = '❌ Error al leer el archivo Excel.';
+                    showToast('No se pudo leer el archivo Excel. Verifica que sea válido.', 'error');
+                }
+            };
+            reader.readAsArrayBuffer(file);
+            event.target.value = '';
+        }
+
+        function mergeUploadedStudents(detectedBatches) {
+            const allComps = getAllCompetencies();
+            const compToArea = {};
+            allComps.forEach(item => { compToArea[item.compKey] = item.areaLabel; });
+
+            const existingByName = new Map();
+            state.students.forEach(st => {
+                existingByName.set(normalizeStr(st.data.nombre || st.name), st);
+            });
+
+            const touchedStudents = new Set();
+            const updatedAreasSet = new Set();
+            let newCount = 0;
+
+            detectedBatches.forEach(batch => {
+                batch.students.forEach(incoming => {
+                    const key = normalizeStr(incoming.name);
+                    if (!key) return;
+
+                    let target = existingByName.get(key);
+                    if (!target) {
+                        // Estudiante nuevo: solo se rellenan las competencias presentes en el Excel
+                        target = {
+                            id: incoming.id,
+                            name: incoming.name,
+                            data: createEmptyStudentData(incoming.name, {})
+                        };
+                        state.students.push(target);
+                        existingByName.set(key, target);
+                        newCount++;
+                    }
+
+                    // Fusionar ÚNICAMENTE las competencias/cursos que vinieron en el Excel
+                    batch.detectedCompKeys.forEach(compKey => {
+                        const val = incoming.data.areas ? incoming.data.areas[compKey] : '';
+                        if (val !== undefined && String(val).trim() !== '') {
+                            target.data.areas = target.data.areas || {};
+                            target.data.areas[compKey] = val;
+                            if (compToArea[compKey]) updatedAreasSet.add(compToArea[compKey]);
+                        }
+                    });
+
+                    touchedStudents.add(key);
+                });
+            });
+
+            if (state.currentIndex >= state.students.length) {
+                state.currentIndex = 0;
+            }
+
+            return {
+                mergedCount: touchedStudents.size,
+                newCount,
+                updatedAreas: Array.from(updatedAreasSet)
+            };
+        }
+
+        function matchCompetencyKey(headerText) {
+            const h = normalizeStr(headerText);
+            if (!h) return null;
+            // Coincidencias específicas por competencia
+            if (h.includes('cantidad')) return 'mat_1';
+            if (h.includes('regularidad') || h.includes('equivalencia')) return 'mat_2';
+            if (h.includes('forma, movimiento') || h.includes('movimiento y localizacion')) return 'mat_3';
+            if (h.includes('gestion de datos') || h.includes('incertidumbre')) return 'mat_4';
+            if (h.includes('oralmente') && h.includes('ingles')) return 'ing_1';
+            if (h.includes('lee') && h.includes('ingles')) return 'ing_2';
+            if (h.includes('escribe') && h.includes('ingles')) return 'ing_3';
+            if (h.includes('oralmente') && !h.includes('ingles')) return 'com_1';
+            if (h.includes('lee diversos')) return 'com_2';
+            if (h.includes('escribe diversos')) return 'com_3';
+            if (h.includes('construye su identidad')) return state.level === 'secundaria' ? 'dpcc_1' : 'ps_1';
+            if (h.includes('convive y participa')) return state.level === 'secundaria' ? 'dpcc_2' : 'ps_2';
+            if (h.includes('interpretaciones historicas')) return state.level === 'secundaria' ? 'ccss_1' : 'ps_3';
+            if (h.includes('espacio y el ambiente')) return state.level === 'secundaria' ? 'ccss_2' : 'ps_4';
+            if (h.includes('recursos economicos')) return state.level === 'secundaria' ? 'ccss_3' : 'ps_5';
+            if (h.includes('indaga')) return 'cyt_1';
+            if (h.includes('mundo fisico')) return 'cyt_2';
+            if (h.includes('soluciones tecnologicas')) return 'cyt_3';
+            if (h.includes('aprecia')) return 'art_1';
+            if (h.includes('crea proyectos')) return 'art_2';
+            if (h.includes('motricidad')) return 'ef_1';
+            if (h.includes('vida saludable')) return 'ef_2';
+            if (h.includes('sociomotrices')) return 'ef_3';
+            if (h.includes('emprendimiento') || h.includes('ept')) return 'ept_1';
+            if (h.includes('otra') || h.includes('religion') || h.includes('tutoria')) return 'otras';
+
+            // Respaldo: coincidencia general por nombre de área (asigna a la primera competencia)
+            if (h.includes('matem')) return 'mat_1';
+            if (h.includes('comunic')) return 'com_1';
+            if (h.includes('personal social')) return 'ps_1';
+            if (h.includes('ciudadania') || h.includes('dpcc')) return 'dpcc_1';
+            if (h.includes('ciencias sociales') || h.includes('ccss')) return 'ccss_1';
+            if (h.includes('ciencia')) return 'cyt_1';
+            if (h.includes('ingles') || h.includes('english')) return 'ing_1';
+            if (h.includes('arte')) return 'art_1';
+            if (h.includes('fisica')) return 'ef_1';
+            return null;
+        }
+
+        function tryAutoDetectColumns(rows, sheetName = '') {
+            // Buscar en las primeras 10 filas una fila de encabezados que contenga "nombre" o "estudiante" o "alumno"
+            let headerRowIdx = -1;
+            let nameCol = -1;
+
+            for (let r = 0; r < Math.min(10, rows.length); r++) {
+                const row = rows[r];
+                if (!row) continue;
+                for (let c = 0; c < row.length; c++) {
+                    const cell = normalizeStr(row[c]);
+                    if (cell.includes('nombres y apellidos') || cell.includes('apellidos y nombres') || cell.includes('estudiante') || cell.includes('alumno') || cell === 'nombre') {
+                        headerRowIdx = r;
+                        nameCol = c;
+                        break;
+                    }
+                }
+                if (headerRowIdx !== -1) break;
+            }
+
+            if (headerRowIdx === -1 || nameCol === -1) return null;
+
+            const headers = rows[headerRowIdx];
+            const compCols = {}; // compKey -> [indices]
+            for (let c = 0; c < headers.length; c++) {
+                if (c === nameCol) continue;
+                let key = matchCompetencyKey(headers[c]);
+                // Si la columna no menciona el área pero el nombre de la hoja sí (ej. hoja "Matemática" con col "C1" o "Descripción")
+                if (!key && sheetName) {
+                    const combinedHeader = `${sheetName} ${headers[c]}`;
+                    key = matchCompetencyKey(combinedHeader);
+                }
+                if (key) {
+                    if (!compCols[key]) compCols[key] = [];
+                    compCols[key].push(c);
+                }
+            }
+
+            const detectedCompKeys = Object.keys(compCols);
+            const allComps = getAllCompetencies();
+            const students = [];
+            for (let r = headerRowIdx + 1; r < rows.length; r++) {
+                const row = rows[r];
+                if (!row) continue;
+                const name = String(row[nameCol] || '').trim();
+                if (!name) continue;
+
+                const grades = {};
+                allComps.forEach(item => {
+                    const cols = compCols[item.compKey];
+                    if (!cols) return; // Dejar intactas las competencias que no están en el Excel
+                    const parts = cols
+                        .map(ci => String(row[ci] || '').trim())
+                        .filter(Boolean);
+                    if (parts.length > 0) {
+                        grades[item.compKey] = parts.join(' - ');
+                    }
+                });
+
+                students.push({
+                    id: 'st_' + Date.now() + '_' + r + '_' + Math.random().toString(36).slice(2, 6),
+                    name,
+                    data: createEmptyStudentData(name, grades)
+                });
+            }
+
+            return { students, detectedCompKeys };
+        }
+
+        function openColumnMapper(wb) {
+            const sheetSelect = document.getElementById('mapper-sheet');
+            sheetSelect.innerHTML = '';
+            wb.SheetNames.forEach(name => {
+                const opt = document.createElement('option');
+                opt.value = name;
+                opt.textContent = name;
+                sheetSelect.appendChild(opt);
+            });
+            document.getElementById('mapper-header-row').value = 1;
+            renderMapperFields();
+            const modal = document.getElementById('mapper-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function renderMapperFields() {
+            if (!pendingWorkbook) return;
+            const sheetName = document.getElementById('mapper-sheet').value;
+            const headerRowNum = Math.max(1, parseInt(document.getElementById('mapper-header-row').value || '1', 10));
+            const rows = XLSX.utils.sheet_to_json(pendingWorkbook.Sheets[sheetName], { header: 1, defval: '' });
+            const headers = rows[headerRowNum - 1] || [];
+
+            const optionsHtml = `<option value="-1">-- No incluir --</option>` +
+                headers.map((h, i) => `<option value="${i}">Columna ${i + 1}: ${escapeHtml(String(h || '(vacía)').slice(0, 45))}</option>`).join('');
+
+            const allComps = getAllCompetencies();
+            const fieldsContainer = document.getElementById('mapper-fields');
+            fieldsContainer.innerHTML = `
+                <div class="bg-brand-50 p-3 rounded-xl border border-brand-200">
+                    <label class="block text-xs font-bold text-brand-900 mb-1">Columna de Nombres y Apellidos *</label>
+                    <select id="map-col-name" class="w-full rounded-lg border border-brand-300 bg-white px-2.5 py-1.5 text-sm">${optionsHtml}</select>
+                </div>
+                <p class="text-xs font-semibold text-slate-600 pt-1">Columnas por área / competencia (${getCurrentLevelStructure().label}):</p>
+                <div class="space-y-2.5 max-h-72 overflow-y-auto pr-1">
+                    ${allComps.map(item => `
+                        <div>
+                            <label class="block text-[11px] font-medium text-slate-700 mb-1"><strong>${escapeHtml(item.areaLabel)}</strong>${item.compText ? ' — ' + escapeHtml(item.compText) : ''}</label>
+                            <select id="map-col-${item.compKey}" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs">${optionsHtml}</select>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function applyColumnMapper() {
+            if (!pendingWorkbook) return;
+            const nameCol = parseInt(document.getElementById('map-col-name').value, 10);
+            if (nameCol < 0) {
+                showToast('Debes seleccionar la columna de Nombres y Apellidos.', 'warning');
+                return;
+            }
+            const sheetName = document.getElementById('mapper-sheet').value;
+            const headerRowNum = Math.max(1, parseInt(document.getElementById('mapper-header-row').value || '1', 10));
+            const rows = XLSX.utils.sheet_to_json(pendingWorkbook.Sheets[sheetName], { header: 1, defval: '' });
+
+            const allComps = getAllCompetencies();
+            const compMap = {};
+            const detectedCompKeys = [];
+            allComps.forEach(item => {
+                const colIdx = parseInt(document.getElementById(`map-col-${item.compKey}`).value, 10);
+                compMap[item.compKey] = colIdx;
+                if (colIdx >= 0) detectedCompKeys.push(item.compKey);
+            });
+
+            const students = [];
+            for (let r = headerRowNum; r < rows.length; r++) {
+                const row = rows[r];
+                if (!row) continue;
+                const name = String(row[nameCol] || '').trim();
+                if (!name) continue;
+                const grades = {};
+                allComps.forEach(item => {
+                    const ci = compMap[item.compKey];
+                    if (ci >= 0) {
+                        grades[item.compKey] = String(row[ci] || '').trim();
+                    }
+                });
+                students.push({
+                    id: 'st_' + Date.now() + '_' + r + '_' + Math.random().toString(36).slice(2, 6),
+                    name,
+                    data: createEmptyStudentData(name, grades)
+                });
+            }
+
+            if (students.length === 0) {
+                showToast('No se encontraron nombres en esa columna.', 'warning');
+                return;
+            }
+
+            const { mergedCount, newCount, updatedAreas } = mergeUploadedStudents([{ students, detectedCompKeys }]);
+            saveStateToLocalStorage();
+            updateUIVisibility();
+            closeMapperModal();
+            const areasLabel = updatedAreas.length > 0 ? updatedAreas.join(', ') : 'sin áreas';
+            showToast(`Se actualizaron ${mergedCount} estudiante(s)${newCount > 0 ? ` (${newCount} nuevos)` : ''}. Áreas: ${areasLabel}.`, 'success');
+        }
+
+        function closeMapperModal() {
+            const modal = document.getElementById('mapper-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // =========================================================================
+        // AGREGAR ESTUDIANTE MANUALMENTE
+        // =========================================================================
+        function openAddStudentModal() {
+            const modal = document.getElementById('add-student-modal');
+            const input = document.getElementById('new-student-name');
+            input.value = '';
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => input.focus(), 50);
+        }
+
+        function closeAddStudentModal() {
+            const modal = document.getElementById('add-student-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function confirmAddStudent() {
+            const input = document.getElementById('new-student-name');
+            const name = input.value.trim();
+            if (!name) {
+                showToast('Ingresa los nombres y apellidos del estudiante.', 'warning');
+                input.focus();
+                return;
+            }
+            if (state.students.length > 0) saveFormToCurrentStudent();
+
+            const newStudent = {
+                id: 'st_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                name,
+                data: createEmptyStudentData(name, {})
+            };
+            state.students.push(newStudent);
+            state.currentIndex = state.students.length - 1;
+            saveStateToLocalStorage();
+            updateUIVisibility();
+            closeAddStudentModal();
+            showToast(`Estudiante "${name}" agregado.`, 'success');
+        }
+
+        function loadDemoData() {
+            const isSec = state.level === 'secundaria';
+            state.year = '2026';
+            state.globalGrade = isSec ? '2° Grado - Secundaria' : '4° Grado - Primaria';
+
+            const demo1 = createEmptyStudentData('QUISPE MAMANI, Lucía Valentina', {
+                mat_1: 'A - Resuelve problemas de cantidad con precisión.',
+                mat_2: 'A - Establece relaciones de equivalencia.',
+                mat_3: 'AD - Modela objetos con formas geométricas con gran destreza.',
+                mat_4: 'A - Interpreta gráficos estadísticos.',
+                com_1: 'AD - Se expresa oralmente con claridad y seguridad.',
+                com_2: 'AD - Comprende diversos tipos de textos con sentido crítico.',
+                com_3: 'A - Redacta textos coherentes y bien estructurados.',
+                ps_1: 'A - Demuestra autonomía y valoración personal.',
+                ps_2: 'A - Convive respetando las normas del aula.',
+                dpcc_1: 'A - Construye su identidad de forma positiva.',
+                dpcc_2: 'AD - Participa democráticamente en acuerdos de aula.',
+                ccss_1: 'A - Analiza fuentes históricas relevantes.',
+                cyt_1: 'A - Formula hipótesis y experimenta ordenadamente.',
+                cyt_2: 'A - Explica el mundo físico basándose en evidencias.',
+                ing_1: 'A - Se comunica oralmente en inglés básico.',
+                art_1: 'AD - Aprecia manifestaciones artístico-culturales.',
+                art_2: 'AD - Crea proyectos artísticos con mucha creatividad.',
+                ef_1: 'A - Se desenvuelve con buena coordinación motriz.',
+                ept_1: 'A - Propone ideas de emprendimiento escolar.',
+                otras: 'A - Muestra empatía en Tutoría.'
+            });
+            demo1.edad = isSec ? '13 años' : '9 años';
+            demo1.hermanos = '2 hermanos, ocupa el 1° lugar';
+            demo1.viveCon = ['Madre', 'Padre'];
+            demo1.famParticipa = 'Siempre';
+            demo1.famComunicacion = 'Siempre';
+            demo1.famSituacion = 'No ha sido afectado';
+            demo1.famApoyo = 'Siempre';
+            demo1.fortalezas = 'Muy responsable, creativa y colaboradora con sus compañeros.';
+            demo1.debilidades = 'En ocasiones se muestra tímida al exponer frente a grupos grandes.';
+            demo1.relacion = 'Mantiene una relación cordial y respetuosa con todos sus compañeros.';
+            demo1.asistRegular = 'Siempre';
+            demo1.asistPuntual = 'Siempre';
+            demo1.asistJustifica = 'Siempre';
+            demo1.conductaNota = 'AD';
+            demo1.conductaDesc = 'Excelente comportamiento, cumple las normas de convivencia.';
+            demo1.barrera = 'Ninguna barrera educativa identificada.';
+            demo1.apoyoEducativo = 'Estimular su liderazgo en exposiciones orales.';
+            demo1.recomendaciones = 'Continuar fomentando su hábito lector y participación en concursos escolares.';
+
+            const demo2 = createEmptyStudentData('ROJAS TORRES, Mateo Alejandro', {
+                mat_1: 'B - En proceso de consolidar problemas de dos etapas.',
+                mat_2: 'A - Reconoce patrones y regularidades.',
+                com_1: 'A - Se expresa de forma clara y coherente.',
+                com_2: 'B - Requiere reforzar la comprensión inferencial.',
+                cyt_1: 'A - Muestra curiosidad durante los experimentos.',
+                ing_1: 'B - Requiere reforzar el vocabulario en inglés.',
+                art_2: 'A - Participa con entusiasmo en talleres.',
+                ef_1: 'AD - Destaca en coordinación y deporte.',
+                ef_2: 'AD - Promueve hábitos de vida saludable.',
+                otras: 'A - Participación constante.'
+            });
+            demo2.edad = isSec ? '14 años' : '10 años';
+            demo2.hermanos = '1 hermano, ocupa el 2° lugar';
+            demo2.tieneCondicion = true;
+            demo2.condicionDetalle = 'Dificultad leve de atención (requiere pausas activas)';
+            demo2.viveCon = ['Madre'];
+            demo2.famParticipa = 'Ocasionalmente';
+            demo2.famComunicacion = 'Siempre';
+            demo2.famSituacion = 'No ha sido afectado';
+            demo2.famApoyo = 'Ocasionalmente';
+            demo2.fortalezas = 'Excelente habilidad deportiva, energía positiva y buen humor.';
+            demo2.debilidades = 'Se distrae con facilidad en tareas escritas extensas.';
+            demo2.relacion = 'Sociable y amigable durante los recreos y actividades grupales.';
+            demo2.asistRegular = 'Siempre';
+            demo2.asistPuntual = 'Ocasionalmente';
+            demo2.asistJustifica = 'Siempre';
+            demo2.conductaNota = 'A';
+            demo2.conductaDesc = 'Buen trato hacia los demás; requiere recordatorios para mantener la atención.';
+            demo2.barrera = 'Dificultad para sostener la atención en actividades prolongadas sin apoyo visual.';
+            demo2.apoyoEducativo = 'Ubicarlo en las primeras carpetas y usar instrucciones breves y visuales.';
+            demo2.recomendaciones = 'Reforzar operaciones básicas de matemática y lectura diaria en casa.';
+
+            state.students = [
+                { id: 'demo_1', name: demo1.nombre, data: demo1 },
+                { id: 'demo_2', name: demo2.nombre, data: demo2 }
+            ];
+            state.currentIndex = 0;
+            saveStateToLocalStorage();
+            updateUIVisibility();
+            document.getElementById('upload-status-text').textContent = `✅ Datos de ejemplo cargados (${getCurrentLevelStructure().label} - 2 estudiantes)`;
+            showToast(`Se cargaron 2 estudiantes de ejemplo (${getCurrentLevelStructure().label}).`, 'success');
+        }
+
+        // =========================================================================
+        // GENERACIÓN DEL DOCUMENTO ANEXO N° 3 (VISTA PREVIA Y WORD .DOC)
+        // =========================================================================
+        function checkMark(condition) {
+            return condition ? '<strong>( X )</strong>' : '( &nbsp; )';
+        }
+
+        function generateAnexoHtmlBody(d) {
+            const year = escapeHtml(state.year || '2026');
+            const grado = escapeHtml(d.grado || state.globalGrade || '');
+            const viveMadre = Array.isArray(d.viveCon) && d.viveCon.includes('Madre');
+            const vivePadre = Array.isArray(d.viveCon) && d.viveCon.includes('Padre');
+            const viveOtro = Array.isArray(d.viveCon) && d.viveCon.includes('Otro familiar o cuidador');
+
+            const condicionRow = d.tieneCondicion
+                ? `<tr>
+                    <td style="width: 38%; font-weight: bold;">• CONDICIÓN ESPECIAL (Opcional):</td>
+                    <td>${escapeHtml(d.condicionDetalle || 'Sí (sin especificar)')}</td>
+                   </tr>`
+                : '';
+
+            const levelStruct = getCurrentLevelStructure();
+            const areaRows = levelStruct.areas.map(area => {
+                const comps = area.competencies;
+                return comps.map((comp, idx) => {
+                    const val = escapeHtml((d.areas && d.areas[comp.key]) ? d.areas[comp.key] : '').replace(/\n/g, '<br>') || '&nbsp;';
+                    if (idx === 0) {
+                        return `
+                            <tr>
+                                <td rowspan="${comps.length}" style="width: 24%; font-weight: bold; vertical-align: middle;">${escapeHtml(area.label)}</td>
+                                <td style="width: 36%;">${escapeHtml(comp.text) || '&nbsp;'}</td>
+                                <td style="width: 40%;">${val}</td>
+                            </tr>
+                        `;
+                    }
+                    return `
+                        <tr>
+                            <td style="width: 36%;">${escapeHtml(comp.text) || '&nbsp;'}</td>
+                            <td style="width: 40%;">${val}</td>
+                        </tr>
+                    `;
+                }).join('');
+            }).join('');
+
+            return `
+                <div style="text-align:center; margin-bottom:10px;">
+                    <div style="font-size:12pt; font-weight:bold;">ANEXO N° 3</div>
+                    <div style="font-size:11pt; font-weight:bold;">FICHA DE TRAYECTORIA EDUCATIVA DEL ESTUDIANTE</div>
+                    <div style="font-size:10pt; font-weight:bold;">AÑO ${year} (${escapeHtml(levelStruct.label)})</div>
+                    <p style="font-size:9pt; margin:4px 0 0 0;">La presente ficha consigna información sobre tu estudiante respecto de su trayectoria en el año anterior.</p>
+                </div>
+
+                <div class="section-header" style="background:#e2e8f0; border:1px solid #000; border-bottom:none; padding:4px 8px; font-weight:bold; font-size:10pt;">I. DATOS GENERALES</div>
+                <table style="width:100%; border-collapse:collapse; margin-bottom:12px; font-size:9.5pt;" border="1" cellspacing="0" cellpadding="4">
+                    <tr>
+                        <td style="width:38%; font-weight:bold;">• NOMBRES Y APELLIDOS:</td>
+                        <td>${escapeHtml(d.nombre) || '&nbsp;'}</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight:bold;">• EDAD:</td>
+                        <td>${escapeHtml(d.edad) || '&nbsp;'}</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight:bold;">• GRADO CURSADO:</td>
+                        <td>${grado || '&nbsp;'}</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight:bold;">• NÚMERO DE HERMANOS Y LUGAR QUE OCUPA:</td>
+                        <td>${escapeHtml(d.hermanos) || '&nbsp;'}</td>
+                    </tr>
+                    ${condicionRow}
+                </table>
+
+                <div class="section-header" style="background:#e2e8f0; border:1px solid #000; border-bottom:none; padding:4px 8px; font-weight:bold; font-size:10pt;">II. ESTUDIANTE Y FAMILIA</div>
+                <table style="width:100%; border-collapse:collapse; margin-bottom:12px; font-size:9pt;" border="1" cellspacing="0" cellpadding="4">
+                    <tr style="background:#f1f5f9; font-weight:bold; text-align:center;">
+                        <td style="width:32%;">ÍTEMS</td>
+                        <td colspan="3" style="width:48%;">Alternativas</td>
+                        <td style="width:20%;">Observaciones</td>
+                    </tr>
+                    <tr>
+                        <td>El estudiante vive con (marque una o más alternativas)</td>
+                        <td style="text-align:center;">Madre<br>${checkMark(viveMadre)}</td>
+                        <td style="text-align:center;">Padre<br>${checkMark(vivePadre)}</td>
+                        <td style="text-align:center;">Otro familiar o cuidador<br>${checkMark(viveOtro)}</td>
+                        <td>${escapeHtml(d.obsVive) || '&nbsp;'}</td>
+                    </tr>
+                    <tr>
+                        <td>La familia participa de las actividades del aula/ la escuela (marque sólo una)</td>
+                        <td style="text-align:center;">Siempre<br>${checkMark(d.famParticipa === 'Siempre')}</td>
+                        <td style="text-align:center;">Ocasionalmente<br>${checkMark(d.famParticipa === 'Ocasionalmente')}</td>
+                        <td style="text-align:center;">Casi Nunca<br>${checkMark(d.famParticipa === 'Casi Nunca')}</td>
+                        <td>${escapeHtml(d.obsParticipa) || '&nbsp;'}</td>
+                    </tr>
+                    <tr>
+                        <td>Existe una comunicación fluida entre el docente y la familia (marque sólo una)</td>
+                        <td style="text-align:center;">Siempre<br>${checkMark(d.famComunicacion === 'Siempre')}</td>
+                        <td style="text-align:center;">Ocasionalmente<br>${checkMark(d.famComunicacion === 'Ocasionalmente')}</td>
+                        <td style="text-align:center;">Casi Nunca<br>${checkMark(d.famComunicacion === 'Casi Nunca')}</td>
+                        <td>${escapeHtml(d.obsComunicacion) || '&nbsp;'}</td>
+                    </tr>
+                    <tr>
+                        <td>La situación familiar ha afectado el desenvolvimiento del estudiante en la escuela (marque sólo una)</td>
+                        <td style="text-align:center;">Sí, en relación con sus aprendizajes y comportamiento<br>${checkMark(d.famSituacion === 'Sí, en relación con sus aprendizajes y comportamiento')}</td>
+                        <td style="text-align:center;">Sí, en relación con su comportamiento<br>${checkMark(d.famSituacion === 'Sí, en relación con su comportamiento')}</td>
+                        <td style="text-align:center;">No ha sido afectado<br>${checkMark(d.famSituacion === 'No ha sido afectado')}</td>
+                        <td>${escapeHtml(d.obsSituacion) || '&nbsp;'}</td>
+                    </tr>
+                    <tr>
+                        <td>La familia brinda apoyo específico al estudiante en relación a su aprendizaje y su comportamiento (marque sólo una)</td>
+                        <td style="text-align:center;">Siempre<br>${checkMark(d.famApoyo === 'Siempre')}</td>
+                        <td style="text-align:center;">Ocasionalmente<br>${checkMark(d.famApoyo === 'Ocasionalmente')}</td>
+                        <td style="text-align:center;">Casi Nunca<br>${checkMark(d.famApoyo === 'Casi Nunca')}</td>
+                        <td>${escapeHtml(d.obsApoyo) || '&nbsp;'}</td>
+                    </tr>
+                </table>
+
+                <div class="section-header" style="background:#e2e8f0; border:1px solid #000; border-bottom:none; padding:4px 8px; font-weight:bold; font-size:10pt;">III. ESTUDIANTE</div>
+                <table style="width:100%; border-collapse:collapse; margin-bottom:12px; font-size:9.5pt;" border="1" cellspacing="0" cellpadding="5">
+                    <tr style="background:#f8fafc; font-weight:bold;"><td>Fortalezas, cualidades o intereses destacados durante el año escolar</td></tr>
+                    <tr><td style="height:42px;">${escapeHtml(d.fortalezas).replace(/\n/g, '<br>') || '&nbsp;'}</td></tr>
+                    <tr style="background:#f8fafc; font-weight:bold;"><td>Debilidades, limitaciones, o necesidades (emocionales, físicas u otras) identificadas en el estudiante</td></tr>
+                    <tr><td style="height:42px;">${escapeHtml(d.debilidades).replace(/\n/g, '<br>') || '&nbsp;'}</td></tr>
+                    <tr style="background:#f8fafc; font-weight:bold;"><td>Descripción de la relación del estudiante con sus compañeros en el aula, los recreos, y otras actividades.</td></tr>
+                    <tr><td style="height:42px;">${escapeHtml(d.relacion).replace(/\n/g, '<br>') || '&nbsp;'}</td></tr>
+                </table>
+
+                <div class="section-header" style="background:#e2e8f0; border:1px solid #000; border-bottom:none; padding:4px 8px; font-weight:bold; font-size:10pt;">IV. ESTUDIANTE Y APRENDIZAJE</div>
+                <table style="width:100%; border-collapse:collapse; margin-bottom:12px; font-size:8.5pt;" border="1" cellspacing="0" cellpadding="4">
+                    <tr style="background:#f1f5f9; font-weight:bold; text-align:center;">
+                        <td colspan="2" style="text-align:left;">Avance del estudiante en sus aprendizajes</td>
+                        <td style="width:40%;">&nbsp;</td>
+                    </tr>
+                    <tr style="background:#f1f5f9; font-weight:bold; text-align:center;">
+                        <td style="width:24%;">Áreas</td>
+                        <td style="width:36%;">Competencias</td>
+                        <td style="width:40%;">Calificación y descripción de los logros obtenidos</td>
+                    </tr>
+                    ${areaRows}
+                </table>
+
+                <div class="section-header" style="background:#e2e8f0; border:1px solid #000; border-bottom:none; padding:4px 8px; font-weight:bold; font-size:10pt;">V. REPORTE DE ASISTENCIA Y PUNTUALIDAD</div>
+                <table style="width:100%; border-collapse:collapse; margin-bottom:12px; font-size:9pt;" border="1" cellspacing="0" cellpadding="4">
+                    <tr style="background:#f1f5f9; font-weight:bold; text-align:center;">
+                        <td rowspan="2" style="width:36%;">ÍTEMS</td>
+                        <td colspan="3" style="width:38%;">Alternativas</td>
+                        <td rowspan="2" style="width:26%;">Describa brevemente</td>
+                    </tr>
+                    <tr style="background:#f1f5f9; font-weight:bold; text-align:center;">
+                        <td>Siempre</td>
+                        <td>Ocasionalmente</td>
+                        <td>Casi Nunca</td>
+                    </tr>
+                    <tr>
+                        <td>El estudiante asiste a la escuela regularmente.</td>
+                        <td style="text-align:center;">${checkMark(d.asistRegular === 'Siempre')}</td>
+                        <td style="text-align:center;">${checkMark(d.asistRegular === 'Ocasionalmente')}</td>
+                        <td style="text-align:center;">${checkMark(d.asistRegular === 'Casi Nunca')}</td>
+                        <td>${escapeHtml(d.asistObs1) || '&nbsp;'}</td>
+                    </tr>
+                    <tr>
+                        <td>El estudiante llega a la escuela puntualmente.</td>
+                        <td style="text-align:center;">${checkMark(d.asistPuntual === 'Siempre')}</td>
+                        <td style="text-align:center;">${checkMark(d.asistPuntual === 'Ocasionalmente')}</td>
+                        <td style="text-align:center;">${checkMark(d.asistPuntual === 'Casi Nunca')}</td>
+                        <td>${escapeHtml(d.asistObs2) || '&nbsp;'}</td>
+                    </tr>
+                    <tr>
+                        <td>Cuando el estudiante falta o llega tarde justifica su tardanza o inasistencias.</td>
+                        <td style="text-align:center;">${checkMark(d.asistJustifica === 'Siempre')}</td>
+                        <td style="text-align:center;">${checkMark(d.asistJustifica === 'Ocasionalmente')}</td>
+                        <td style="text-align:center;">${checkMark(d.asistJustifica === 'Casi Nunca')}</td>
+                        <td>${escapeHtml(d.asistObs3) || '&nbsp;'}</td>
+                    </tr>
+                </table>
+
+                <div class="section-header" style="background:#e2e8f0; border:1px solid #000; border-bottom:none; padding:4px 8px; font-weight:bold; font-size:10pt;">VI. NOTA DE CONDUCTA</div>
+                <table style="width:100%; border-collapse:collapse; margin-bottom:12px; font-size:9.5pt;" border="1" cellspacing="0" cellpadding="5">
+                    <tr style="background:#f1f5f9; font-weight:bold; text-align:center;">
+                        <td style="width:22%;">Nota obtenida</td>
+                        <td>Descripción</td>
+                    </tr>
+                    <tr>
+                        <td style="text-align:center; font-weight:bold; font-size:11pt;">${escapeHtml(d.conductaNota) || '&nbsp;'}</td>
+                        <td>${escapeHtml(d.conductaDesc).replace(/\n/g, '<br>') || '&nbsp;'}</td>
+                    </tr>
+                </table>
+
+                <div class="section-header" style="background:#e2e8f0; border:1px solid #000; border-bottom:none; padding:4px 8px; font-weight:bold; font-size:10pt;">VII. BARRERAS Y APOYOS EDUCATIVOS</div>
+                <table style="width:100%; border-collapse:collapse; margin-bottom:12px; font-size:9.5pt;" border="1" cellspacing="0" cellpadding="5">
+                    <tr style="background:#f8fafc; font-weight:bold;"><td>Barrera educativa que enfrenta el estudiante (describir)</td></tr>
+                    <tr><td style="height:36px;">${escapeHtml(d.barrera).replace(/\n/g, '<br>') || '&nbsp;'}</td></tr>
+                    <tr style="background:#f8fafc; font-weight:bold;"><td>Apoyo educativo que requiere el estudiante (describir)</td></tr>
+                    <tr><td style="height:36px;">${escapeHtml(d.apoyoEducativo).replace(/\n/g, '<br>') || '&nbsp;'}</td></tr>
+                </table>
+
+                <div class="section-header" style="background:#e2e8f0; border:1px solid #000; border-bottom:none; padding:4px 8px; font-weight:bold; font-size:10pt;">VIII. RECOMENDACIONES PARA EL NUEVO GRADO</div>
+                <table style="width:100%; border-collapse:collapse; margin-bottom:10px; font-size:9.5pt;" border="1" cellspacing="0" cellpadding="5">
+                    <tr><td style="height:50px;">${escapeHtml(d.recomendaciones).replace(/\n/g, '<br>') || '&nbsp;'}</td></tr>
+                </table>
+            `;
+        }
+
+        function openPreviewModal() {
+            const student = state.students[state.currentIndex];
+            if (!student) return;
+            saveFormToCurrentStudent();
+            document.getElementById('preview-content').innerHTML = generateAnexoHtmlBody(student.data);
+            const modal = document.getElementById('preview-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closePreviewModal() {
+            const modal = document.getElementById('preview-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function downloadWordDocument() {
+            const student = state.students[state.currentIndex];
+            if (!student) {
+                showToast('No hay ningún estudiante seleccionado.', 'warning');
+                return;
+            }
+            saveFormToCurrentStudent();
+
+            const bodyHtml = generateAnexoHtmlBody(student.data);
+            const wordHtml = `
+                <html xmlns:o="urn:schemas-microsoft-com:office:office"
+                      xmlns:w="urn:schemas-microsoft-com:office:word"
+                      xmlns="http://www.w3.org/TR/REC-html40">
+                <head>
+                    <meta charset="utf-8">
+                    <title>Anexo 3 - ${escapeHtml(student.data.nombre)}</title>
+                    <style>
+                        @page {
+                            size: A4 portrait;
+                            margin: 1.5cm 1.5cm 1.5cm 1.5cm;
+                        }
+                        body {
+                            font-family: Arial, Calibri, sans-serif;
+                            color: #000000;
+                        }
+                        table {
+                            border-collapse: collapse;
+                            width: 100%;
+                        }
+                        td, th {
+                            border: 1px solid #000000;
+                            vertical-align: top;
+                        }
+                    </style>
+                </head>
+                <body>
+                    ${bodyHtml}
+                </body>
+                </html>
+            `;
+
+            const blob = new Blob(['\ufeff', wordHtml], { type: 'application/msword' });
+            const safeName = (student.data.nombre || 'estudiante')
+                .replace(/[^a-zA-Z0-9áéíóúÁÉÍÓÚñÑ\s_-]/g, '')
+                .trim()
+                .replace(/\s+/g, '_');
+
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `ANEXO_3_${safeName}.doc`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+
+            showToast(`Descargando Anexo N° 3 de ${student.data.nombre}`, 'success');
+        }
+
+        // =========================================================================
+        // EVENT LISTENERS E INICIALIZACIÓN
+        // =========================================================================
+        document.addEventListener('DOMContentLoaded', () => {
+            buildAreasForm();
+            buildGradeOptions();
+            loadStateFromLocalStorage();
+            updateUIVisibility();
+
+            // Carga de Excel (clic y arrastrar y soltar)
+            const excelInput = document.getElementById('excel-upload');
+            excelInput.addEventListener('change', handleExcelUpload);
+
+            const dropzone = document.getElementById('excel-dropzone');
+            ['dragenter', 'dragover'].forEach(evtName => {
+                dropzone.addEventListener(evtName, (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    dropzone.classList.add('border-brand-500', 'bg-brand-50', 'scale-[1.01]');
+                });
+            });
+            ['dragleave', 'drop'].forEach(evtName => {
+                dropzone.addEventListener(evtName, (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    dropzone.classList.remove('border-brand-500', 'bg-brand-50', 'scale-[1.01]');
+                });
+            });
+            dropzone.addEventListener('drop', (e) => {
+                const dt = e.dataTransfer;
+                if (dt && dt.files && dt.files.length > 0) {
+                    const fakeEvent = { target: { files: dt.files, value: '' } };
+                    handleExcelUpload(fakeEvent);
+                }
+            });
+
+            // Botones superiores
+            document.getElementById('btn-add-student').addEventListener('click', openAddStudentModal);
+            document.getElementById('btn-empty-add-student').addEventListener('click', openAddStudentModal);
+            document.getElementById('close-add-student-btn').addEventListener('click', closeAddStudentModal);
+            document.getElementById('cancel-add-student-btn').addEventListener('click', closeAddStudentModal);
+            document.getElementById('confirm-add-student-btn').addEventListener('click', confirmAddStudent);
+            document.getElementById('new-student-name').addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    confirmAddStudent();
+                }
+            });
+
+            document.getElementById('btn-clear-data').addEventListener('click', () => {
+                localStorage.removeItem(STORAGE_KEY);
+                const defaultGrade = (GRADE_OPTIONS[state.level] || GRADE_OPTIONS.primaria)[0];
+                state = { level: state.level || 'primaria', year: '2026', globalGrade: defaultGrade, students: [], currentIndex: 0 };
+                document.getElementById('upload-status-text').textContent = 'Ningún archivo cargado aún';
+                updateUIVisibility();
+                showToast('Datos reiniciados correctamente.', 'info');
+            });
+
+            // Configuración global (Nivel, Año, Grado)
+            document.getElementById('global-level').addEventListener('change', (e) => {
+                if (state.students.length > 0) saveFormToCurrentStudent();
+                state.level = e.target.value;
+                buildGradeOptions();
+                state.students.forEach(s => { s.data.grado = state.globalGrade; });
+                buildAreasForm();
+                if (state.students.length > 0) loadCurrentStudentIntoForm();
+                saveStateToLocalStorage();
+                showToast(`Formato cambiado a ${getCurrentLevelStructure().label} (${state.globalGrade}).`, 'info');
+            });
+            document.getElementById('global-year').addEventListener('input', (e) => {
+                state.year = e.target.value;
+                saveStateToLocalStorage();
+            });
+            document.getElementById('global-grade').addEventListener('change', (e) => {
+                state.globalGrade = e.target.value;
+                state.students.forEach(s => { s.data.grado = state.globalGrade; });
+                const fGrado = document.getElementById('f-grado');
+                if (fGrado) fGrado.value = state.globalGrade;
+                saveStateToLocalStorage();
+                showToast(`Grado actualizado para todos: ${state.globalGrade}`, 'info');
+            });
+
+            // Auto-rellenado inteligente (por estudiante y para toda la clase)
+            document.getElementById('btn-autofill-current').addEventListener('click', () => {
+                const student = state.students[state.currentIndex];
+                if (!student) return;
+                saveFormToCurrentStudent();
+                autoFillStudentData(student, true);
+                loadCurrentStudentIntoForm();
+                saveStateToLocalStorage();
+                showToast(`Ficha de ${student.data.nombre} auto-rellenada según sus notas.`, 'success');
+            });
+            document.getElementById('btn-autofill-all').addEventListener('click', () => {
+                if (state.students.length === 0) return;
+                saveFormToCurrentStudent();
+                state.students.forEach(st => autoFillStudentData(st, false));
+                loadCurrentStudentIntoForm();
+                saveStateToLocalStorage();
+                showToast(`Se completaron automáticamente los campos vacíos de ${state.students.length} estudiantes.`, 'success');
+            });
+
+            // Cambio en nota de conducta -> mostrar chips y rellenar sugerencia si está vacía
+            document.getElementById('f-conducta-nota').addEventListener('change', (e) => {
+                const nota = e.target.value;
+                renderConductaChips(nota);
+                const descEl = document.getElementById('f-conducta-desc');
+                if (nota && CONDUCTA_SUGGESTIONS[nota] && !descEl.value.trim()) {
+                    descEl.value = CONDUCTA_SUGGESTIONS[nota][0];
+                }
+                saveFormToCurrentStudent();
+            });
+
+            // Auto-guardado al escribir o cambiar cualquier campo del formulario
+            document.getElementById('anexo-form').addEventListener('input', saveFormToCurrentStudent);
+            document.getElementById('anexo-form').addEventListener('change', saveFormToCurrentStudent);
+
+            // Chips de sugerencia rápida
+            document.querySelectorAll('.quick-chip').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const targetId = btn.dataset.target;
+                    const text = btn.dataset.text;
+                    const el = document.getElementById(targetId);
+                    if (el) {
+                        el.value = el.value + text;
+                        el.focus();
+                        saveFormToCurrentStudent();
+                    }
+                });
+            });
+
+            // Modales y descargas
+            document.getElementById('btn-preview-doc').addEventListener('click', openPreviewModal);
+            document.getElementById('btn-preview-bottom').addEventListener('click', openPreviewModal);
+            document.getElementById('close-preview-btn').addEventListener('click', closePreviewModal);
+            document.getElementById('close-preview-footer-btn').addEventListener('click', closePreviewModal);
+            document.getElementById('download-from-preview-btn').addEventListener('click', downloadWordDocument);
+
+            document.getElementById('btn-download-word').addEventListener('click', downloadWordDocument);
+            document.getElementById('btn-download-bottom').addEventListener('click', downloadWordDocument);
+
+            // Mapeador de columnas Excel
+            document.getElementById('mapper-sheet').addEventListener('change', renderMapperFields);
+            document.getElementById('mapper-header-row').addEventListener('change', renderMapperFields);
+            document.getElementById('close-mapper-btn').addEventListener('click', closeMapperModal);
+            document.getElementById('cancel-mapper-btn').addEventListener('click', closeMapperModal);
+            document.getElementById('apply-mapper-btn').addEventListener('click', applyColumnMapper);
+        });
+    </script>
+</body>
+</html>
