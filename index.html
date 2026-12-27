@@ -8,6 +8,8 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- SheetJS para leer archivos Excel (.xlsx, .xls, .csv) -->
     <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <!-- html-docx-js para generar archivos Word (.docx) válidos -->
+    <script src="https://cdn.jsdelivr.net/npm/html-docx-js@0.3.1/dist/html-docx.js"></script>
     <!-- Fuente Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -193,7 +195,7 @@
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"/>
                         </svg>
-                        Descargar Word (.doc)
+                        Descargar Word (.docx)
                     </button>
                 </div>
             </div>
@@ -1732,7 +1734,7 @@
         }
 
         // ============================================================
-        // GENERACIÓN DE VISTA PREVIA Y ARCHIVO WORD (.DOC)
+        // GENERACIÓN DE VISTA PREVIA Y ARCHIVO WORD (.DOCX)
         // ============================================================
         function buildOfficialHeaderHtml() {
             return '';
@@ -1949,16 +1951,16 @@
                 </body>
                 </html>
             `;
-            const blob = new Blob(['\ufeff', content], { type: 'application/msword' });
+            const blob = htmlDocx.asBlob(content);
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = `ANEXO_3_${safeName}.doc`;
+            a.download = `ANEXO_3_${safeName}.docx`;
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
             URL.revokeObjectURL(url);
-            showToast('Ficha descargada en formato Word (.doc)', 'success');
+            showToast('Ficha descargada en formato Word (.docx)', 'success');
         }
 
         // ============================================================
